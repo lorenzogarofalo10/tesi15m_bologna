@@ -1,0 +1,51 @@
+h3,kdist_cells,kdist_maxdist_km,kdist_bottleneck_cat,qk_r1km,qk_r3km,qk_r5km,kfreq_cells_r1km,kfreq_cells_r3km,kfreq_cells_r5km,poi_point_count,is_high_kdist,is_low_qk1,is_qk1_nan,qk1_is_zero,qk1_nan_reason,problem_flag,centroid_lon,centroid_lat
+891ea296c13ffff,111.0,5.6544068551713424,Daily services,,,,,,,0,True,False,True,False,kfreq_failed_within_1km,True,11.309900441400957,44.42832987901939
+891ea059277ffff,129.0,5.424073532289507,Daily services,,,,,,,0,True,False,True,False,kfreq_failed_within_1km,True,11.299986965218045,44.43845600947264
+891ea296c3bffff,90.0,5.407172659669833,Daily services,,,,,,,0,True,False,True,False,kfreq_failed_within_1km,True,11.319342355225498,44.42361358864693
+891ea296c8fffff,114.0,5.343377129137374,Daily services,,,,,,,0,True,False,True,False,kfreq_failed_within_1km,True,11.311908404340558,44.43120962274692
+891ea296c17ffff,104.0,5.342687564099137,Daily services,,,,,,,7,True,False,True,False,kfreq_failed_within_1km,True,11.31438651194622,44.42867775763662
+891ea05920fffff,121.0,5.134073724330053,Daily services,,,,,,,1,True,False,True,False,kfreq_failed_within_1km,True,11.297508286265819,44.44098717632155
+891ea05923bffff,130.0,5.117505309283499,Daily services,,,,,,,2,True,False,True,False,kfreq_failed_within_1km,True,11.301994734143628,44.44133562031846
+891ea296cabffff,100.0,5.037165530448826,Daily services,,,,,,,0,True,False,True,False,kfreq_failed_within_1km,True,11.318872715370619,44.42902546682397
+891ea296cbbffff,106.0,5.026136355564748,Daily services,,,,,,,0,True,False,True,False,kfreq_failed_within_1km,True,11.316394683297107,44.43155744499557
+891ea0593dbffff,149.0,4.566917662017247,Daily services,,,0.0,,,3.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.310497749889242,44.447442734983866
+891ea0592afffff,135.0,4.526940952184758,Daily services,,,0.007352941176470588,,,2.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.306010751937265,44.4470945732012
+891ea0593c3ffff,149.0,4.369412441322052,Daily services,,,0.0,,,5.0,5,True,False,True,False,kfreq_failed_within_1km,True,11.314984880824703,44.44779072726668
+891ea0593cfffff,135.0,4.259379490942741,Daily services,,,0.0,,,4.0,1,True,False,True,False,kfreq_failed_within_1km,True,11.31746343030718,44.44525928763477
+891ea0593d3ffff,147.0,4.250285131008961,Daily services,,,0.0,,,6.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.312506207305264,44.45032202056878
+891ea0592a7ffff,135.0,4.246081991948043,Daily services,,,0.0,,,5.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.308019000833694,44.449973915194875
+891ea0592a3ffff,121.0,4.217116635237177,Daily services,,,0.0,,,3.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.303531927381588,44.449625640317834
+891ea0593d7ffff,154.0,4.145588961729481,Daily services,,,0.0,,,4.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.316993546747144,44.45066995642396
+891ea0593c7ffff,138.0,4.014839604663476,Daily services,,,0.0,,,2.0,1,True,False,True,False,kfreq_failed_within_1km,True,11.319472144694522,44.448138550034095
+891ea059287ffff,94.0,3.92948464127116,Daily services,,,0.0,,,3.0,5,True,False,True,False,kfreq_failed_within_1km,True,11.296565962985792,44.4518080036123
+891ea0592b7ffff,120.0,3.9290765665576353,Daily services,,,0.0,,,6.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.305540127755988,44.45250494905728
+891ea05936fffff,81.0,3.784498752296209,Daily services,,,0.0,,,2.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.33186327365477,44.43547932348477
+891ea059363ffff,85.0,3.7695975864838305,Daily services,,,0.0,,,2.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.329385295966143,44.438011461364255
+891ea05904bffff,92.0,3.6157475030025865,Daily services,,,0.0,,,5.0,2,True,False,True,False,kfreq_failed_within_1km,True,11.298573906248315,44.454687335475164
+891ea059303ffff,109.0,3.562309475494019,Daily services,,,0.0,,,2.0,1,True,False,True,False,kfreq_failed_within_1km,True,11.326437939722211,44.4459545374777
+891ea05930fffff,99.0,3.4947355964323314,Daily services,,,0.0,,,2.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.328916213928249,44.443422725379556
+891ea059367ffff,77.0,3.459366838906131,Daily services,,,0.0,,,2.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.333872390140588,44.438358662319644
+891ea059317ffff,108.0,3.3080828121955914,Daily services,,,0.0,,,4.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.328447071040632,44.448833686960235
+891ea059307ffff,93.0,3.216987574441331,Daily services,,,0.0,,,2.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.330925393654443,44.446301908091996
+891ea296d83ffff,60.0,3.214144674358133,Daily services,,,0.0,,,2.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.340837443295435,44.43617332975352
+891ea05933bffff,85.0,3.160777298035707,Daily services,,,0.0,,,2.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.333403592186784,44.44376998292409
+891ea05ae2bffff,29.0,3.1282315641753895,Healthcare,,,0.0,,,2.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.406307261331175,44.54195496237754
+891ea059023ffff,126.0,3.0131610341295083,Daily services,,,0.0,,,10.0,6,True,False,True,False,kfreq_failed_within_1km,True,11.320541637377401,44.46183826592069
+891ea05ae73ffff,40.0,3.012183250427022,Healthcare,,,0.0,,,5.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.397318190799957,44.541264477305326
+891ea296d97ffff,54.0,2.8726746884445697,Daily services,,0.05555555555555555,0.0,,3.0,2.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.342846976516919,44.43905255561492
+891ea05ae47ffff,42.0,2.794664962731788,Healthcare,,0.023255813953488372,0.0,,2.0,4.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.392823853978276,44.54091897948773
+891ea62e943ffff,38.0,2.7930596231175797,Culture,,0.05263157894736842,0.046511627906976744,,2.0,7.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.23111626505109,44.52836784797984
+891ea62e9b3ffff,36.0,2.7443224336445597,Culture,,0.02702702702702703,0.023255813953488372,,2.0,8.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.245642944120597,44.54310937068465
+891ea625a63ffff,38.0,2.7378399441481744,Culture,,0.175,0.021739130434782608,,9.0,9.0,1,True,False,True,False,kfreq_failed_within_1km,True,11.256632846424433,44.54668912475317
+891ea62e957ffff,37.0,2.729639301678125,Culture,,0.05405405405405406,0.046511627906976744,,2.0,8.0,5,True,False,True,False,kfreq_failed_within_1km,True,11.233123163046383,44.53124606582558
+891ea0590c3ffff,75.0,2.725810750336374,Healthcare,,0.02666666666666667,0.0,,2.0,6.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.297631561410224,44.46550670672111
+891ea62e91bffff,35.0,2.712222532426422,Culture,,0.027777777777777776,0.023809523809523808,,2.0,8.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.235130221266992,44.53412419383305
+891ea059037ffff,113.0,2.7094378721077326,Daily services,,0.008620689655172414,0.0,,4.0,9.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.3225508950684,44.464717102903705
+891ea059033ffff,106.0,2.7094129751286515,Daily services,,0.009259259259259259,0.0,,3.0,9.0,3,True,False,True,False,kfreq_failed_within_1km,True,11.318062645879603,44.464369279821724
+891ea0590c7ffff,80.0,2.709249126457146,Healthcare,,0.012345679012345678,0.0,,2.0,9.0,6,True,False,True,False,kfreq_failed_within_1km,True,11.302119353972499,44.46585532122194
+891ea05ae7bffff,38.0,2.7086567266156094,Healthcare,,0.12195121951219512,0.0,,8.0,4.0,4,True,False,True,False,kfreq_failed_within_1km,True,11.39530372233044,44.53838826664455
+891ea05914fffff,94.0,2.6904953525277606,Daily services,,0.041237113402061855,0.0,,7.0,10.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.334475425317908,44.45747059699104
+891ea059153ffff,109.0,2.6844134277351808,Daily services,,0.009009009009009009,0.0,,3.0,9.0,1,True,False,True,False,kfreq_failed_within_1km,True,11.32951811733999,44.46253351626884
+891ea05ae4fffff,43.0,2.6026204991871125,Healthcare,,0.0,0.0,,2.0,2.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.390809594207555,44.53804271181092
+891ea62e9bbffff,33.0,2.592582408045346,Culture,,0.029411764705882353,0.024390243902439025,,2.0,9.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.24363519592394,44.540231568739294
+891ea0593b7ffff,75.0,2.5083565396393914,Culture,,0.0379746835443038,0.0,,7.0,14.0,0,True,False,True,False,kfreq_failed_within_1km,True,11.33695389311758,44.45493891784293

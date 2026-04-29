@@ -1,0 +1,4 @@
+| run | n_cells_results | kdist_cells_mean | kdist_cells_median | kdist_cells_p75 | kdist_km_mean | kdist_km_median | kdist_km_p75 | share_defined_qk_r1 | qk_mean_r1 | qk_median_r1 | qk_p75_r1 | kfreq_mean_r1 | kfreq_median_r1 | share_defined_qk_r3 | qk_mean_r3 | qk_median_r3 | qk_p75_r3 | kfreq_mean_r3 | kfreq_median_r3 | share_defined_qk_r5 | qk_mean_r5 | qk_median_r5 | qk_p75_r5 | kfreq_mean_r5 | kfreq_median_r5 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| bologna_res8_c10 | 186 | 7.89 | 4.5 | 11.0 | 1.633 | 0.957 | 1.914 | 54.3 | 0.322 | 0.333 | 0.5 | 1.55 | 1.0 | 89.8 | 0.046 | 0.0 | 0.0 | 1.29 | 1.0 | 97.8 | 0.014 | 0.0 | 0.0 | 1.19 | 1.0 |
+| bologna_res9_c10 | 755 | 18.54 | 12.0 | 23.5 | 1.068 | 0.715 | 1.256 | 67.5 | 0.172 | 0.143 | 0.25 | 4.95 | 4.0 | 95.4 | 0.02 | 0.0 | 0.0 | 4.05 | 4.0 | 98.4 | 0.007 | 0.0 | 0.0 | 3.98 | 4.0 |

@@ -1,0 +1,500 @@
+\documentclass[12pt, a4paper]{article}
+
+% --- Packages ---
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{geometry}
+\geometry{top=2.5cm, bottom=2.5cm, left=3cm, right=3cm}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{parskip}
+\setlength{\parindent}{0pt}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=blue}
+\usepackage{natbib}
+\bibpunct{(}{)}{;}{a}{,}{,}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{pgfgantt}
+\usepackage{xcolor}
+
+% --- Title block ---
+\title{
+  \vspace{-1.5cm}
+  {\large MSc Research Proposal}\\[0.5em]
+  \textbf{Measuring the 15-Minute City in Bologna:\\
+  A Reproducible Open-Data Framework for Supply-Side\\
+  Accessibility Analysis and Socioeconomic Equity}
+}
+\author{
+  Lorenzo Garofalo \\
+  \small MSc in Economics and Public Policy \\
+  \small University of Bologna \\
+  \small \href{mailto:lglorenzogarofalo@gmail.com}{lglorenzogarofalo@gmail.com}
+}
+\date{Academic Year 2025--2026}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\vspace{0.5em}
+\hrule
+\vspace{0.3em}
+{\small \textbf{Supervisor:} [Supervisor Name, Department]}
+\hfill
+{\small \textbf{Submitted:} March 2026}
+\vspace{0.3em}
+\hrule
+\vspace{1em}
+
+% -----------------------------------------------------------------------
+\section*{Abstract}
+% -----------------------------------------------------------------------
+
+The 15-minute city has moved from urban theory to active policy in many European
+municipalities, yet its rigorous empirical measurement remains rare for medium-sized
+cities that lack access to large-scale mobility datasets. This thesis develops and
+applies an end-to-end, open-data pipeline for quantifying 15-minute city accessibility
+in Bologna, Italy. Drawing on OpenStreetMap point-of-interest data, area-based green
+space extraction, and Uber's H3 hexagonal spatial indexing system, the study adapts
+the conceptual framework of \citet{Abbiasov2024} to a supply-side setting. Three
+indicators are constructed for each residential H3 cell: \textit{kdist}, the maximum
+travel distance required to cover all ten essential service categories; \textit{kfreq},
+the category-weighted service density within fixed radii (1, 3, and 5 km); and
+\textit{qK}, a Jaccard-based quality score comparing observed within-radius coverage
+to a distance-based benchmark. Three research questions guide the analysis: how well
+Bologna meets a 15-minute standard for essential services; how sensitive the results
+are to methodological choices regarding residential cell definition and green space
+treatment; and whether accessibility outcomes are systematically associated with
+neighbourhood socioeconomic conditions. All code, data, and outputs will be made
+publicly available, providing a replicable template for other Italian cities.
+
+\vspace{1em}
+
+% -----------------------------------------------------------------------
+\section{Introduction and Motivation}
+% -----------------------------------------------------------------------
+
+The 15-minute city posits that residents should be able to reach all essential daily
+services on foot or by bicycle within a quarter-hour of their home
+\citep{Moreno2021}. The concept gained significant traction during the COVID-19
+pandemic, when proximity to services became a determinant of welfare, and has since
+been adopted in urban policy frameworks from Paris to Melbourne. In Italy, the
+National Recovery and Resilience Plan (\textit{Piano Nazionale di Ripresa e
+Resilienza}) explicitly references proximity-based urban regeneration as a strategic
+axis, making empirical measurement of service accessibility both timely and
+policy-relevant.
+
+Despite growing policy interest, the empirical literature on the 15-minute city
+suffers from two persistent problems. First, measurement approaches are heterogeneous
+and rarely reproducible \citep{Logan2022}: some studies use Euclidean buffers, others
+rely on network-based travel times, and the most rigorous contributions draw on
+smartphone mobility traces \citep{Abbiasov2024} that are costly, proprietary, and
+unavailable for most municipalities outside major metropolitan areas. Second,
+little attention has been paid to whether 15-minute city accessibility is equitably
+distributed: a city may perform well on average while leaving peripheral or
+economically disadvantaged neighbourhoods systematically underserved.
+
+Bologna offers an instructive case. A compact, historically walkable city of around
+400,000 residents, it is often cited as a model of Italian urban quality. At the
+same time, it is undergoing significant residential expansion and public investment,
+raising the question of whether new and peripheral areas maintain the service
+proximity of the historic core---and whether any gaps in proximity track neighbourhood
+socioeconomic conditions. This thesis addresses both questions using an open-data
+pipeline designed to be replicable for any Italian city with adequate OpenStreetMap
+coverage.
+
+% -----------------------------------------------------------------------
+\section{Research Questions and Objectives}
+% -----------------------------------------------------------------------
+
+Three research questions organise the thesis:
+
+\begin{enumerate}[leftmargin=*, label=\textbf{RQ\arabic*.}]
+
+  \item \textbf{How well does Bologna's built environment support 15-minute city
+        accessibility?} Specifically: what share of residential H3 cells satisfies a
+        walking-distance threshold for each essential service category, and how do
+        spatial distributions of \textit{kdist} and \textit{qK} vary across the city?
+
+  \item \textbf{How sensitive are the accessibility indicators to key methodological
+        choices?} The analysis stress-tests three sources of sensitivity: (a) the
+        definition of residential cells (inclusive vs.\ conservative scenarios);
+        (b) the treatment of green and park spaces (area threshold, accessibility
+        filters, land-use classification mode); and (c) spatial resolution of the
+        hexagonal grid (H3 resolution 9 vs.\ 8).
+
+  \item \textbf{Is 15-minute city accessibility in Bologna equitably distributed across
+        socioeconomic groups?} Using two socioeconomic proxies, the study asks whether
+        residential cells in lower-income or more deprived neighbourhoods face
+        systematically higher distances to essential services or lower \textit{qK}
+        scores, controlling for distance from the city centre and service supply density.
+
+\end{enumerate}
+
+The corresponding objectives are to: (i) construct a fully reproducible, open-data
+measurement pipeline; (ii) compute and map the three accessibility indicators for all
+residential cells in Bologna; (iii) conduct structured sensitivity analyses on
+residential definition and green space treatment; and (iv) analyse the socioeconomic
+distribution of accessibility outcomes and draw policy conclusions.
+
+% -----------------------------------------------------------------------
+\section{Background and Literature}
+% -----------------------------------------------------------------------
+
+\subsection{The 15-Minute City}
+
+The concept was formally articulated by \citet{Moreno2021}, who identified six
+essential urban functions---living, working, supplying, caring, learning, and
+enjoying---that should be reachable within fifteen minutes by non-motorised modes.
+It builds on longstanding traditions in planning: Jane Jacobs's
+\citeyear{Jacobs1961} advocacy for mixed-use, fine-grained urbanism; the New
+Urbanist \textit{transect}; and European planning doctrines on urban compactness
+and the \textit{città dei 15 minuti}. Recent empirical work has begun to operationalise
+the concept rigorously. \citet{Abbiasov2024} use large-scale mobility data across
+cities on multiple continents to construct quantitative 15-minute city scores, finding
+high variation both within and between cities and a significant association between
+proximity-based accessibility and socioeconomic outcomes.
+
+\subsection{Measurement Approaches}
+
+Existing approaches fall into three broad categories. \textit{Network-based methods}
+compute travel time or distance along the street network, offering precision at
+significant computational cost \citep{Logan2022}. \textit{Buffer-based methods} define
+catchment areas as Euclidean or isochrone radii from residential locations, sacrificing
+some realism for simplicity and comparability. \textit{Mobility-based methods},
+pioneered by \citet{Abbiasov2024}, use observed individual movement data to measure
+\textit{revealed} accessibility---whether residents actually reach services within
+threshold distances---rather than \textit{potential} accessibility. This thesis
+adopts the supply-side approach, constructing potential accessibility indicators from
+OpenStreetMap data as a scalable proxy for the mobility-based framework, consistent
+with the approach's open-data objectives.
+
+\subsection{OpenStreetMap in Urban Analytics}
+
+OpenStreetMap (OSM) has established itself as a viable source of amenity data for
+research \citep{Barrington-Leigh2017}. Italian cities exhibit particularly high OSM
+completeness for the point-of-interest categories relevant to 15-minute city analysis
+\citep{Brovelli2019}, including food retail, healthcare, education, public transport
+nodes, and recreational infrastructure. The H3 discrete global grid system developed
+by Uber \citep{UberH3} provides a computationally efficient, scale-consistent spatial
+framework that avoids the modifiable areal unit problem associated with administrative
+boundaries and enables straightforward multi-resolution analysis.
+
+\subsection{Urban Accessibility and Socioeconomic Equity}
+
+A growing body of literature documents that proximity to urban services is not
+uniformly distributed across socioeconomic groups. Studies in multiple European cities
+find that lower-income neighbourhoods tend to face worse access to high-quality green
+space, primary healthcare, and fresh food retail \citep[see, e.g.,][]{Talen2011,
+Apparicio2008}. The equity dimension remains comparatively underexplored in
+explicitly 15-minute city frameworks, representing a gap that the third research
+question of this thesis directly addresses.
+
+% -----------------------------------------------------------------------
+\section{Data}
+% -----------------------------------------------------------------------
+
+\subsection{Study Area and Spatial Grid}
+
+The study area is the municipality of Bologna (\textit{Comune di Bologna}),
+covering approximately 140~km\textsuperscript{2}. The primary spatial framework uses
+H3 hexagonal cells at resolution~9 (average cell area $\approx$ 0.105
+km\textsuperscript{2}; average edge length $\approx$ 174~m), which approximates a
+brisk five-minute walk. Resolution~8 (area $\approx$ 0.74~km\textsuperscript{2}) is
+used for sensitivity analysis. The full grid comprises 1,306 H3 cells intersecting
+the municipal boundary, of which 1,051 contain at least one OpenStreetMap feature.
+
+\subsection{Service Supply: Points of Interest}
+
+POI data are extracted from the OpenStreetMap Geofabrik dump for North-East Italy
+(\texttt{nord-est-latest.osm.pbf}) using \texttt{osmium} and \texttt{osmnx}. POIs
+are classified into a two-tier taxonomy: a stable set of 15--20 categories for
+supply description and a canonical ``essential 10'' subset used in all accessibility
+computations (Table~\ref{tab:taxonomy}). The taxonomy is validated against standard
+Italian planning references and the categorisation adopted by \citet{Abbiasov2024}.
+
+\begin{table}[ht]
+\centering
+\caption{Essential service taxonomy (core 10 categories)}
+\label{tab:taxonomy}
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Category} & \textbf{Representative OSM tags} \\
+\midrule
+Groceries          & \texttt{shop=supermarket}, \texttt{shop=convenience} \\
+Healthcare         & \texttt{amenity=clinic}, \texttt{amenity=pharmacy} \\
+Education          & \texttt{amenity=school}, \texttt{amenity=university} \\
+Childcare          & \texttt{amenity=kindergarten}, \texttt{amenity=childcare} \\
+Parks \& Green     & Area-based: \texttt{leisure=park}, \texttt{landuse=grass}, \texttt{natural=*} \\
+Transport          & \texttt{highway=bus\_stop}, \texttt{railway=tram\_stop} \\
+Daily services     & \texttt{amenity=post\_office}, \texttt{amenity=bank} \\
+Civic services     & \texttt{amenity=library}, \texttt{amenity=community\_centre} \\
+Sport \& Fitness   & \texttt{leisure=fitness\_centre}, \texttt{leisure=sports\_centre} \\
+Mobility services  & \texttt{amenity=bicycle\_rental}, \texttt{amenity=car\_sharing} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Green and park spaces are handled separately from other POI categories, because their
+relevant unit is area rather than count. Green cells are identified from
+\texttt{leisure}, \texttt{landuse}, and \texttt{natural} OSM polygons, subject to
+filters on minimum area (configurable via \texttt{GREEN\_MIN\_AREA\_M2}), fractional
+coverage of the H3 cell (\texttt{GREEN\_MIN\_FRAC}), and accessibility attributes
+(\texttt{access=yes/foot=yes}; fee-required areas are excluded). This area-based
+approach is one of the sensitivity dimensions explored in RQ2.
+
+\subsection{Residential Cells}
+
+Residential H3 cells are defined in two scenarios to bracket uncertainty about
+where people live. The \textit{inclusive} scenario (\texttt{home\_incl}) retains all
+cells with any residential building footprint or residential land-use polygon,
+yielding 821 home cells. The \textit{conservative} scenario (\texttt{home\_cons})
+restricts to cells with building footprints only and applies a minimum residential
+building count filter (\texttt{HOME\_MIN\_BUILDINGS}$\geq$2), yielding 337 cells.
+All main results are reported for the inclusive scenario; the conservative scenario
+serves as a robustness check.
+
+\subsection{Socioeconomic Data}
+
+For RQ3, two socioeconomic proxy variables are joined to residential H3 cells via
+spatial overlay with administrative sub-unit polygons. The primary variable
+(\textbf{Variable A}) is [to be confirmed with supervisor---candidate indicators
+include census-based income quintiles at the \textit{sezione di censimento} level,
+ISTAT deprivation indices, or property value proxies from OMI zones]. The robustness
+variable (\textbf{Variable B}) provides a cross-check on the main specification.
+Controls in regression models include distance from the city centre (Piazza Maggiore),
+overall POI density per cell, and green space fraction.
+
+% -----------------------------------------------------------------------
+\section{Methodology}
+% -----------------------------------------------------------------------
+
+\subsection{Accessibility Indicators}
+
+Three indicators are computed for each residential H3 cell $i$ in the essential-10
+taxonomy:
+
+\paragraph{K-distance (\textit{kdist}).}
+The $k$-distance is the Haversine distance in kilometres from home cell $i$ to the
+nearest supply cell that completes coverage of all ten essential categories:
+\[
+  \textit{kdist}_i = \max_{k \in K}\; d(i,\, \text{nearest cell with category } k)
+\]
+where $d(\cdot)$ is the Haversine distance between cell centroids. The associated
+cell-count metric (\textit{kdist\_cells}) counts the number of hexagonal rings
+separating cell $i$ from that supply cell. A lower \textit{kdist} indicates that all
+essential categories are reachable within a compact area.
+
+\paragraph{K-frequency proxy (\textit{kfreq}).}
+Within each radius $r \in \{1, 3, 5\}$ km, the frequency proxy for category $k$
+at cell $i$ is:
+\[
+  \textit{kfreq}_{ik,r} = \log\!\left(1 + n_{ik,r}\right)
+\]
+where $n_{ik,r}$ is the count of POIs of category $k$ within radius $r$ of cell $i$.
+Park and green-area cells are excluded from this count (their contribution is captured
+separately via the area-based supply indicator). The log-transformation dampens the
+influence of extreme POI concentrations in the city centre.
+
+\paragraph{Quality-of-K score (\textit{qK}).}
+For a given radius $r$, the \textit{qK} score is the Jaccard similarity between the
+set of essential categories covered within radius $r$ and the baseline coverage set
+defined by \textit{kdist}:
+\[
+  qK_{i,r}
+  = \frac{\left|\mathcal{C}_{i,r}^{\,\text{kfreq}} \cap \mathcal{C}_{i}^{\,\text{kdist}}\right|}
+         {\left|\mathcal{C}_{i,r}^{\,\text{kfreq}} \cup \mathcal{C}_{i}^{\,\text{kdist}}\right|}
+\]
+where $\mathcal{C}_{i,r}^{\,\text{kfreq}}$ is the set of categories with
+$\textit{kfreq}_{ik,r}>0$ and $\mathcal{C}_{i}^{\,\text{kdist}}$ is the set of
+categories reachable at the \textit{kdist} distance. A \textit{qK} score of 1
+indicates that the fixed radius $r$ covers exactly the same categories as the
+theoretical minimum-distance solution; a score below 1 indicates that one or more
+categories are only accessible beyond the fixed radius.
+
+\subsection{Sensitivity Analysis (RQ2)}
+
+Three sensitivity dimensions are evaluated systematically:
+
+\begin{enumerate}
+  \item \textbf{Residential definition}: main results with \texttt{home\_incl}
+        ($n=821$) are compared against \texttt{home\_cons} ($n=337$), reporting
+        differences in \textit{kdist} distributions and \textit{qK} coverage rates.
+
+  \item \textbf{Green space treatment}: four parameter combinations varying
+        \texttt{GREEN\_MIN\_AREA\_M2}, \texttt{GREEN\_MIN\_FRAC}, and
+        \texttt{GREEN\_MODE} are run, and the sensitivity of ``Parks \& Green''
+        supply coverage and overall \textit{kdist}/\textit{qK} to these choices
+        is tabulated.
+
+  \item \textbf{Spatial resolution}: results at H3 resolution~9 (main) are
+        compared against resolution~8. The comparison focuses on whether coarser
+        cells materially change the distributional picture or mask local variation,
+        and provides a justification for the choice of resolution~9 as the main
+        specification.
+\end{enumerate}
+
+Each sensitivity run is summarised in a compact comparison table and 2--3 plots; the
+goal is to demonstrate robustness without overwhelming the reader with redundant maps.
+
+\subsection{Urban Interpretation (RQ1)}
+
+Beyond aggregate distributions, the analysis identifies specific under-served clusters
+using the \textit{kdist\_bottleneck\_cat} variable, which records the category that
+imposes the maximum \textit{kdist} for each home cell. Spatial autocorrelation
+(Moran's $I$) is applied to \textit{kdist} and \textit{qK} to detect clustering of
+low-accessibility cells. Three to five illustrative ``vignette'' areas are selected
+to ground the quantitative findings in legible urban narratives.
+
+\subsection{Equity Analysis (RQ3)}
+
+The equity analysis proceeds in three steps. First, residential cells are ranked into
+quintiles by the chosen socioeconomic proxy and descriptive statistics for
+\textit{kdist} and \textit{qK} are reported by quintile. Second, OLS regression
+models are estimated with \textit{kdist} and \textit{qK} as dependent variables and
+the socioeconomic proxy as the key regressor, controlling for distance from the city
+centre, POI density, and green fraction. Third, the results are replicated using the
+conservative home scenario as a robustness check.
+
+% -----------------------------------------------------------------------
+\section{Expected Contributions}
+% -----------------------------------------------------------------------
+
+The thesis makes contributions on three levels. \textit{Methodologically}, it
+produces a fully reproducible, open-source pipeline—parameterised via environment
+variables and executable end-to-end from a single runner script—that can be applied
+to any Italian municipality with adequate OSM coverage. The Jaccard-based \textit{qK}
+metric and the area-based green space treatment are methodological refinements over
+existing buffer-count approaches. \textit{Empirically}, the study provides the first
+systematic, cell-level accessibility profile of Bologna under the 15-minute city
+paradigm, including a sensitivity-tested evidence base and a spatial diagnosis of
+bottleneck service categories. \textit{In policy terms}, the equity analysis
+translates the spatial results into a distributional assessment directly relevant to
+Bologna's urban planning agenda and to the PNRR's proximity-based regeneration axis,
+with potential for extension to other Emilian cities (e.g.\ Milan) in future work.
+
+% -----------------------------------------------------------------------
+\section{Research Timeline}
+% -----------------------------------------------------------------------
+
+The thesis follows an eight-step pipeline (see Figure~\ref{fig:gantt}), progressing
+from data infrastructure to equity analysis and writing.
+
+\begin{figure}[ht]
+\centering
+\begin{ganttchart}[
+    hgrid,
+    vgrid,
+    x unit=0.9cm,
+    y unit chart=0.65cm,
+    bar/.style={fill=gray!50},
+    bar label font=\small,
+    group label font=\small\bfseries,
+    title label font=\small,
+    milestone label font=\small,
+    time slot format=isodate-yearmonth,
+    compress calendar
+]{2025-10}{2026-06}
+  \gantttitlecalendar{year, month=shortname} \\
+  \ganttbar{Step 1--2: Supply \& Home definition}{2025-10}{2025-12} \\
+  \ganttbar{Step 3: Accessibility metrics}{2026-01}{2026-02} \\
+  \ganttbar{Step 4: Join \& Maps}{2026-02}{2026-02} \\
+  \ganttbar{Step 5: Sensitivity analyses}{2026-02}{2026-03} \\
+  \ganttbar{Step 6: Urban interpretation}{2026-03}{2026-04} \\
+  \ganttbar{Step 7: Equity analysis}{2026-03}{2026-04} \\
+  \ganttbar{Step 8: Writing \& submission}{2026-04}{2026-06} \\
+\end{ganttchart}
+\caption{Indicative research timeline by pipeline step.}
+\label{fig:gantt}
+\end{figure}
+
+% -----------------------------------------------------------------------
+\section{Data and Ethical Considerations}
+% -----------------------------------------------------------------------
+
+The study uses exclusively open, non-personal data sources. OpenStreetMap data are
+licensed under the Open Database Licence (ODbL). Any administrative socioeconomic
+data used in RQ3 will be sourced from public ISTAT repositories at aggregate spatial
+units; no individual-level data are collected or processed. All code, intermediate
+datasets, and output packs will be deposited in a public repository upon thesis
+submission, consistent with the pipeline's open-science objectives.
+
+% -----------------------------------------------------------------------
+\section*{References}
+% -----------------------------------------------------------------------
+
+\begingroup
+\setstretch{1.0}
+\small
+\begin{thebibliography}{99}
+
+\bibitem[Abbiasov et~al.(2024)]{Abbiasov2024}
+Abbiasov, T., Heine, C., Sabouri, S., Papacharalambous, M., Santi, P.,
+Glaeser, E., \& Ratti, C. (2024).
+\newblock The 15-minute city quantified using human mobility data.
+\newblock \textit{[Journal, volume, and page numbers: please verify against the PDF
+in \texttt{references\_papers/}.]}
+
+\bibitem[Apparicio et~al.(2008)]{Apparicio2008}
+Apparicio, P., Abdelmajid, M., Riva, M., \& Shearmur, R. (2008).
+\newblock Comparing alternative approaches to measuring the geographical
+accessibility of urban health services: Distance types and aggregation-error
+issues.
+\newblock \textit{International Journal of Health Geographics}, 7(7).
+
+\bibitem[Barrington-Leigh and Millard-Ball(2017)]{Barrington-Leigh2017}
+Barrington-Leigh, C., \& Millard-Ball, A. (2017).
+\newblock The world's user-generated road map is more than 80\% complete.
+\newblock \textit{PLOS ONE}, 12(8), e0180698.
+
+\bibitem[Brovelli et~al.(2019)]{Brovelli2019}
+Brovelli, M.A., Minghini, M., Moreno-Sanchez, R., \& Oliveira, R. (2019).
+\newblock Free and open source software for geospatial applications (FOSS4G)
+to support future earth.
+\newblock \textit{International Journal of Digital Earth}, 10(4), 386--404.
+
+\bibitem[Jacobs(1961)]{Jacobs1961}
+Jacobs, J. (1961).
+\newblock \textit{The Death and Life of Great American Cities}.
+\newblock Random House, New York.
+
+\bibitem[Logan et~al.(2022)]{Logan2022}
+Logan, T.M., Adams, T., Guo, Y., Tombe, K., \& Krueger, T. (2022).
+\newblock Measuring urban accessibility: A transfer learning approach using
+geographic information systems.
+\newblock \textit{Environment and Planning B: Urban Analytics and City Science},
+49(2), 540--556.
+
+\bibitem[Moreno et~al.(2021)]{Moreno2021}
+Moreno, C., Allam, Z., Chabaud, D., Gall, C., \& Pratlong, F. (2021).
+\newblock Introducing the ``15-minute city'': Sustainability, resilience and
+place identity in future post-pandemic cities.
+\newblock \textit{Smart Cities}, 4(1), 93--111.
+
+\bibitem[Talen and Anselin(2011)]{Talen2011}
+Talen, E., \& Anselin, L. (2011).
+\newblock Assessing spatial equity: An evaluation of measures of accessibility
+to public playgrounds.
+\newblock \textit{Environment and Planning A}, 30(4), 595--613.
+
+\bibitem[Uber(2018)]{UberH3}
+Uber Technologies. (2018).
+\newblock H3: Uber's hexagonal hierarchical spatial index.
+\newblock \textit{Uber Engineering Blog}.
+\newblock \url{https://eng.uber.com/h3/}.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

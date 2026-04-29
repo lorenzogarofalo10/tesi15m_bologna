@@ -1,0 +1,76 @@
+missing_pattern,n_cells,share_of_nan_cells_pct,qk_col,radius_km
+Culture,49,16.61,qk_r1km,1.0
+Culture + Daily services + Education + Groceries + Healthcare,27,9.15,qk_r1km,1.0
+Civic services + Culture + Daily services + Education + Groceries + Healthcare,15,5.08,qk_r1km,1.0
+Civic services + Culture + Daily services + Education + Healthcare,12,4.07,qk_r1km,1.0
+Culture + Daily services + Groceries + Healthcare,11,3.73,qk_r1km,1.0
+Daily services + Groceries,10,3.39,qk_r1km,1.0
+Culture + Daily services + Education + Groceries,8,2.71,qk_r1km,1.0
+Civic services + Culture + Daily services + Dining + Education + Groceries + Healthcare + Parks & green + Sport & fitness,7,2.37,qk_r1km,1.0
+Culture + Daily services + Dining + Groceries + Healthcare,7,2.37,qk_r1km,1.0
+Daily services + Groceries + Healthcare,7,2.37,qk_r1km,1.0
+Civic services + Daily services + Education + Groceries + Healthcare,6,2.03,qk_r1km,1.0
+Culture + Daily services + Education + Healthcare,6,2.03,qk_r1km,1.0
+Culture + Daily services + Groceries,6,2.03,qk_r1km,1.0
+Civic services + Culture + Daily services + Education + Groceries + Healthcare + Parks & green,6,2.03,qk_r1km,1.0
+Education,6,2.03,qk_r1km,1.0
+Healthcare,6,2.03,qk_r1km,1.0
+Culture + Daily services + Dining + Groceries,5,1.69,qk_r1km,1.0
+Civic services + Culture + Daily services + Dining + Education + Groceries + Healthcare + Sport & fitness,5,1.69,qk_r1km,1.0
+Culture + Daily services + Education + Groceries + Parks & green,5,1.69,qk_r1km,1.0
+Civic services + Culture + Daily services + Dining + Education + Groceries + Healthcare + Parks & green,4,1.36,qk_r1km,1.0
+Civic services + Culture + Daily services + Dining + Education + Groceries + Healthcare,4,1.36,qk_r1km,1.0
+Civic services + Culture + Daily services + Education + Groceries + Healthcare + Sport & fitness,4,1.36,qk_r1km,1.0
+Culture + Education,4,1.36,qk_r1km,1.0
+Culture + Daily services,4,1.36,qk_r1km,1.0
+Civic services + Culture + Daily services + Dining + Education + Groceries + Healthcare + Transport,4,1.36,qk_r1km,1.0
+Civic services + Culture + Daily services + Education + Groceries + Healthcare + Parks & green + Sport & fitness,4,1.36,qk_r1km,1.0
+Groceries + Healthcare,4,1.36,qk_r1km,1.0
+Daily services + Education + Groceries,3,1.02,qk_r1km,1.0
+Culture + Daily services + Healthcare,3,1.02,qk_r1km,1.0
+Daily services + Dining + Groceries + Healthcare,3,1.02,qk_r1km,1.0
+Culture + Daily services + Dining + Education + Groceries + Healthcare + Sport & fitness,3,1.02,qk_r1km,1.0
+Civic services + Culture + Daily services + Education + Groceries + Healthcare + Sport & fitness + Transport,2,0.68,qk_r1km,1.0
+Culture + Daily services + Education,2,0.68,qk_r1km,1.0
+Daily services + Education,2,0.68,qk_r1km,1.0
+Culture + Education + Healthcare + Parks & green + Sport & fitness,2,0.68,qk_r1km,1.0
+Daily services + Education + Sport & fitness,2,0.68,qk_r1km,1.0
+Groceries,2,0.68,qk_r1km,1.0
+Civic services + Culture + Daily services + Dining + Groceries + Healthcare + Sport & fitness,2,0.68,qk_r1km,1.0
+Civic services + Culture + Daily services + Education + Groceries + Healthcare + Transport,2,0.68,qk_r1km,1.0
+Culture + Healthcare + Parks & green + Sport & fitness,2,0.68,qk_r1km,1.0
+Culture + Healthcare + Sport & fitness,2,0.68,qk_r1km,1.0
+Culture + Daily services + Education + Healthcare + Parks & green + Sport & fitness,2,0.68,qk_r1km,1.0
+Culture + Parks & green,1,0.34,qk_r1km,1.0
+Civic services + Daily services + Healthcare,1,0.34,qk_r1km,1.0
+Daily services,1,0.34,qk_r1km,1.0
+Daily services + Healthcare,1,0.34,qk_r1km,1.0
+Civic services + Daily services + Education + Healthcare,1,0.34,qk_r1km,1.0
+Civic services + Daily services + Dining + Education + Groceries + Healthcare,1,0.34,qk_r1km,1.0
+Civic services + Culture + Daily services + Dining + Healthcare,1,0.34,qk_r1km,1.0
+Healthcare + Parks & green + Sport & fitness,1,0.34,qk_r1km,1.0
+Healthcare + Sport & fitness,1,0.34,qk_r1km,1.0
+Culture + Healthcare,1,0.34,qk_r1km,1.0
+Culture + Daily services + Education + Groceries + Healthcare + Parks & green + Sport & fitness,1,0.34,qk_r1km,1.0
+Civic services + Culture + Daily services + Education + Groceries + Healthcare + Parks & green + Sport & fitness + Transport,1,0.34,qk_r1km,1.0
+Civic services + Culture + Daily services + Education,1,0.34,qk_r1km,1.0
+Civic services + Daily services + Education + Groceries + Healthcare + Sport & fitness,1,0.34,qk_r1km,1.0
+Culture + Education + Groceries + Sport & fitness,1,0.34,qk_r1km,1.0
+Dining + Healthcare,1,0.34,qk_r1km,1.0
+Civic services + Culture + Daily services + Dining + Education + Groceries + Healthcare + Sport & fitness + Transport,1,0.34,qk_r1km,1.0
+Culture + Daily services + Dining + Education + Groceries + Healthcare,1,0.34,qk_r1km,1.0
+Culture + Daily services + Education + Groceries + Healthcare + Parks & green,1,0.34,qk_r1km,1.0
+Civic services + Daily services + Groceries + Healthcare,1,0.34,qk_r1km,1.0
+Education + Groceries,1,0.34,qk_r1km,1.0
+Daily services + Education + Groceries + Healthcare,1,0.34,qk_r1km,1.0
+Daily services + Education + Groceries + Healthcare + Transport,1,0.34,qk_r1km,1.0
+Civic services + Culture + Daily services + Groceries + Healthcare,1,0.34,qk_r1km,1.0
+Culture + Dining + Education + Groceries + Healthcare,1,0.34,qk_r1km,1.0
+Daily services,10,30.3,qk_r3km,3.0
+Daily services + Education + Healthcare,9,27.27,qk_r3km,3.0
+Daily services + Healthcare,6,18.18,qk_r3km,3.0
+Culture + Daily services + Healthcare,3,9.09,qk_r3km,3.0
+Culture + Daily services,3,9.09,qk_r3km,3.0
+Healthcare,1,3.03,qk_r3km,3.0
+Daily services + Groceries,1,3.03,qk_r3km,3.0
+Daily services,9,100.0,qk_r5km,5.0

@@ -1,0 +1,7 @@
+spec,inc_var,coef,se,pval,stars,N,R2
+B_livelli,reddito_mediano_k,0.031234,0.007285,0.0,***,809,0.505
+B_log,reddito_mediano_k,0.010576,0.003126,0.0007,***,809,0.582
+D1_reddito_medio,reddito_medio_k,0.040875,0.003548,0.0,***,820,0.664
+D2_idise_2021,idise_2021,0.023645,0.009516,0.013,**,524,0.529
+D3_qk_r1km,reddito_mediano_k,0.000267,0.002603,0.9183,,515,0.244
+D4_no_colli,reddito_mediano_k,0.030589,0.007288,0.0,***,789,0.494

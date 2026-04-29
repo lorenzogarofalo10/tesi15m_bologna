@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 *)",
+      "Bash(pip install *)",
+      "Bash(curl -s \"https://opendata.comune.bologna.it/api/explore/v2.1/catalog/datasets/redditi-per-area-statistica/records?limit=5\")",
+      "Bash(curl -s \"https://opendata.comune.bologna.it/api/explore/v2.1/catalog/datasets/redditi-per-area-statistica/records?limit=1380&offset=0\")",
+      "Bash(curl -s \"https://opendata.comune.bologna.it/api/explore/v2.1/catalog/datasets/redditi-per-area-statistica/records?limit=100&offset=0\")",
+      "Bash(curl -s \"https://opendata.comune.bologna.it/api/explore/v2.1/catalog/datasets?q=area+statistica&limit=10\")",
+      "Bash(curl -s \"https://opendata.comune.bologna.it/api/explore/v2.1/catalog/datasets?q=aree+statistiche+confini&limit=10\")",
+      "Bash(curl -s \"https://opendata.comune.bologna.it/api/explore/v2.1/catalog/datasets?q=quartieri+confini&limit=10\")",
+      "Bash(curl -s \"https://opendata.comune.bologna.it/api/explore/v2.1/catalog/datasets?limit=100&offset=0\")",
+      "Bash(curl -s \"https://opendata.comune.bologna.it/api/explore/v2.1/catalog/datasets/idise-2021-per-area-statistica/records?limit=3\")",
+      "Bash(curl -s \"https://opendata.comune.bologna.it/api/explore/v2.1/catalog/datasets?limit=100&offset=100\")",
+      "Bash(curl -s \"https://opendata.comune.bologna.it/api/explore/v2.1/catalog/datasets?limit=100&offset=200\")",
+      "Bash(curl -s \"https://opendata.comune.bologna.it/api/explore/v2.1/catalog/datasets?limit=100&offset=200&refine=features.geo\")",
+      "Bash(curl -s \"https://opendata.comune.bologna.it/api/explore/v2.1/catalog/datasets/popolazione-residente-per-stato-civile-per-quartiere-zona-area-statistica-serie-/records?limit=3\")",
+      "Bash(curl -s \"https://opendata.comune.bologna.it/api/explore/v2.1/catalog/datasets/popolazione-residente-per-stato-civile-per-quartiere-zona-area-statistica-serie-/records?limit=5&where=anno=2021\")",
+      "Bash(curl -s \"https://opendata.comune.bologna.it/api/explore/v2.1/catalog/datasets/popolazione-residente-per-stato-civile-per-quartiere-zona-area-statistica-serie-/records?limit=3&refine=anno%3A2021&refine=sesso%3AFemmine&refine=stato_civile%3ACelibe%2FNubile\")",
+      "Bash(curl -s \"https://opendata.comune.bologna.it/api/explore/v2.1/catalog/datasets/popolazione-residente-per-stato-civile-per-quartiere-zona-area-statistica-serie-/records?limit=100&select=codice_area_statistica,area_statistica,geo_shape&group_by=codice_area_statistica,area_statistica,geo_shape\")",
+      "Bash(python *)"
+    ]
+  }
+}

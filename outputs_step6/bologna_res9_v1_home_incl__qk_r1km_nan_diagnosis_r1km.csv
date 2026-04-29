@@ -1,0 +1,296 @@
+h3,reason,n_supply_within_radius,missing_targets_within_radius
+891ea058127ffff,supply_within_radius_but_cannot_cover_targets,14,"Culture,Dining,Education,Groceries,Healthcare"
+891ea05812fffff,supply_within_radius_but_cannot_cover_targets,17,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare"
+891ea0581a7ffff,supply_within_radius_but_cannot_cover_targets,14,"Healthcare,Sport & fitness"
+891ea05826bffff,supply_within_radius_but_cannot_cover_targets,26,Culture
+891ea058327ffff,supply_within_radius_but_cannot_cover_targets,20,"Groceries,Healthcare"
+891ea058493ffff,supply_within_radius_but_cannot_cover_targets,24,Education
+891ea058503ffff,supply_within_radius_but_cannot_cover_targets,8,"Culture,Daily services,Education,Groceries,Healthcare,Parks & green"
+891ea05850bffff,supply_within_radius_but_cannot_cover_targets,10,"Daily services,Education,Groceries"
+891ea05850fffff,supply_within_radius_but_cannot_cover_targets,8,"Culture,Daily services,Education,Groceries,Healthcare"
+891ea058513ffff,supply_within_radius_but_cannot_cover_targets,11,"Civic services,Daily services,Groceries,Healthcare"
+891ea058523ffff,supply_within_radius_but_cannot_cover_targets,8,"Culture,Daily services,Education,Groceries,Healthcare"
+891ea058533ffff,supply_within_radius_but_cannot_cover_targets,6,"Culture,Daily services,Education,Groceries,Healthcare"
+891ea058537ffff,supply_within_radius_but_cannot_cover_targets,5,"Culture,Daily services,Education,Groceries,Healthcare"
+891ea05853bffff,supply_within_radius_but_cannot_cover_targets,8,"Culture,Daily services,Education,Groceries,Healthcare"
+891ea058543ffff,supply_within_radius_but_cannot_cover_targets,17,"Daily services,Education,Groceries"
+891ea058547ffff,supply_within_radius_but_cannot_cover_targets,10,"Daily services,Education,Groceries"
+891ea05854fffff,supply_within_radius_but_cannot_cover_targets,15,"Education,Groceries"
+891ea058563ffff,supply_within_radius_but_cannot_cover_targets,14,Education
+891ea058573ffff,supply_within_radius_but_cannot_cover_targets,10,"Culture,Daily services,Education,Groceries,Healthcare"
+891ea058577ffff,supply_within_radius_but_cannot_cover_targets,11,"Culture,Education"
+891ea05857bffff,supply_within_radius_but_cannot_cover_targets,15,Education
+891ea05858bffff,supply_within_radius_but_cannot_cover_targets,14,Healthcare
+891ea05858fffff,supply_within_radius_but_cannot_cover_targets,8,"Civic services,Culture,Daily services,Groceries,Healthcare"
+891ea05859bffff,supply_within_radius_but_cannot_cover_targets,11,"Culture,Healthcare"
+891ea0585a3ffff,supply_within_radius_but_cannot_cover_targets,5,"Culture,Daily services,Education,Groceries,Healthcare"
+891ea0585abffff,supply_within_radius_but_cannot_cover_targets,5,"Culture,Daily services,Education,Groceries,Healthcare"
+891ea0585d3ffff,supply_within_radius_but_cannot_cover_targets,18,Healthcare
+891ea0585d7ffff,supply_within_radius_but_cannot_cover_targets,15,Healthcare
+891ea058c13ffff,supply_within_radius_but_cannot_cover_targets,4,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare,Sport & fitness"
+891ea058c53ffff,supply_within_radius_but_cannot_cover_targets,12,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare,Sport & fitness"
+891ea058c5bffff,supply_within_radius_but_cannot_cover_targets,13,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare,Sport & fitness"
+891ea058c8bffff,supply_within_radius_but_cannot_cover_targets,5,"Culture,Daily services,Dining,Education,Groceries,Healthcare,Sport & fitness"
+891ea058cc3ffff,supply_within_radius_but_cannot_cover_targets,12,"Culture,Healthcare,Sport & fitness"
+891ea058cd3ffff,supply_within_radius_but_cannot_cover_targets,9,"Culture,Healthcare,Parks & green,Sport & fitness"
+891ea058e0fffff,supply_within_radius_but_cannot_cover_targets,6,"Civic services,Culture,Daily services,Education,Groceries,Healthcare"
+891ea058e13ffff,supply_within_radius_but_cannot_cover_targets,14,"Culture,Education,Groceries,Healthcare"
+891ea058e43ffff,supply_within_radius_but_cannot_cover_targets,11,"Daily services,Groceries,Healthcare"
+891ea058e47ffff,supply_within_radius_but_cannot_cover_targets,10,"Daily services,Education,Groceries,Healthcare,Transport"
+891ea058e53ffff,supply_within_radius_but_cannot_cover_targets,16,"Groceries,Healthcare"
+891ea058e57ffff,supply_within_radius_but_cannot_cover_targets,13,"Culture,Daily services,Groceries,Healthcare"
+891ea058e73ffff,supply_within_radius_but_cannot_cover_targets,6,"Civic services,Culture,Daily services,Education,Groceries,Healthcare,Transport"
+891ea058e77ffff,supply_within_radius_but_cannot_cover_targets,3,"Civic services,Culture,Daily services,Education,Groceries,Healthcare,Transport"
+891ea058e8bffff,supply_within_radius_but_cannot_cover_targets,15,"Culture,Dining,Education,Groceries,Healthcare,Sport & fitness"
+891ea058e8fffff,supply_within_radius_but_cannot_cover_targets,12,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare,Sport & fitness"
+891ea058e97ffff,supply_within_radius_but_cannot_cover_targets,15,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare"
+891ea058e9bffff,supply_within_radius_but_cannot_cover_targets,19,"Education,Groceries,Healthcare"
+891ea058ec7ffff,supply_within_radius_but_cannot_cover_targets,17,"Groceries,Healthcare"
+891ea058ecbffff,supply_within_radius_but_cannot_cover_targets,20,"Groceries,Healthcare"
+891ea058ed7ffff,supply_within_radius_but_cannot_cover_targets,21,"Groceries,Healthcare"
+891ea059023ffff,supply_within_radius_but_cannot_cover_targets,14,"Culture,Daily services,Dining,Groceries,Healthcare"
+891ea059033ffff,supply_within_radius_but_cannot_cover_targets,14,"Culture,Daily services,Dining,Groceries,Healthcare"
+891ea059037ffff,supply_within_radius_but_cannot_cover_targets,13,"Culture,Daily services,Dining,Groceries,Healthcare"
+891ea05904bffff,supply_within_radius_but_cannot_cover_targets,8,"Civic services,Culture,Daily services,Education,Groceries,Healthcare"
+891ea059083ffff,supply_within_radius_but_cannot_cover_targets,15,"Culture,Daily services,Groceries,Healthcare"
+891ea059087ffff,supply_within_radius_but_cannot_cover_targets,17,"Culture,Daily services,Groceries,Healthcare"
+891ea05908bffff,supply_within_radius_but_cannot_cover_targets,15,"Culture,Daily services,Groceries,Healthcare"
+891ea059097ffff,supply_within_radius_but_cannot_cover_targets,17,"Daily services,Dining,Groceries,Healthcare"
+891ea05909bffff,supply_within_radius_but_cannot_cover_targets,18,"Daily services,Groceries,Healthcare"
+891ea0590a7ffff,supply_within_radius_but_cannot_cover_targets,16,"Culture,Daily services,Education,Groceries,Healthcare"
+891ea0590afffff,supply_within_radius_but_cannot_cover_targets,16,"Culture,Daily services,Dining,Groceries,Healthcare"
+891ea0590b7ffff,supply_within_radius_but_cannot_cover_targets,17,"Culture,Daily services,Education,Groceries,Healthcare"
+891ea0590c3ffff,supply_within_radius_but_cannot_cover_targets,14,"Culture,Daily services,Education,Groceries,Healthcare"
+891ea0590c7ffff,supply_within_radius_but_cannot_cover_targets,14,"Culture,Daily services,Education,Groceries,Healthcare"
+891ea0590d7ffff,supply_within_radius_but_cannot_cover_targets,16,"Culture,Daily services,Education,Groceries,Healthcare"
+891ea059113ffff,supply_within_radius_but_cannot_cover_targets,17,"Culture,Daily services,Groceries"
+891ea05911bffff,supply_within_radius_but_cannot_cover_targets,12,"Culture,Daily services,Dining,Groceries"
+891ea059127ffff,supply_within_radius_but_cannot_cover_targets,22,"Culture,Daily services,Groceries,Healthcare"
+891ea05912fffff,supply_within_radius_but_cannot_cover_targets,20,"Culture,Daily services,Groceries,Healthcare"
+891ea059137ffff,supply_within_radius_but_cannot_cover_targets,21,"Culture,Daily services,Groceries,Healthcare"
+891ea05914fffff,supply_within_radius_but_cannot_cover_targets,8,"Civic services,Culture,Daily services,Dining,Groceries,Healthcare,Sport & fitness"
+891ea059153ffff,supply_within_radius_but_cannot_cover_targets,10,"Culture,Daily services,Dining,Groceries"
+891ea05917bffff,supply_within_radius_but_cannot_cover_targets,8,"Civic services,Culture,Daily services,Dining,Groceries,Healthcare,Sport & fitness"
+891ea059183ffff,supply_within_radius_but_cannot_cover_targets,22,"Daily services,Groceries"
+891ea059187ffff,supply_within_radius_but_cannot_cover_targets,25,"Daily services,Groceries"
+891ea05918bffff,supply_within_radius_but_cannot_cover_targets,19,"Culture,Daily services,Groceries"
+891ea05918fffff,supply_within_radius_but_cannot_cover_targets,21,"Daily services,Groceries"
+891ea059193ffff,supply_within_radius_but_cannot_cover_targets,26,"Daily services,Groceries"
+891ea05919bffff,supply_within_radius_but_cannot_cover_targets,22,"Daily services,Groceries"
+891ea0591a3ffff,supply_within_radius_but_cannot_cover_targets,24,"Culture,Daily services"
+891ea0591a7ffff,supply_within_radius_but_cannot_cover_targets,25,Culture
+891ea0591afffff,supply_within_radius_but_cannot_cover_targets,23,"Culture,Daily services,Healthcare"
+891ea0591b3ffff,supply_within_radius_but_cannot_cover_targets,27,"Daily services,Groceries"
+891ea0591bbffff,supply_within_radius_but_cannot_cover_targets,23,"Daily services,Groceries"
+891ea0591cbffff,supply_within_radius_but_cannot_cover_targets,12,"Culture,Daily services,Dining,Groceries"
+891ea0591cfffff,supply_within_radius_but_cannot_cover_targets,12,"Culture,Daily services,Dining,Groceries"
+891ea0591dbffff,supply_within_radius_but_cannot_cover_targets,14,"Culture,Daily services,Dining,Groceries,Healthcare"
+891ea05920fffff,supply_within_radius_but_cannot_cover_targets,14,"Civic services,Culture,Daily services,Education,Healthcare"
+891ea05923bffff,supply_within_radius_but_cannot_cover_targets,14,"Civic services,Culture,Daily services,Education,Healthcare"
+891ea059277ffff,supply_within_radius_but_cannot_cover_targets,14,"Civic services,Culture,Daily services,Education,Healthcare"
+891ea059287ffff,supply_within_radius_but_cannot_cover_targets,8,"Civic services,Culture,Daily services,Education,Groceries,Healthcare"
+891ea0592a3ffff,supply_within_radius_but_cannot_cover_targets,13,"Civic services,Culture,Daily services,Education,Healthcare"
+891ea0592a7ffff,supply_within_radius_but_cannot_cover_targets,16,"Culture,Daily services,Education,Healthcare"
+891ea0592afffff,supply_within_radius_but_cannot_cover_targets,15,"Civic services,Culture,Daily services,Education,Healthcare"
+891ea0592b7ffff,supply_within_radius_but_cannot_cover_targets,13,"Civic services,Culture,Daily services,Education,Healthcare"
+891ea059303ffff,supply_within_radius_but_cannot_cover_targets,13,"Culture,Daily services,Education,Groceries,Healthcare"
+891ea059307ffff,supply_within_radius_but_cannot_cover_targets,9,"Culture,Daily services,Dining,Education,Groceries,Healthcare"
+891ea05930fffff,supply_within_radius_but_cannot_cover_targets,9,"Culture,Daily services,Education,Groceries,Healthcare"
+891ea059317ffff,supply_within_radius_but_cannot_cover_targets,12,"Culture,Daily services,Education,Groceries,Healthcare"
+891ea05933bffff,supply_within_radius_but_cannot_cover_targets,5,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare"
+891ea059363ffff,supply_within_radius_but_cannot_cover_targets,5,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare,Transport"
+891ea059367ffff,supply_within_radius_but_cannot_cover_targets,2,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare,Transport"
+891ea05936fffff,supply_within_radius_but_cannot_cover_targets,1,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare,Transport"
+891ea0593b7ffff,supply_within_radius_but_cannot_cover_targets,6,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare,Sport & fitness,Transport"
+891ea0593c3ffff,supply_within_radius_but_cannot_cover_targets,19,"Culture,Daily services,Education,Healthcare"
+891ea0593c7ffff,supply_within_radius_but_cannot_cover_targets,18,"Culture,Daily services,Education,Groceries,Healthcare"
+891ea0593cfffff,supply_within_radius_but_cannot_cover_targets,18,"Culture,Daily services,Education,Groceries,Healthcare"
+891ea0593d3ffff,supply_within_radius_but_cannot_cover_targets,16,"Culture,Daily services,Education,Healthcare"
+891ea0593d7ffff,supply_within_radius_but_cannot_cover_targets,18,"Culture,Daily services,Education,Groceries,Healthcare"
+891ea0593dbffff,supply_within_radius_but_cannot_cover_targets,17,"Culture,Daily services,Education,Healthcare"
+891ea059463ffff,supply_within_radius_but_cannot_cover_targets,13,"Daily services,Groceries,Healthcare"
+891ea05946bffff,supply_within_radius_but_cannot_cover_targets,11,"Civic services,Daily services,Education,Groceries,Healthcare"
+891ea059483ffff,supply_within_radius_but_cannot_cover_targets,20,Culture
+891ea059487ffff,supply_within_radius_but_cannot_cover_targets,23,Culture
+891ea059493ffff,supply_within_radius_but_cannot_cover_targets,23,Culture
+891ea059497ffff,supply_within_radius_but_cannot_cover_targets,25,Culture
+891ea05949bffff,supply_within_radius_but_cannot_cover_targets,17,Culture
+891ea0594b3ffff,supply_within_radius_but_cannot_cover_targets,26,Culture
+891ea059543ffff,supply_within_radius_but_cannot_cover_targets,20,"Daily services,Dining,Groceries,Healthcare"
+891ea059547ffff,supply_within_radius_but_cannot_cover_targets,23,"Daily services,Groceries,Healthcare"
+891ea059553ffff,supply_within_radius_but_cannot_cover_targets,21,"Dining,Healthcare"
+891ea059557ffff,supply_within_radius_but_cannot_cover_targets,23,Healthcare
+891ea05955bffff,supply_within_radius_but_cannot_cover_targets,19,"Daily services,Dining,Groceries,Healthcare"
+891ea059567ffff,supply_within_radius_but_cannot_cover_targets,24,"Daily services,Groceries"
+891ea05956bffff,supply_within_radius_but_cannot_cover_targets,16,"Daily services,Groceries,Healthcare"
+891ea059573ffff,supply_within_radius_but_cannot_cover_targets,21,"Daily services,Groceries"
+891ea059577ffff,supply_within_radius_but_cannot_cover_targets,22,"Daily services,Groceries"
+891ea05957bffff,supply_within_radius_but_cannot_cover_targets,18,"Daily services,Groceries,Healthcare"
+891ea059893ffff,supply_within_radius_but_cannot_cover_targets,19,Culture
+891ea059cdbffff,supply_within_radius_but_cannot_cover_targets,24,Culture
+891ea059d4fffff,supply_within_radius_but_cannot_cover_targets,11,Groceries
+891ea059d7bffff,supply_within_radius_but_cannot_cover_targets,7,"Culture,Education,Groceries,Sport & fitness"
+891ea059e03ffff,supply_within_radius_but_cannot_cover_targets,13,"Culture,Daily services,Groceries"
+891ea059e0bffff,supply_within_radius_but_cannot_cover_targets,8,"Culture,Daily services,Groceries"
+891ea059e93ffff,supply_within_radius_but_cannot_cover_targets,19,"Culture,Daily services,Education,Groceries,Healthcare"
+891ea059e9bffff,supply_within_radius_but_cannot_cover_targets,16,"Culture,Daily services,Groceries"
+891ea059ed7ffff,supply_within_radius_but_cannot_cover_targets,14,"Culture,Daily services,Dining,Groceries"
+891ea05a203ffff,supply_within_radius_but_cannot_cover_targets,4,"Civic services,Daily services,Education,Groceries,Healthcare,Sport & fitness"
+891ea05a20fffff,supply_within_radius_but_cannot_cover_targets,9,"Education,Sport & fitness"
+891ea05a213ffff,supply_within_radius_but_cannot_cover_targets,2,"Civic services,Culture,Daily services,Education,Groceries,Healthcare,Sport & fitness,Transport"
+891ea05a243ffff,supply_within_radius_but_cannot_cover_targets,9,"Civic services,Culture,Education"
+891ea05a247ffff,supply_within_radius_but_cannot_cover_targets,9,"Culture,Education"
+891ea05a24bffff,supply_within_radius_but_cannot_cover_targets,13,Culture
+891ea05a24fffff,supply_within_radius_but_cannot_cover_targets,12,Culture
+891ea05a253ffff,supply_within_radius_but_cannot_cover_targets,6,"Civic services,Culture,Daily services,Education,Groceries,Healthcare"
+891ea05a25bffff,supply_within_radius_but_cannot_cover_targets,8,"Civic services,Culture,Daily services,Education,Groceries,Healthcare"
+891ea05a263ffff,supply_within_radius_but_cannot_cover_targets,15,Education
+891ea05a267ffff,supply_within_radius_but_cannot_cover_targets,19,Education
+891ea05a273ffff,supply_within_radius_but_cannot_cover_targets,9,"Education,Sport & fitness"
+891ea05a277ffff,supply_within_radius_but_cannot_cover_targets,14,Education
+891ea05a27bffff,supply_within_radius_but_cannot_cover_targets,12,"Culture,Education"
+891ea05a28bffff,supply_within_radius_but_cannot_cover_targets,2,"Civic services,Culture,Daily services,Education,Groceries,Healthcare,Sport & fitness,Transport"
+891ea05a2c3ffff,supply_within_radius_but_cannot_cover_targets,3,"Civic services,Culture,Daily services,Education,Groceries,Healthcare,Sport & fitness"
+891ea05a2cbffff,supply_within_radius_but_cannot_cover_targets,3,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare,Sport & fitness"
+891ea05a2cfffff,supply_within_radius_but_cannot_cover_targets,3,"Civic services,Culture,Daily services,Education,Groceries,Healthcare,Sport & fitness"
+891ea05a2d7ffff,supply_within_radius_but_cannot_cover_targets,1,"Civic services,Culture,Daily services,Education,Groceries,Healthcare,Parks & green,Sport & fitness,Transport"
+891ea05a323ffff,supply_within_radius_but_cannot_cover_targets,6,"Culture,Education,Groceries,Healthcare"
+891ea05a327ffff,supply_within_radius_but_cannot_cover_targets,4,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare"
+891ea05a32fffff,supply_within_radius_but_cannot_cover_targets,7,"Culture,Groceries,Healthcare"
+891ea05a333ffff,supply_within_radius_but_cannot_cover_targets,7,"Culture,Daily services,Dining,Groceries,Healthcare"
+891ea05a337ffff,supply_within_radius_but_cannot_cover_targets,4,"Culture,Daily services,Dining,Education,Groceries,Healthcare,Sport & fitness"
+891ea05a33bffff,supply_within_radius_but_cannot_cover_targets,9,"Culture,Groceries,Healthcare"
+891ea05a36bffff,supply_within_radius_but_cannot_cover_targets,19,Healthcare
+891ea05a36fffff,supply_within_radius_but_cannot_cover_targets,14,Healthcare
+891ea05a373ffff,supply_within_radius_but_cannot_cover_targets,18,Culture
+891ea05a377ffff,supply_within_radius_but_cannot_cover_targets,12,"Culture,Healthcare"
+891ea05a3afffff,supply_within_radius_but_cannot_cover_targets,4,"Culture,Daily services,Dining,Groceries,Healthcare"
+891ea05aa0bffff,supply_within_radius_but_cannot_cover_targets,8,"Culture,Daily services,Education,Healthcare,Parks & green,Sport & fitness"
+891ea05aa0fffff,supply_within_radius_but_cannot_cover_targets,5,"Culture,Daily services,Education,Groceries,Healthcare,Parks & green,Sport & fitness"
+891ea05aa43ffff,supply_within_radius_but_cannot_cover_targets,14,Healthcare
+891ea05aa47ffff,supply_within_radius_but_cannot_cover_targets,12,"Culture,Healthcare,Sport & fitness"
+891ea05aa57ffff,supply_within_radius_but_cannot_cover_targets,10,"Culture,Daily services,Education,Healthcare"
+891ea05aa5bffff,supply_within_radius_but_cannot_cover_targets,13,Education
+891ea05aa63ffff,supply_within_radius_but_cannot_cover_targets,10,"Culture,Healthcare,Parks & green,Sport & fitness"
+891ea05aa67ffff,supply_within_radius_but_cannot_cover_targets,7,"Culture,Education,Healthcare,Parks & green,Sport & fitness"
+891ea05aa6bffff,supply_within_radius_but_cannot_cover_targets,14,"Healthcare,Parks & green,Sport & fitness"
+891ea05aa73ffff,supply_within_radius_but_cannot_cover_targets,8,"Culture,Education,Healthcare,Parks & green,Sport & fitness"
+891ea05aa77ffff,supply_within_radius_but_cannot_cover_targets,5,"Culture,Daily services,Education,Healthcare,Parks & green,Sport & fitness"
+891ea05ae2bffff,supply_within_radius_but_cannot_cover_targets,1,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare,Parks & green,Sport & fitness"
+891ea05ae43ffff,supply_within_radius_but_cannot_cover_targets,5,"Civic services,Culture,Daily services,Education,Groceries,Healthcare,Sport & fitness"
+891ea05ae47ffff,supply_within_radius_but_cannot_cover_targets,2,"Civic services,Culture,Daily services,Education,Groceries,Healthcare,Parks & green,Sport & fitness"
+891ea05ae4fffff,supply_within_radius_but_cannot_cover_targets,3,"Civic services,Culture,Daily services,Education,Groceries,Healthcare,Parks & green,Sport & fitness"
+891ea05ae73ffff,supply_within_radius_but_cannot_cover_targets,2,"Civic services,Culture,Daily services,Education,Groceries,Healthcare,Parks & green,Sport & fitness"
+891ea05ae7bffff,supply_within_radius_but_cannot_cover_targets,3,"Civic services,Culture,Daily services,Education,Groceries,Healthcare,Parks & green,Sport & fitness"
+891ea05aedbffff,supply_within_radius_but_cannot_cover_targets,2,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare,Parks & green,Sport & fitness"
+891ea05b027ffff,supply_within_radius_but_cannot_cover_targets,22,Culture
+891ea05b083ffff,supply_within_radius_but_cannot_cover_targets,20,Culture
+891ea05b08bffff,supply_within_radius_but_cannot_cover_targets,24,Culture
+891ea05b08fffff,supply_within_radius_but_cannot_cover_targets,23,Culture
+891ea05b093ffff,supply_within_radius_but_cannot_cover_targets,19,Culture
+891ea05b097ffff,supply_within_radius_but_cannot_cover_targets,17,Culture
+891ea05b09bffff,supply_within_radius_but_cannot_cover_targets,24,Culture
+891ea05b0a3ffff,supply_within_radius_but_cannot_cover_targets,16,Culture
+891ea05b0abffff,supply_within_radius_but_cannot_cover_targets,20,Culture
+891ea05b0bbffff,supply_within_radius_but_cannot_cover_targets,20,Culture
+891ea05b0c7ffff,supply_within_radius_but_cannot_cover_targets,24,Culture
+891ea05b0d7ffff,supply_within_radius_but_cannot_cover_targets,24,Culture
+891ea05b113ffff,supply_within_radius_but_cannot_cover_targets,22,Culture
+891ea05b153ffff,supply_within_radius_but_cannot_cover_targets,22,Culture
+891ea05b183ffff,supply_within_radius_but_cannot_cover_targets,15,Culture
+891ea05b187ffff,supply_within_radius_but_cannot_cover_targets,17,Culture
+891ea05b18bffff,supply_within_radius_but_cannot_cover_targets,16,Culture
+891ea05b18fffff,supply_within_radius_but_cannot_cover_targets,20,Culture
+891ea05b193ffff,supply_within_radius_but_cannot_cover_targets,11,"Civic services,Culture,Daily services,Education,Groceries,Healthcare"
+891ea05b197ffff,supply_within_radius_but_cannot_cover_targets,11,"Culture,Daily services,Groceries,Healthcare"
+891ea05b19bffff,supply_within_radius_but_cannot_cover_targets,13,"Culture,Daily services,Groceries,Healthcare"
+891ea05b1b3ffff,supply_within_radius_but_cannot_cover_targets,18,Culture
+891ea05b1c7ffff,supply_within_radius_but_cannot_cover_targets,20,Culture
+891ea05b1cfffff,supply_within_radius_but_cannot_cover_targets,21,Culture
+891ea05b203ffff,supply_within_radius_but_cannot_cover_targets,21,Culture
+891ea05b207ffff,supply_within_radius_but_cannot_cover_targets,25,Culture
+891ea05b20bffff,supply_within_radius_but_cannot_cover_targets,18,Culture
+891ea05b20fffff,supply_within_radius_but_cannot_cover_targets,23,Culture
+891ea05b213ffff,supply_within_radius_but_cannot_cover_targets,17,Culture
+891ea05b217ffff,supply_within_radius_but_cannot_cover_targets,22,Culture
+891ea05b21bffff,supply_within_radius_but_cannot_cover_targets,18,Culture
+891ea05b22bffff,supply_within_radius_but_cannot_cover_targets,26,Culture
+891ea05b23bffff,supply_within_radius_but_cannot_cover_targets,27,Culture
+891ea05b247ffff,supply_within_radius_but_cannot_cover_targets,14,"Culture,Daily services,Groceries"
+891ea05b267ffff,supply_within_radius_but_cannot_cover_targets,20,Culture
+891ea05b273ffff,supply_within_radius_but_cannot_cover_targets,18,Culture
+891ea05b277ffff,supply_within_radius_but_cannot_cover_targets,22,Culture
+891ea05b287ffff,supply_within_radius_but_cannot_cover_targets,21,Culture
+891ea05b28bffff,supply_within_radius_but_cannot_cover_targets,16,Culture
+891ea05b28fffff,supply_within_radius_but_cannot_cover_targets,19,Culture
+891ea05b2abffff,supply_within_radius_but_cannot_cover_targets,26,Culture
+891ea05b2bbffff,supply_within_radius_but_cannot_cover_targets,23,Culture
+891ea05b2c7ffff,supply_within_radius_but_cannot_cover_targets,16,Culture
+891ea05b42bffff,supply_within_radius_but_cannot_cover_targets,16,"Culture,Education"
+891ea05b453ffff,supply_within_radius_but_cannot_cover_targets,10,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare,Parks & green"
+891ea05b45bffff,supply_within_radius_but_cannot_cover_targets,11,"Civic services,Culture,Daily services,Education,Groceries,Healthcare"
+891ea05b467ffff,supply_within_radius_but_cannot_cover_targets,19,"Culture,Daily services,Healthcare"
+891ea05b477ffff,supply_within_radius_but_cannot_cover_targets,14,"Culture,Daily services,Education,Healthcare"
+891ea05b4cbffff,supply_within_radius_but_cannot_cover_targets,9,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare,Parks & green"
+891ea05b4cfffff,supply_within_radius_but_cannot_cover_targets,9,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare,Parks & green,Sport & fitness"
+891ea05b4d3ffff,supply_within_radius_but_cannot_cover_targets,10,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare,Parks & green"
+891ea05b4d7ffff,supply_within_radius_but_cannot_cover_targets,8,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare,Parks & green,Sport & fitness"
+891ea05b4dbffff,supply_within_radius_but_cannot_cover_targets,10,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare,Parks & green"
+891ea05b527ffff,supply_within_radius_but_cannot_cover_targets,6,"Civic services,Culture,Daily services,Education,Groceries,Healthcare"
+891ea05b52bffff,supply_within_radius_but_cannot_cover_targets,8,"Civic services,Culture,Daily services,Education,Groceries,Healthcare"
+891ea05b52fffff,supply_within_radius_but_cannot_cover_targets,9,"Civic services,Culture,Daily services,Education,Groceries,Healthcare"
+891ea05b537ffff,supply_within_radius_but_cannot_cover_targets,4,"Civic services,Culture,Daily services,Education,Groceries,Healthcare,Sport & fitness"
+891ea05b547ffff,supply_within_radius_but_cannot_cover_targets,7,"Culture,Parks & green"
+891ea05b60bffff,supply_within_radius_but_cannot_cover_targets,15,"Culture,Education"
+891ea05b61bffff,supply_within_radius_but_cannot_cover_targets,14,"Culture,Education"
+891ea05b643ffff,supply_within_radius_but_cannot_cover_targets,13,"Civic services,Culture,Daily services,Education,Healthcare"
+891ea05b64bffff,supply_within_radius_but_cannot_cover_targets,9,"Civic services,Culture,Daily services,Education,Healthcare"
+891ea05b65bffff,supply_within_radius_but_cannot_cover_targets,9,"Civic services,Culture,Daily services,Education,Healthcare"
+891ea05b663ffff,supply_within_radius_but_cannot_cover_targets,13,"Civic services,Daily services,Healthcare"
+891ea05b673ffff,supply_within_radius_but_cannot_cover_targets,15,"Civic services,Daily services,Education,Healthcare"
+891ea05b677ffff,supply_within_radius_but_cannot_cover_targets,17,Education
+891ea05b693ffff,supply_within_radius_but_cannot_cover_targets,12,"Civic services,Culture,Daily services,Education,Groceries,Healthcare"
+891ea05b697ffff,supply_within_radius_but_cannot_cover_targets,11,Groceries
+891ea296c13ffff,supply_within_radius_but_cannot_cover_targets,7,"Civic services,Daily services,Education,Groceries,Healthcare"
+891ea296c17ffff,supply_within_radius_but_cannot_cover_targets,5,"Civic services,Daily services,Education,Groceries,Healthcare"
+891ea296c3bffff,supply_within_radius_but_cannot_cover_targets,2,"Civic services,Daily services,Dining,Education,Groceries,Healthcare"
+891ea296c8fffff,supply_within_radius_but_cannot_cover_targets,8,"Civic services,Daily services,Education,Groceries,Healthcare"
+891ea296cabffff,supply_within_radius_but_cannot_cover_targets,4,"Civic services,Daily services,Education,Groceries,Healthcare"
+891ea296cbbffff,supply_within_radius_but_cannot_cover_targets,6,"Civic services,Daily services,Education,Groceries,Healthcare"
+891ea296d83ffff,no_supply_within_radius,0,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare,Parks & green,Sport & fitness,Transport"
+891ea296d97ffff,supply_within_radius_but_cannot_cover_targets,1,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare,Transport"
+891ea625a63ffff,supply_within_radius_but_cannot_cover_targets,7,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare,Parks & green,Sport & fitness"
+891ea625a6bffff,supply_within_radius_but_cannot_cover_targets,10,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare,Parks & green,Sport & fitness"
+891ea625a6fffff,supply_within_radius_but_cannot_cover_targets,8,"Civic services,Culture,Daily services,Dining,Education,Groceries,Healthcare,Parks & green,Sport & fitness"
+891ea62cd97ffff,supply_within_radius_but_cannot_cover_targets,6,"Civic services,Culture,Daily services,Education,Healthcare"
+891ea62cda7ffff,supply_within_radius_but_cannot_cover_targets,10,"Civic services,Culture,Daily services,Dining,Healthcare"
+891ea62e903ffff,supply_within_radius_but_cannot_cover_targets,7,"Culture,Education,Groceries,Parks & green"
+891ea62e907ffff,supply_within_radius_but_cannot_cover_targets,11,"Culture,Education,Groceries"
+891ea62e90bffff,supply_within_radius_but_cannot_cover_targets,8,"Culture,Education,Groceries"
+891ea62e90fffff,supply_within_radius_but_cannot_cover_targets,9,"Culture,Education,Groceries"
+891ea62e917ffff,supply_within_radius_but_cannot_cover_targets,11,"Culture,Education,Groceries,Parks & green"
+891ea62e91bffff,supply_within_radius_but_cannot_cover_targets,6,"Culture,Education,Groceries,Parks & green"
+891ea62e923ffff,supply_within_radius_but_cannot_cover_targets,13,"Civic services,Culture,Daily services,Education,Groceries,Healthcare"
+891ea62e927ffff,supply_within_radius_but_cannot_cover_targets,11,"Civic services,Culture,Daily services,Education,Groceries,Healthcare"
+891ea62e92bffff,supply_within_radius_but_cannot_cover_targets,12,"Culture,Education,Groceries,Healthcare"
+891ea62e92fffff,supply_within_radius_but_cannot_cover_targets,10,"Civic services,Culture,Daily services,Education,Groceries,Healthcare"
+891ea62e933ffff,supply_within_radius_but_cannot_cover_targets,13,"Culture,Education,Groceries,Healthcare"
+891ea62e937ffff,supply_within_radius_but_cannot_cover_targets,10,"Civic services,Culture,Daily services,Education,Groceries,Healthcare,Parks & green"
+891ea62e93bffff,supply_within_radius_but_cannot_cover_targets,11,"Culture,Education,Groceries,Healthcare"
+891ea62e943ffff,supply_within_radius_but_cannot_cover_targets,4,"Culture,Education,Groceries,Parks & green"
+891ea62e947ffff,supply_within_radius_but_cannot_cover_targets,6,"Culture,Education,Groceries"
+891ea62e957ffff,supply_within_radius_but_cannot_cover_targets,6,"Culture,Education,Groceries,Parks & green"
+891ea62e963ffff,supply_within_radius_but_cannot_cover_targets,7,"Culture,Education,Groceries"
+891ea62e967ffff,supply_within_radius_but_cannot_cover_targets,9,"Culture,Education,Groceries,Healthcare"
+891ea62e96bffff,supply_within_radius_but_cannot_cover_targets,5,"Culture,Education,Groceries,Healthcare"
+891ea62e96fffff,supply_within_radius_but_cannot_cover_targets,7,"Civic services,Culture,Daily services,Education,Groceries,Healthcare"
+891ea62e973ffff,supply_within_radius_but_cannot_cover_targets,8,"Culture,Education,Groceries"
+891ea62e977ffff,supply_within_radius_but_cannot_cover_targets,10,"Culture,Education,Groceries"
+891ea62e97bffff,supply_within_radius_but_cannot_cover_targets,6,"Culture,Education,Groceries"
+891ea62e9a3ffff,supply_within_radius_but_cannot_cover_targets,12,"Civic services,Culture,Daily services,Education,Groceries,Healthcare,Parks & green"
+891ea62e9a7ffff,supply_within_radius_but_cannot_cover_targets,12,"Civic services,Culture,Daily services,Education,Groceries,Healthcare,Parks & green"
+891ea62e9afffff,supply_within_radius_but_cannot_cover_targets,11,"Civic services,Culture,Daily services,Education,Groceries,Healthcare,Parks & green"
+891ea62e9b3ffff,supply_within_radius_but_cannot_cover_targets,9,"Civic services,Culture,Daily services,Education,Groceries,Healthcare,Parks & green"
+891ea62e9bbffff,supply_within_radius_but_cannot_cover_targets,10,"Civic services,Culture,Daily services,Education,Groceries,Healthcare,Parks & green"
+891ea62eb27ffff,supply_within_radius_but_cannot_cover_targets,9,"Civic services,Culture,Daily services,Education,Healthcare"
+891ea62eb2fffff,supply_within_radius_but_cannot_cover_targets,6,"Civic services,Culture,Daily services,Education,Healthcare"

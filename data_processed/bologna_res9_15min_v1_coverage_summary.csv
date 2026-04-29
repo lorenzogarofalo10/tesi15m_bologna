@@ -1,0 +1,17 @@
+category,n_pois,n_cells_with_cat,share_cells_with_cat_pct
+Parks & green,743,743,70.7
+Transport,2806,513,48.8
+Dining,1650,331,31.5
+Sport & fitness,657,292,27.8
+Civic services,354,207,19.7
+Groceries,463,192,18.3
+Daily services,560,174,16.6
+Mobility services,251,172,16.4
+Healthcare,243,163,15.5
+Education,237,140,13.3
+Retail non-food,634,131,12.5
+Culture,250,106,10.1
+Accommodation,150,81,7.7
+Childcare,65,53,5.0
+Other services,21,18,1.7
+Entertainment,17,14,1.3

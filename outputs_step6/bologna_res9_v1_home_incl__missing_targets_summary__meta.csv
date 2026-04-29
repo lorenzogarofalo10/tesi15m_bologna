@@ -1,0 +1,4 @@
+run,qk_col,radius_km,n_nan_cells_analyzed,input_csv
+bologna_res9_v1_home_incl,qk_r1km,1.0,295,outputs_step6/bologna_res9_v1_home_incl__qk_r1km_nan_diagnosis_r1km.csv
+bologna_res9_v1_home_incl,qk_r3km,3.0,33,outputs_step6/bologna_res9_v1_home_incl__qk_r3km_nan_diagnosis_r3km.csv
+bologna_res9_v1_home_incl,qk_r5km,5.0,9,outputs_step6/bologna_res9_v1_home_incl__qk_r5km_nan_diagnosis_r5km.csv

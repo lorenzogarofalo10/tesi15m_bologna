@@ -1,0 +1,72 @@
+import os
+import geopandas as gpd
+import osmnx as ox
+import h3
+from shapely.geometry import Polygon
+
+CITY = "Bologna, Italy"
+H3_RES = 9
+OUT_DIR = "figures"
+os.makedirs(OUT_DIR, exist_ok=True)
+
+# --- compat h3 (v3 vs v4) ---
+def polygon_to_cells(poly, res):
+    # poly: shapely Polygon in EPSG:4326 (lon/lat)
+    # h3 expects lat/lng
+    exterior = list(poly.exterior.coords)
+    latlng = [(y, x) for (x, y) in exterior]  # swap -> (lat, lon)
+
+    if hasattr(h3, "polyfill"):  # h3 v3
+        geojson = {
+            "type": "Polygon",
+            "coordinates": [[(x, y) for (x, y) in exterior]],  # lon/lat
+        }
+        return set(h3.polyfill(geojson, res, geo_json_conformant=True))
+    else:  # h3 v4
+        lp = h3.LatLngPoly(latlng)
+        return set(h3.polygon_to_cells(lp, res))
+
+def cell_to_polygon(h):
+    if hasattr(h3, "h3_to_geo_boundary"):  # v3 -> returns (lat, lon)
+        boundary = h3.h3_to_geo_boundary(h, geo_json=True)
+    else:  # v4 -> returns (lat, lon)
+        boundary = h3.cell_to_boundary(h)
+
+    # shapely wants (lon, lat)
+    return Polygon([(lon, lat) for (lat, lon) in boundary])
+
+# 1) Bologna boundary
+city = ox.geocode_to_gdf(CITY).to_crs(4326)
+city_poly = city.geometry.iloc[0]
+
+# 2) polyfill (tutte le celle dentro Bologna)
+cells = polygon_to_cells(city_poly, H3_RES)
+
+grid = gpd.GeoDataFrame(
+    {"h3": list(cells)},
+    geometry=[cell_to_polygon(h) for h in cells],
+    crs="EPSG:4326",
+)
+
+# 3) carica risultati e join sulla griglia "piena"
+res = gpd.read_file("data_processed/bologna_results_h3_clean.gpkg", layer="results")
+# tieni solo colonne utili
+keep_cols = ["h3", "kdist_maxdist_km", "qk_r1km", "qk_r3km", "qk_r5km"]
+res = res[[c for c in keep_cols if c in res.columns]]
+
+gdf = grid.merge(res, on="h3", how="left")
+
+# 4) plot: sagoma piena + esagoni (con NA trasparenti o grigi)
+ax = city.plot(figsize=(8, 8), color="#f0f0f0", edgecolor="black", linewidth=1)
+gdf.plot(
+    ax=ax,
+    column="qk_r1km",          # cambia qui: qk_r3km, kdist_maxdist_km, ecc.
+    legend=True,
+    linewidth=0,
+    missing_kwds={"color": "#f0f0f0"}  # celle senza dato: stesso grigio della sagoma
+)
+ax.set_axis_off()
+ax.set_title("Bologna – qK within 1 km (H3 res=9)")
+out_png = os.path.join(OUT_DIR, "map_qk_r1km_FULL_Bologna.png")
+ax.figure.savefig(out_png, dpi=200, bbox_inches="tight")
+print("Saved ->", out_png)

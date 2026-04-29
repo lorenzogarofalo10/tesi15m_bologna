@@ -1,0 +1,2 @@
+run,h3_res,n_cells_total,n_cells_with_any_category,share_cells_with_any_category_pct,n_pois_total,poi_count_mean,poi_count_median,poi_count_p75,n_categories_mean,n_categories_median,n_categories_p75
+bologna_res9_15min_v1,9,1051,1051,100.0,9101,8.659372026641295,3.0,9.0,3.1684110371075165,2.0,4.0

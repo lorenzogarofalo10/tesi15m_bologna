@@ -1,0 +1,34 @@
+h3,n_supply_within_radius,missing_targets_within_radius,missing_pattern,qk_col,radius_km
+891ea059023ffff,125,Daily services,Daily services,qk_r3km,3.0
+891ea05904bffff,73,"Daily services,Healthcare",Daily services + Healthcare,qk_r3km,3.0
+891ea05920fffff,48,"Daily services,Education,Healthcare",Daily services + Education + Healthcare,qk_r3km,3.0
+891ea05923bffff,51,"Daily services,Education,Healthcare",Daily services + Education + Healthcare,qk_r3km,3.0
+891ea059277ffff,45,"Daily services,Education,Healthcare",Daily services + Education + Healthcare,qk_r3km,3.0
+891ea059287ffff,68,"Daily services,Healthcare",Daily services + Healthcare,qk_r3km,3.0
+891ea0592a3ffff,65,"Culture,Daily services,Healthcare",Culture + Daily services + Healthcare,qk_r3km,3.0
+891ea0592a7ffff,67,"Culture,Daily services,Healthcare",Culture + Daily services + Healthcare,qk_r3km,3.0
+891ea0592afffff,63,"Daily services,Healthcare",Daily services + Healthcare,qk_r3km,3.0
+891ea0592b7ffff,72,"Daily services,Healthcare",Daily services + Healthcare,qk_r3km,3.0
+891ea059303ffff,74,Daily services,Daily services,qk_r3km,3.0
+891ea059307ffff,79,Daily services,Daily services,qk_r3km,3.0
+891ea05930fffff,69,Daily services,Daily services,qk_r3km,3.0
+891ea059317ffff,88,"Culture,Daily services",Culture + Daily services,qk_r3km,3.0
+891ea05933bffff,71,Daily services,Daily services,qk_r3km,3.0
+891ea059363ffff,53,Daily services,Daily services,qk_r3km,3.0
+891ea059367ffff,55,Daily services,Daily services,qk_r3km,3.0
+891ea05936fffff,48,Daily services,Daily services,qk_r3km,3.0
+891ea0593c3ffff,73,Daily services,Daily services,qk_r3km,3.0
+891ea0593c7ffff,81,Daily services,Daily services,qk_r3km,3.0
+891ea0593cfffff,66,"Daily services,Healthcare",Daily services + Healthcare,qk_r3km,3.0
+891ea0593d3ffff,75,"Culture,Daily services",Culture + Daily services,qk_r3km,3.0
+891ea0593d7ffff,83,"Culture,Daily services",Culture + Daily services,qk_r3km,3.0
+891ea0593dbffff,67,"Daily services,Healthcare",Daily services + Healthcare,qk_r3km,3.0
+891ea05ae2bffff,22,"Culture,Daily services,Healthcare",Culture + Daily services + Healthcare,qk_r3km,3.0
+891ea05ae73ffff,38,Healthcare,Healthcare,qk_r3km,3.0
+891ea296c13ffff,34,"Daily services,Education,Healthcare",Daily services + Education + Healthcare,qk_r3km,3.0
+891ea296c17ffff,35,"Daily services,Education,Healthcare",Daily services + Education + Healthcare,qk_r3km,3.0
+891ea296c3bffff,27,"Daily services,Education,Healthcare",Daily services + Education + Healthcare,qk_r3km,3.0
+891ea296c8fffff,38,"Daily services,Education,Healthcare",Daily services + Education + Healthcare,qk_r3km,3.0
+891ea296cabffff,34,"Daily services,Education,Healthcare",Daily services + Education + Healthcare,qk_r3km,3.0
+891ea296cbbffff,38,"Daily services,Education,Healthcare",Daily services + Education + Healthcare,qk_r3km,3.0
+891ea296d83ffff,47,"Daily services,Groceries",Daily services + Groceries,qk_r3km,3.0
