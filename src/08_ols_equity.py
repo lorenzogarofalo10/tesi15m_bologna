@@ -16,7 +16,11 @@ Segue il disegno del memo Colantone (Sezioni 7 e 9):
             D5. Scenario conservativo (337 celle) se file disponibile
 
 Variabile dipendente principale:
-  kdist_maxdist_km — raggio minimo (km) per coprire le 10 categorie essenziali
+  tmin_walk — tempo minimo (minuti, routing ORS foot-walking) per coprire
+              le 10 categorie essenziali (da 02_tmin_bologna.py)
+
+  Legacy/robustezza (Step D6):
+  kdist_maxdist_km — raggio minimo (km, Haversine) — da 02_kdist_bologna.py
 
 Regressore chiave:
   reddito_mediano_2023 — reddito imponibile mediano per area statistica (Bologna API)
@@ -38,6 +42,9 @@ Output (outputs_step8/):
 Uso:
   cd /path/to/tesi15m_bologna
   python src/08_ols_equity.py
+
+  # Richiede che 02d_merge_tmin.py sia stato eseguito:
+  #   data_processed/{RUN_TAG}_tmin_panel.parquet
 
   RUN_TAG=bologna_res9_v1_home_cons python src/08_ols_equity.py  # scenario conservativo
 """
@@ -72,8 +79,9 @@ DATA_DIR = os.environ.get("DATA_DIR", "data_processed")
 OUT_DIR  = os.environ.get("OUT_DIR",  "outputs_step8")
 os.makedirs(OUT_DIR, exist_ok=True)
 
-INCOME_COL   = "reddito_mediano_k"   # coefficiente in km per 1000€
-DEP_VAR      = "kdist_maxdist_km"
+INCOME_COL   = "reddito_mediano_k"   # coefficiente in min per 1000€
+DEP_VAR      = "tmin_walk"           # minuti ORS foot-walking (principale)
+DEP_VAR_LEGACY = "kdist_maxdist_km"  # haversine km (robustezza D6)
 COLLI_AREA   = "San Luca"
 
 # OMI baseline category (la più frequente diventa il riferimento automatico in patsy)
@@ -144,25 +152,54 @@ def _save_csv(df: pd.DataFrame, fname: str):
 # ---------------------------------------------------------------
 _sep("CARICAMENTO DATI")
 
-p_asc = os.path.join(DATA_DIR, f"{RUN_TAG}_equity_asc.parquet")
-p_omi = os.path.join(DATA_DIR, f"{RUN_TAG}_equity_joined.parquet")
+p_asc   = os.path.join(DATA_DIR, f"{RUN_TAG}_equity_asc.parquet")
+p_omi   = os.path.join(DATA_DIR, f"{RUN_TAG}_equity_joined.parquet")
+p_tmin  = os.path.join(DATA_DIR, f"{RUN_TAG}_tmin_panel.parquet")
 
 if not os.path.exists(p_asc):
     raise FileNotFoundError(
         f"File non trovato: {p_asc}\n"
         f"Eseguire prima: python src/07d_join_equity_aree_statistiche.py"
     )
+if not os.path.exists(p_tmin):
+    raise FileNotFoundError(
+        f"File non trovato: {p_tmin}\n"
+        f"Eseguire prima:\n"
+        f"  python src/02_tmin_bologna.py --mode foot-walking\n"
+        f"  python src/02d_merge_tmin.py"
+    )
 
-df_asc = pd.read_parquet(p_asc)
-df_omi = pd.read_parquet(p_omi)[["h3", "omi_zone_type"]]
-df = df_asc.merge(df_omi, on="h3", how="left")
+df_asc  = pd.read_parquet(p_asc)
+df_omi  = pd.read_parquet(p_omi)[["h3", "omi_zone_type"]]
+df_tmin = pd.read_parquet(p_tmin)
 
-# Solo home cells con kdist calcolato
+# Colonne tmin da tenere + popolazione se presente
+tmin_keep = ["h3", "tmin_walk", "score15_walk", "c15_walk"]
+if "popolazione" in df_tmin.columns:
+    tmin_keep.append("popolazione")
+# kdist_maxdist_km già presente in df_asc — non aggiungere a tmin_keep per evitare colonne duplicate _x/_y dopo merge
+df_tmin = df_tmin[tmin_keep]
+
+df = df_asc.merge(df_omi, on="h3", how="left").merge(df_tmin, on="h3", how="left")
+
+# Solo home cells con tmin_walk calcolato
 df = df[df[DEP_VAR].notna()].copy()
 print(f"Home cells caricate: {len(df)}")
 
+# Popolazione: flag se disponibile
+HAS_POP = "popolazione" in df.columns and df["popolazione"].notna().any()
+if HAS_POP:
+    # Clip a 0 (nessun hex con pop negativa) e sostituisci NaN con 0
+    df["popolazione"] = df["popolazione"].fillna(0).clip(lower=0)
+    pop_tot = df["popolazione"].sum()
+    print(f"Popolazione disponibile: {HAS_POP} — totale={pop_tot:,.0f} abitanti")
+else:
+    print("NOTA: colonna 'popolazione' non disponibile — OLS non pesata per popolazione.")
+    print("      Esegui: python src/02e_popolazione_h3.py && python src/02d_merge_tmin.py")
+
 # ── Variabili derivate ───────────────────────────────────────────────────────
-df["log_kdist"]               = np.log1p(df[DEP_VAR])
+df["log_tmin_walk"]           = np.log1p(df["tmin_walk"])
+df["log_kdist"]               = np.log1p(df["kdist_maxdist_km"])  # legacy robustezza
 df["log_n_contribuenti"]      = np.log1p(df["n_contribuenti_2023"])
 df["colli_dummy"]             = (df["asc_name"] == COLLI_AREA).astype(int)
 # Scala reddito a €1000 per leggibilità coefficienti
@@ -189,17 +226,30 @@ print(f"Colli (San Luca): {df['colli_dummy'].sum()} celle")
 # ---------------------------------------------------------------
 _sep("STEP A — Descrittive per quintile di reddito mediano")
 
+def _wavg(series, weights):
+    """Media pesata (population-weighted); fallback a media semplice se pesi mancanti."""
+    w = weights.reindex(series.index).fillna(0)
+    if w.sum() == 0:
+        return series.mean()
+    return np.average(series, weights=w)
+
 step_a_rows = []
 for q in [1, 2, 3, 4, 5]:
     sub = df[df["reddito_mediano_q5"] == q]
+    w   = sub["popolazione"] if HAS_POP else pd.Series(1, index=sub.index)
+
     row = {
         "quintile":              q,
         "n_celle":               len(sub),
+        "pop_totale":            sub["popolazione"].sum() if HAS_POP else np.nan,
         "reddito_mediano_med":   sub[INCOME_COL].median(),
         "reddito_medio_med":     sub["reddito_medio_2023"].median(),
-        "kdist_median":          sub[DEP_VAR].median(),
-        "kdist_mean":            sub[DEP_VAR].mean(),
-        "kdist_p90":             sub[DEP_VAR].quantile(0.9),
+        # Accessibilità non pesata (confrontabilità con letteratura)
+        "tmin_walk_median":      sub[DEP_VAR].median(),
+        "tmin_walk_mean":        sub[DEP_VAR].mean(),
+        "tmin_walk_p90":         sub[DEP_VAR].quantile(0.9),
+        # Accessibilità pesata per popolazione (l'abitante medio nel quintile)
+        "tmin_walk_wmean":       _wavg(sub[DEP_VAR], w),
         "qk_r1km_median":        sub["qk_r1km"].median(),
         "dist_center_km_med":    sub["dist_center_km"].median(),
         "idise_median":          sub["idise_2021"].median(),
@@ -207,14 +257,49 @@ for q in [1, 2, 3, 4, 5]:
         "share_omi_residenz":    (sub["omi_zone_type"] == "Residenziale").mean(),
     }
     step_a_rows.append(row)
-    print(f"  Q{q}: n={row['n_celle']:>4}  "
+    pop_str = f"pop={row['pop_totale']:>7,.0f}  " if HAS_POP else ""
+    print(f"  Q{q}: n={row['n_celle']:>4}  {pop_str}"
           f"reddito_med={row['reddito_mediano_med']*1000:>7.0f}€  "
-          f"kdist_med={row['kdist_median']:.3f}km  "
-          f"dist_ctr={row['dist_center_km_med']:.2f}km  "
-          f"IDISE={row['idise_median']:.1f}")
+          f"tmin_med={row['tmin_walk_median']:.1f}min  "
+          f"tmin_wmean={row['tmin_walk_wmean']:.1f}min  "
+          f"dist_ctr={row['dist_center_km_med']:.2f}km")
 
 step_a = pd.DataFrame(step_a_rows)
 _save_csv(step_a, "step_A_quintile_table.csv")
+
+
+# ---------------------------------------------------------------
+# STEP A2 — CDF di tmin_walk pesata per popolazione (Abbiasov Fig. 2a)
+# ---------------------------------------------------------------
+_sep("STEP A2 — CDF tmin_walk (pesata per popolazione)")
+
+_df_cdf_src = df[["tmin_walk", "popolazione"]].dropna(subset=["tmin_walk"]).copy()
+
+if HAS_POP and _df_cdf_src["popolazione"].notna().any():
+    _df_cdf = _df_cdf_src.sort_values("tmin_walk").copy()
+    _df_cdf["pop_w"] = _df_cdf["popolazione"].fillna(0).clip(lower=0)
+    _df_cdf["pop_cumsum"] = _df_cdf["pop_w"].cumsum()
+    _pop_tot_cdf = _df_cdf["pop_w"].sum()
+    _df_cdf["pop_cdf"] = _df_cdf["pop_cumsum"] / _pop_tot_cdf
+    _weighted = True
+else:
+    _df_cdf = _df_cdf_src.sort_values("tmin_walk").copy()
+    _df_cdf["pop_cdf"] = np.arange(1, len(_df_cdf) + 1) / len(_df_cdf)
+    _weighted = False
+    print("  NOTA: popolazione non disponibile — CDF non pesata (per cella)")
+
+_pct_15min = _df_cdf[_df_cdf["tmin_walk"] <= 15]["pop_cdf"].max()
+_tmin_med_res = _df_cdf[_df_cdf["pop_cdf"] >= 0.5]["tmin_walk"].iloc[0]
+_tmin_p90_res = _df_cdf[_df_cdf["pop_cdf"] >= 0.9]["tmin_walk"].iloc[0]
+
+_label = "Abitanti" if _weighted else "Celle"
+print(f"\n  Distribuzione tmin_walk ({'pesata per popolazione' if _weighted else 'non pesata'}):")
+print(f"  {_label} in zona 15MC (tmin ≤ 15 min): {_pct_15min * 100:.1f}%")
+print(f"  tmin_walk del residente mediano:        {_tmin_med_res:.1f} min")
+print(f"  tmin_walk al 90° percentile:            {_tmin_p90_res:.1f} min")
+
+_save_csv(_df_cdf[["tmin_walk", "pop_cdf"]].rename(columns={"pop_cdf": "pop_cdf"}),
+          "step_A2_cdf_tmin.csv")
 
 
 # ---------------------------------------------------------------
@@ -223,15 +308,31 @@ _save_csv(step_a, "step_A_quintile_table.csv")
 _sep("STEP B — OLS baseline")
 
 # Campione comune a tutte le spec del baseline (esclude NaN su tutte le var)
-base_vars = [DEP_VAR, "log_kdist", INCOME_COL, "dist_center_km",
+base_vars = [DEP_VAR, "log_tmin_walk", "log_kdist", INCOME_COL, "dist_center_km",
              "omi_zone_type", "log_n_contribuenti", "colli_dummy"]
-df_base = df[base_vars + ["h3", "asc_name", "reddito_medio_k", "reddito_mediano_2023",
-                           "qk_r1km", "idise_2021", "reddito_mediano_q5"]].dropna(
+pop_var = ["popolazione"] if HAS_POP else []
+df_base = df[base_vars + pop_var + ["h3", "asc_name", "reddito_medio_k",
+             "reddito_mediano_2023", "qk_r1km", "idise_2021",
+             "reddito_mediano_q5", "kdist_maxdist_km"]].dropna(
     subset=[INCOME_COL, "log_n_contribuenti"]
 ).copy()
+# pandas 3.x usa StringDtype per le colonne string; patsy richiede object
+for _c in df_base.select_dtypes(include="string").columns:
+    df_base[_c] = df_base[_c].astype(object)
 print(f"\nSample baseline (reddito_mediano non-NaN): {len(df_base)}")
 
+# Pesi di popolazione per WLS (se disponibili)
+# Nota: SEM spaziale (spreg.ML_Error) non supporta pesi → resta OLS non pesata
+# La WLS qui fornisce la stima «dal punto di vista dell'abitante medio»
+if HAS_POP:
+    _pop_weights = df_base["popolazione"].clip(lower=1)   # min 1 per evitare peso=0
+    print(f"  WLS attiva — pesi = popolazione (min=1, max={_pop_weights.max():.0f})")
+else:
+    _pop_weights = None
+    print("  OLS non pesata (popolazione non disponibile)")
+
 # ── Formula base ─────────────────────────────────────────────────────────────
+# DEP_VAR = tmin_walk (minuti ORS walking)
 FORMULA_BASE = (
     f"{DEP_VAR} ~ {INCOME_COL} + dist_center_km "
     f"+ C(omi_zone_type, Treatment('Semicentrale')) "
@@ -239,18 +340,24 @@ FORMULA_BASE = (
 )
 
 FORMULA_LOG = (
-    f"log_kdist ~ {INCOME_COL} + dist_center_km "
+    f"log_tmin_walk ~ {INCOME_COL} + dist_center_km "
     f"+ C(omi_zone_type, Treatment('Semicentrale')) "
     f"+ log_n_contribuenti + colli_dummy"
 )
 
-res_base = smf.ols(FORMULA_BASE, data=df_base).fit(cov_type="HC3")
-res_log  = smf.ols(FORMULA_LOG,  data=df_base).fit(cov_type="HC3")
+if _pop_weights is not None:
+    res_base = smf.wls(FORMULA_BASE, data=df_base,
+                       weights=_pop_weights).fit(cov_type="HC3")
+    res_log  = smf.wls(FORMULA_LOG,  data=df_base,
+                       weights=_pop_weights).fit(cov_type="HC3")
+else:
+    res_base = smf.ols(FORMULA_BASE, data=df_base).fit(cov_type="HC3")
+    res_log  = smf.ols(FORMULA_LOG,  data=df_base).fit(cov_type="HC3")
 
 KEY_VARS = [INCOME_COL, "dist_center_km", "log_n_contribuenti", "colli_dummy", "Intercept"]
 
-_print_model("OLS livelli  (dep: kdist_maxdist_km)", res_base, KEY_VARS)
-_print_model("OLS log      (dep: log1p(kdist))",     res_log,  KEY_VARS)
+_print_model("OLS livelli  (dep: tmin_walk [min ORS])", res_base, KEY_VARS)
+_print_model("OLS log      (dep: log1p(tmin_walk))",  res_log,  KEY_VARS)
 
 # Salva coefficienti
 b_rows = []
@@ -287,10 +394,221 @@ _save_csv(pd.DataFrame(b_rows), "step_B_ols_baseline.csv")
 coef_med  = res_base.params[INCOME_COL]
 pval_med  = res_base.pvalues[INCOME_COL]
 print(f"\n  Interpretazione: un aumento di 1.000 € nel reddito mediano è associato a "
-      f"{coef_med:+.4f} km di kdist (p={pval_med:.4f}{_stars(pval_med)})")
+      f"{coef_med:+.4f} min di tmin_walk (p={pval_med:.4f}{_stars(pval_med)})")
 coef_log = res_log.params[INCOME_COL]
-print(f"  Spec. log:      un aumento di 1.000 € → {coef_log:+.4f} log-km "
-      f"≈ {coef_log*100:+.2f}% di kdist (appross.)")
+print(f"  Spec. log:      un aumento di 1.000 € → {coef_log:+.4f} log-min "
+      f"≈ {coef_log*100:+.2f}% di tmin_walk (appross.)")
+
+# ── Partial R² di reddito_mediano_k ──────────────────────────────────────────
+# Confronto R²(full) − R²(restricted senza reddito) = varianza spiegata dal solo reddito
+FORMULA_RESTRICTED_B = (
+    f"{DEP_VAR} ~ dist_center_km "
+    f"+ C(omi_zone_type, Treatment('Semicentrale')) "
+    f"+ log_n_contribuenti + colli_dummy"
+)
+if _pop_weights is not None:
+    _res_restr_b = smf.wls(FORMULA_RESTRICTED_B, data=df_base,
+                            weights=_pop_weights).fit()
+else:
+    _res_restr_b = smf.ols(FORMULA_RESTRICTED_B, data=df_base).fit()
+
+_partial_r2_reddito = res_base.rsquared - _res_restr_b.rsquared
+print(f"\n  Partial R² di {INCOME_COL}:  {_partial_r2_reddito:.4f}")
+print(f"  R²(full)={res_base.rsquared:.4f}  R²(restricted)={_res_restr_b.rsquared:.4f}")
+print(f"  → {_partial_r2_reddito*100:.1f}% della varianza di tmin_walk è spiegata "
+      f"dal reddito al netto dei controlli geografici")
+
+_partial_r2_rows = [{
+    "model":        "B_livelli",
+    "variable":     INCOME_COL,
+    "partial_r2":   _partial_r2_reddito,
+    "r2_full":      res_base.rsquared,
+    "r2_restricted": _res_restr_b.rsquared,
+}]
+_save_csv(pd.DataFrame(_partial_r2_rows), "step_B_partial_r2.csv")
+
+
+# ---------------------------------------------------------------
+# STEP B3 — Interazione reddito × distanza dal centro
+# ---------------------------------------------------------------
+_sep("STEP B3 — Interazione reddito × distanza")
+
+# Centra le variabili per ridurre la multicollinearità dell'interazione.
+# Con variabili centrate, i coefficienti principali si interpretano
+# "all'altra variabile alla sua media" (Brambor et al. 2006, PA).
+mean_reddito = df_base[INCOME_COL].mean()
+mean_dist    = df_base["dist_center_km"].mean()
+df_base["reddito_mediano_k_c"] = df_base[INCOME_COL]      - mean_reddito
+df_base["dist_center_km_c"]    = df_base["dist_center_km"] - mean_dist
+
+print(f"  Media reddito_mediano_k = {mean_reddito:.3f} (€{mean_reddito*1000:.0f})")
+print(f"  Media dist_center_km    = {mean_dist:.3f} km")
+
+FORMULA_INTER = (
+    f"{DEP_VAR} ~ reddito_mediano_k_c * dist_center_km_c "
+    f"+ C(omi_zone_type, Treatment('Semicentrale')) "
+    f"+ log_n_contribuenti + colli_dummy"
+)
+
+if _pop_weights is not None:
+    res_inter = smf.wls(FORMULA_INTER, data=df_base,
+                        weights=_pop_weights).fit(cov_type="HC3")
+else:
+    res_inter = smf.ols(FORMULA_INTER, data=df_base).fit(cov_type="HC3")
+
+_print_model("WLS interazione reddito×distanza (variabili centrate)", res_inter,
+             ["reddito_mediano_k_c", "dist_center_km_c",
+              "reddito_mediano_k_c:dist_center_km_c",
+              "log_n_contribuenti", "colli_dummy", "Intercept"])
+
+# ── Effetti marginali del reddito a diversi livelli di distanza ───────────────
+# ∂tmin/∂reddito_c = β_reddito + β_inter × (dist - mean_dist)
+# SE via delta method (Brambor et al. 2006)
+b_r   = res_inter.params["reddito_mediano_k_c"]
+b_rd  = res_inter.params["reddito_mediano_k_c:dist_center_km_c"]
+se_r  = res_inter.bse["reddito_mediano_k_c"]
+se_rd = res_inter.bse["reddito_mediano_k_c:dist_center_km_c"]
+cov_r_rd = res_inter.cov_params().loc[
+    "reddito_mediano_k_c", "reddito_mediano_k_c:dist_center_km_c"
+]
+
+print(f"\n  Effetto marginale del reddito (∂tmin/∂reddito_k) per distanza dal centro:")
+print(f"  = β_reddito + β_inter × (dist − {mean_dist:.1f} km)")
+print(f"  {'Distanza':>10}  {'ME':>8}  {'SE(ME)':>8}  {'p':>8}  {'':>4}")
+print(f"  {'─'*46}")
+
+me_rows = []
+for dist_km in [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0]:
+    d_c  = dist_km - mean_dist
+    me   = b_r + b_rd * d_c
+    se_me = np.sqrt(
+        se_r**2 + (d_c**2) * se_rd**2 + 2.0 * d_c * cov_r_rd
+    )
+    t_me = me / se_me if se_me > 0 else np.nan
+    p_me = float(2 * stats.t.sf(abs(t_me), df=int(res_inter.df_resid)))
+    st   = _stars(p_me)
+    print(f"  {dist_km:>8.1f} km  {me:>+8.4f}  {se_me:>8.4f}  {p_me:>8.4f}  {st:>4}")
+    me_rows.append({
+        "dist_km": dist_km, "dist_c": d_c,
+        "me_reddito_k": me, "se_me": se_me,
+        "p_me": p_me, "stars": st
+    })
+
+me_df = pd.DataFrame(me_rows)
+_save_csv(me_df, "step_B3_marginal_effects.csv")
+
+# Salva coefficienti spec interazione
+inter_rows = []
+for var in res_inter.params.index:
+    inter_rows.append({
+        "spec": "B3_inter", "variable": var,
+        "coef": res_inter.params[var], "se": res_inter.bse[var],
+        "tstat": res_inter.tvalues[var], "pval": res_inter.pvalues[var],
+        "stars": _stars(res_inter.pvalues[var]),
+        "N": int(res_inter.nobs),
+        "R2": res_inter.rsquared, "R2_adj": res_inter.rsquared_adj,
+    })
+_save_csv(pd.DataFrame(inter_rows), "step_B3_interaction.csv")
+
+# ── Interpretazione ───────────────────────────────────────────────────────────
+b_inter_pval = res_inter.pvalues.get("reddito_mediano_k_c:dist_center_km_c", np.nan)
+print(f"\n  β_interazione = {b_rd:+.4f}  (p={b_inter_pval:.4f}{_stars(b_inter_pval)})")
+if b_inter_pval < 0.1:
+    if b_rd > 0:
+        print("  → L'effetto del reddito AUMENTA con la distanza dal centro.")
+        print("    In periferia, le aree più ricche hanno accessibilità significativamente migliore.")
+        print("    Al centro l'effetto si annulla: tutti i quartieri centrali sono accessibili.")
+    else:
+        print("  → L'effetto del reddito DIMINUISCE con la distanza.")
+        print("    Inatteso: il canale di mercato è più forte al centro che in periferia.")
+else:
+    print(f"  → Interazione non significativa (p={b_inter_pval:.3f}).")
+    print("    L'effetto del reddito non varia sistematicamente con la distanza dal centro.")
+    print("    La non-linearità osservata nello Step A è spiegata da altri fattori spaziali.")
+
+# ── Nota metodologica ────────────────────────────────────────────────────────
+print("\n  Nota: β_reddito_c e β_dist_c si interpretano alla media dell'altra variabile.")
+print(f"    β_reddito alla dist. media ({mean_dist:.1f} km): {b_r:+.4f} min per €1000")
+print(f"    Zona periferia (7 km):                           "
+      f"{b_r + b_rd*(7.0-mean_dist):+.4f} min per €1000")
+print(f"    Zona centro (2 km):                              "
+      f"{b_r + b_rd*(2.0-mean_dist):+.4f} min per €1000")
+
+
+# ---------------------------------------------------------------
+# STEP B4 — Spline cubica reddito–tmin (non-parametrica, Abbiasov Fig. 4b)
+# ---------------------------------------------------------------
+_sep("STEP B4 — Spline cubica reddito–tmin")
+
+# Natural cubic spline con 4 gradi di libertà (3 nodi interni ai quartili del reddito).
+# cr() è disponibile direttamente nella formula string di statsmodels/patsy.
+FORMULA_SPLINE = (
+    f"{DEP_VAR} ~ cr({INCOME_COL}, df=4) + dist_center_km "
+    f"+ C(omi_zone_type, Treatment('Semicentrale')) "
+    f"+ log_n_contribuenti + colli_dummy"
+)
+
+try:
+    if _pop_weights is not None:
+        res_spline = smf.wls(FORMULA_SPLINE, data=df_base,
+                             weights=_pop_weights).fit(cov_type="HC3")
+    else:
+        res_spline = smf.ols(FORMULA_SPLINE, data=df_base).fit(cov_type="HC3")
+
+    _delta_aic = res_spline.aic - res_base.aic
+    print(f"\n  [Spline cubica su {INCOME_COL} (df=4)]")
+    print(f"  N={int(res_spline.nobs)}  R²={res_spline.rsquared:.3f}  "
+          f"Adj-R²={res_spline.rsquared_adj:.3f}")
+    print(f"  AIC spline={res_spline.aic:.2f}  AIC lineare={res_base.aic:.2f}  "
+          f"ΔAIC={_delta_aic:+.2f}", end="")
+    if _delta_aic < -4:
+        print("  → supporto sostanziale per non-linearità (ΔAIC < −4)")
+    elif _delta_aic < 0:
+        print("  → lieve preferenza per spline")
+    else:
+        print("  → modello lineare adeguato (spline non migliora il fit)")
+
+    # Predizioni su griglia: reddito da min a max, altri regressori alla media
+    _reddito_grid = np.linspace(df_base[INCOME_COL].min(),
+                                df_base[INCOME_COL].max(), 100)
+    _pred_df = pd.DataFrame({
+        INCOME_COL:            _reddito_grid,
+        "dist_center_km":      df_base["dist_center_km"].mean(),
+        "log_n_contribuenti":  df_base["log_n_contribuenti"].mean(),
+        "colli_dummy":         0,
+        "omi_zone_type":       "Semicentrale",
+    })
+    # StringDtype → object per patsy
+    for _c in _pred_df.select_dtypes(include="string").columns:
+        _pred_df[_c] = _pred_df[_c].astype(object)
+
+    _pred_frame = res_spline.get_prediction(_pred_df).summary_frame(alpha=0.05)
+    _pred_df["tmin_pred"]           = _pred_frame["mean"].values
+    _pred_df["tmin_pred_se"]        = _pred_frame["mean_se"].values
+    _pred_df["tmin_pred_ci95_low"]  = _pred_frame["mean_ci_lower"].values
+    _pred_df["tmin_pred_ci95_high"] = _pred_frame["mean_ci_upper"].values
+    _pred_df["reddito_euro"]        = _pred_df[INCOME_COL] * 1000
+
+    _spline_out = _pred_df[["reddito_euro", "tmin_pred", "tmin_pred_se",
+                             "tmin_pred_ci95_low", "tmin_pred_ci95_high"]].copy()
+    _save_csv(_spline_out, "step_B4_spline_predictions.csv")
+
+    # Sintesi curva: tmin stimata agli estremi del reddito
+    _t_low  = _pred_df["tmin_pred"].iloc[0]
+    _t_high = _pred_df["tmin_pred"].iloc[-1]
+    _r_low  = _pred_df["reddito_euro"].iloc[0]
+    _r_high = _pred_df["reddito_euro"].iloc[-1]
+    print(f"\n  tmin stimata (spline):")
+    print(f"    reddito {_r_low:,.0f}€ (Q1) → {_t_low:.1f} min")
+    print(f"    reddito {_r_high:,.0f}€ (Q5) → {_t_high:.1f} min")
+    print(f"    differenza Q5–Q1: {_t_high - _t_low:+.1f} min "
+          f"({'migliore' if _t_high < _t_low else 'peggiore'} accessibilità "
+          f"per i redditi alti)")
+
+except Exception as _e_spline:
+    print(f"\n  WARN: spline non disponibile — {_e_spline}")
+    print("  Verifica: patsy >= 0.5 installato? "
+          "(cr() = natural cubic spline, built-in in statsmodels formula API)")
 
 
 # ---------------------------------------------------------------
@@ -513,6 +831,8 @@ print("\n  D1 — Reddito MEDIO al posto del mediano")
 df_d1 = df[["h3"] + [v for v in base_vars if v != INCOME_COL] +
            ["reddito_medio_k", "log_n_contribuenti", "colli_dummy"]].dropna(
     subset=["reddito_medio_k"]).copy()
+for _c in df_d1.select_dtypes(include="string").columns:
+    df_d1[_c] = df_d1[_c].astype(object)
 formula_d1 = (
     f"{DEP_VAR} ~ reddito_medio_k + dist_center_km "
     f"+ C(omi_zone_type, Treatment('Semicentrale')) "
@@ -551,7 +871,7 @@ formula_d4 = (
 _run_rob("D4_no_colli", formula_d4, df_d4)
 
 # D5. Scenario conservativo (se file disponibile)
-print("\n  D5 — Scenario conservativo (337 celle)")
+print("\n  D5 — Scenario conservativo (337 celle)"  )
 p_cons = os.path.join(DATA_DIR, "bologna_res9_v1_home_cons_equity_asc.parquet")
 p_cons_omi = os.path.join(DATA_DIR, "bologna_res9_v1_home_cons_equity_joined.parquet")
 if os.path.exists(p_cons) and os.path.exists(p_cons_omi):
@@ -559,7 +879,7 @@ if os.path.exists(p_cons) and os.path.exists(p_cons_omi):
     df_c_omi = pd.read_parquet(p_cons_omi)[["h3", "omi_zone_type"]]
     df_cons = df_c.merge(df_c_omi, on="h3", how="left")
     df_cons = df_cons[df_cons[DEP_VAR].notna()].copy()
-    df_cons["log_kdist"]          = np.log1p(df_cons[DEP_VAR])
+    df_cons["log_tmin_walk"]      = np.log1p(df_cons[DEP_VAR])
     df_cons["log_n_contribuenti"] = np.log1p(df_cons["n_contribuenti_2023"])
     df_cons["colli_dummy"]        = (df_cons["asc_name"] == COLLI_AREA).astype(int)
     df_cons = df_cons[df_cons["omi_zone_type"].notna()].dropna(
@@ -568,6 +888,22 @@ if os.path.exists(p_cons) and os.path.exists(p_cons_omi):
 else:
     print(f"  SKIP — file non trovato: {p_cons}")
     print(f"  Eseguire: RUN_TAG=bologna_res9_v1_home_cons python src/07d_join_equity_aree_statistiche.py")
+
+# D6. Robustezza metodologica: kdist haversine come dep. var. alternativa
+# Testa se i risultati dipendono dalla misura (routing vs distanza euclidea)
+print("\n  D6 — Robustezza metodologica: kdist haversine (dep. var. alternativa)")
+if "kdist_maxdist_km" in df_base.columns and df_base["kdist_maxdist_km"].notna().sum() > 10:
+    formula_d6 = (
+        f"kdist_maxdist_km ~ {INCOME_COL} + dist_center_km "
+        f"+ C(omi_zone_type, Treatment('Semicentrale')) "
+        f"+ log_n_contribuenti + colli_dummy"
+    )
+    _run_rob("D6_kdist_haversine", formula_d6, df_base)
+    print(f"  Confronto: se β_reddito(kdist) ≈ β_reddito(tmin_walk), "
+          f"il risultato non dipende dalla misura di accessibilità.")
+else:
+    print(f"  SKIP — kdist_maxdist_km non disponibile nel panel tmin.")
+    print(f"  Eseguire: python src/02_kdist_bologna.py → python src/02d_merge_tmin.py")
 
 _save_csv(pd.DataFrame(rob_rows), "step_D_robustness.csv")
 
