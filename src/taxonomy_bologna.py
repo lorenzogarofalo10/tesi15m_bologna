@@ -110,3 +110,12 @@ TARGET_ESSENTIAL_10 = [
 
 # per sensitivity / appendix
 TARGET_ESSENTIAL_PLUS_CHILDCARE = TARGET_ESSENTIAL_10 + ["Childcare"]
+
+# Tutte le 16 categorie v1 — sensitivity analysis (supply già disponibile in cell_categories)
+TARGET_ALL_16 = [
+    "Groceries", "Healthcare", "Education", "Childcare",
+    "Civic services", "Daily services", "Transport", "Parks & green",
+    "Sport & fitness", "Dining", "Culture",
+    "Retail non-food", "Mobility services", "Accommodation",
+    "Entertainment", "Other services",
+]
