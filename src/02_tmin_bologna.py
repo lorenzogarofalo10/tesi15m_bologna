@@ -327,6 +327,11 @@ def main():
         "--run-tag", default=None,
         help="Override RUN_TAG (default: da config_bologna.py)"
     )
+    parser.add_argument(
+        "--haversine-filter", type=float, default=None,
+        help="Raggio pre-filtro haversine in km (default: 3.0 walk / 6.0 bike / 10.0 transit). "
+             "Riduci a 2.0-2.5 per --target all_v16 se ORS va in timeout per troppi supply candidates."
+    )
     args = parser.parse_args()
 
     run_tag      = args.run_tag or RUN_TAG
@@ -335,7 +340,7 @@ def main():
     mode_short   = MODE_SHORT[profile]
     base_url     = args.ors_url.rstrip("/")
     BATCH_HOME   = args.batch_home
-    haversine_km = HAVERSINE_FILTER_KM[profile]
+    haversine_km = args.haversine_filter if args.haversine_filter is not None else HAVERSINE_FILTER_KM[profile]
     threshold    = args.threshold
 
     # ── Output path ────────────────────────────────────────────────────────────
@@ -469,29 +474,70 @@ def main():
         cand_cats     = [supply_cats[j] for j in cand_idx]
         home_latlons  = [(batch_h_lat[k], batch_h_lon[k]) for k in range(n_batch)]
 
-        # ── Chiamata ORS ──────────────────────────────────────────────────────
-        try:
-            mat = ors_matrix_batch(
-                home_latlons, cand_latlons,
-                profile, base_url,
-                departure_time=args.departure if profile == "public-transport" else None,
-            )
-            # mat shape: (n_batch, n_cand) — tempi in minuti
-        except Exception as e:
-            print(f"\n  WARNING batch {batch_idx}: ORS errore — {e}")
-            print(f"  Fallback: usando haversine × 12 min/km per questo batch")
-            # Fallback: haversine × velocità media (12 min/km walk, 4 min/km bike)
-            SPEED_FACTOR = {"foot-walking": 12.0, "cycling-regular": 4.0,
-                            "public-transport": 3.0}
-            factor = SPEED_FACTOR.get(profile, 12.0)
-            mat = np.full((n_batch, n_cand), np.nan)
-            for k in range(n_batch):
-                dists = haversine_vec_km(
-                    batch_h_lat[k], batch_h_lon[k],
-                    np.radians([sup_lat[j] for j in cand_idx]),
-                    np.radians([sup_lon[j] for j in cand_idx]),
-                )
-                mat[k] = dists * factor
+        # ── Chiamata ORS: una matrice per categoria ───────────────────────────
+        # Con 16 categorie il pool candidati è troppo grande per una singola
+        # matrice ORS (errore 6020 "visited nodes exceeded"). Mandare una
+        # richiesta per categoria riduce ogni matrice a ~50 home × 20-100 POI.
+        SPEED_FACTOR = {"foot-walking": 12.0, "cycling-regular": 4.0,
+                        "public-transport": 3.0}
+        factor = SPEED_FACTOR.get(profile, 12.0)
+        mat = np.full((n_batch, n_cand), np.nan)
+        n_ors_ok = 0
+        n_ors_fail = 0
+
+        # cand_cats è lista di liste (ogni supply può coprire più categorie)
+        # Per ogni categoria inviamo una matrice ORS separata; se fallisce per
+        # troppi home nel batch, si dimezza il sub-batch fino a ORS_MIN_HOMES.
+        ORS_MIN_HOMES = 5
+        unique_cats_batch = sorted({cat for cat_list in cand_cats for cat in cat_list})
+        for cat in unique_cats_batch:
+            cat_local = [i for i, cat_list in enumerate(cand_cats) if cat in cat_list]
+            cat_latlons = [cand_latlons[i] for i in cat_local]
+
+            # Prova con batch completo, poi dimezza se ORS errore 6020.
+            # Si ferma a ORS_MIN_HOMES (testato funzionante); se anche quello
+            # fallisce si cade nel fallback haversine.
+            sub_size = n_batch
+            success = False
+            while not success:
+                try:
+                    col_buf = np.full((n_batch, len(cat_local)), np.nan)
+                    for s in range(0, n_batch, sub_size):
+                        e = min(s + sub_size, n_batch)
+                        chunk_mat = ors_matrix_batch(
+                            home_latlons[s:e], cat_latlons,
+                            profile, base_url,
+                            departure_time=args.departure if profile == "public-transport" else None,
+                        )
+                        col_buf[s:e] = chunk_mat
+                    for pos, local_i in enumerate(cat_local):
+                        mat[:, local_i] = col_buf[:, pos]
+                    n_ors_ok += 1
+                    success = True
+                except Exception:
+                    next_size = sub_size // 2
+                    if next_size < ORS_MIN_HOMES:
+                        break  # fallback haversine
+                    sub_size = next_size
+
+            if not success:
+                n_ors_fail += 1
+                # Fallback haversine (solo se anche sub_size=ORS_MIN_HOMES fallisce)
+                j_arr = [cand_idx[li] for li in cat_local]
+                cat_sup_lat_rad = np.radians([sup_lat[j] for j in j_arr])
+                cat_sup_lon_rad = np.radians([sup_lon[j] for j in j_arr])
+                for k in range(n_batch):
+                    dists = haversine_vec_km(
+                        batch_h_lat[k], batch_h_lon[k],
+                        cat_sup_lat_rad, cat_sup_lon_rad,
+                    )
+                    for pos, local_i in enumerate(cat_local):
+                        mat[k, local_i] = dists[pos] * factor
+
+        if n_ors_fail > 0:
+            print(f"\n  WARNING batch {batch_idx}: haversine fallback "
+                  f"per {n_ors_fail}/{len(unique_cats_batch)} categorie")
+        # mat shape: (n_batch, n_cand) — tempi in minuti
 
         # ── Greedy cover per ogni home nel batch ──────────────────────────────
         for k in range(n_batch):
