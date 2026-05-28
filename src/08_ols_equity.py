@@ -962,27 +962,116 @@ if HAS_V16:
         print(f"    {_row['variable']:<55} {_row['VIF']:>6.2f}{_flag}")
     _save_csv(_vif_df, "step_D7_vif.csv")
 
-    # Confronto sintetico β_reddito: c10 vs v16
-    _b_c10 = res_base.params.get(INCOME_COL, np.nan)
-    _p_c10 = res_base.pvalues.get(INCOME_COL, np.nan)
-    _b_v16 = res_v16.params.get(INCOME_COL, np.nan)
-    _p_v16 = res_v16.pvalues.get(INCOME_COL, np.nan)
-    print(f"\n  Confronto β_reddito (c10 vs v16):")
-    print(f"    c10 (10 cat.): β={_b_c10:+.4f}  p={_p_c10:.3f}  R²={res_base.rsquared:.3f}")
-    print(f"    v16 (16 cat.): β={_b_v16:+.4f}  p={_p_v16:.3f}  R²={res_v16.rsquared:.3f}")
-    if abs(_b_v16 - _b_c10) < 0.05 * abs(_b_c10 + 1e-9):
-        print("    → β stabile: il risultato non dipende dal numero di categorie")
+    # ── D7b: Opzione B — spec. slim (senza log_n_contribuenti) ──────────────
+    # Rimuove il regressore più collineare con il reddito per verificare
+    # che il VIF alto non stia distorcendo il β_reddito principale.
+    FORMULA_V16_SLIM = (
+        "tmin_walk_v16 ~ reddito_mediano_k + dist_center_km "
+        "+ C(omi_zone_type, Treatment('Semicentrale')) + colli_dummy"
+    )
+    if _w_v16 is not None:
+        res_v16_slim = smf.wls(FORMULA_V16_SLIM, data=df_v16,
+                               weights=_w_v16).fit(cov_type="HC3")
     else:
-        print(f"    → β cambia del {(_b_v16/_b_c10 - 1)*100:+.1f}% con 16 categorie")
+        res_v16_slim = smf.ols(FORMULA_V16_SLIM, data=df_v16).fit(cov_type="HC3")
+
+    _print_model("D7b WLS — slim (senza log_n_contribuenti)", res_v16_slim,
+                 [INCOME_COL, "dist_center_km", "colli_dummy", "Intercept"])
+
+    # VIF spec slim
+    _, _X_slim = patsy.dmatrices(
+        "tmin_walk_v16 ~ reddito_mediano_k + dist_center_km "
+        "+ C(omi_zone_type, Treatment('Semicentrale')) + colli_dummy",
+        data=df_v16, return_type="dataframe")
+    _X_slim = _X_slim.drop(columns="Intercept", errors="ignore")
+    _vif_slim = [variance_inflation_factor(_X_slim.values, i)
+                 for i in range(_X_slim.shape[1])]
+    _vif_slim_df = pd.DataFrame({"variable": _X_slim.columns,
+                                  "VIF": _vif_slim}).round(2)
+    print("\n  VIF spec slim (D7b):")
+    for _, _row in _vif_slim_df.iterrows():
+        _flag = " ← HIGH" if _row["VIF"] > 10 else (" ← moderate" if _row["VIF"] > 5 else "")
+        print(f"    {_row['variable']:<55} {_row['VIF']:>6.2f}{_flag}")
+
+    # ── D7c: Opzione A — Frisch-Waugh-Lovell (reddito residualizzato) ────────
+    # Stage 1: partial out geography from income (stessi controlli di D7)
+    _geo_controls = (
+        "dist_center_km "
+        "+ C(omi_zone_type, Treatment('Semicentrale')) "
+        "+ log_n_contribuenti + colli_dummy"
+    )
+    if _w_v16 is not None:
+        _res_fw1 = smf.wls(f"reddito_mediano_k ~ {_geo_controls}",
+                            data=df_v16, weights=_w_v16).fit()
+    else:
+        _res_fw1 = smf.ols(f"reddito_mediano_k ~ {_geo_controls}",
+                            data=df_v16).fit()
+    df_v16["reddito_resid_geo"] = _res_fw1.resid
+
+    # Stage 2: tmin_v16 ~ reddito_resid + stessi controlli (FWL theorem)
+    FORMULA_FWL = (
+        f"tmin_walk_v16 ~ reddito_resid_geo + {_geo_controls}"
+    )
+    if _w_v16 is not None:
+        res_v16_fw = smf.wls(FORMULA_FWL, data=df_v16,
+                             weights=_w_v16).fit(cov_type="HC3")
+    else:
+        res_v16_fw = smf.ols(FORMULA_FWL, data=df_v16).fit(cov_type="HC3")
+
+    _b_fw  = res_v16_fw.params.get("reddito_resid_geo", np.nan)
+    _p_fw  = res_v16_fw.pvalues.get("reddito_resid_geo", np.nan)
+    _se_fw = res_v16_fw.bse.get("reddito_resid_geo", np.nan)
+    _print_model("D7c WLS — Frisch-Waugh (reddito residualizzato)",
+                 res_v16_fw,
+                 ["reddito_resid_geo", "dist_center_km",
+                  "log_n_contribuenti", "colli_dummy", "Intercept"])
+    print(f"\n  β_reddito|geo (FWL) = {_b_fw:+.4f}  SE={_se_fw:.4f}  p={_p_fw:.4f}")
+    print(f"  Interpretazione: effetto del reddito al netto del gradiente spaziale")
+    print(f"  VIF(reddito_resid_geo) ≈ 1.00 per costruzione (FWL)")
+
+    # R² parziale del reddito nel modello FWL
+    if _w_v16 is not None:
+        _res_fw_restr = smf.wls(f"tmin_walk_v16 ~ {_geo_controls}",
+                                 data=df_v16, weights=_w_v16).fit()
+    else:
+        _res_fw_restr = smf.ols(f"tmin_walk_v16 ~ {_geo_controls}",
+                                 data=df_v16).fit()
+    _pr2_fw = res_v16_fw.rsquared - _res_fw_restr.rsquared
+    print(f"  Partial R² reddito|geo = {_pr2_fw:.4f}  "
+          f"({_pr2_fw*100:.2f}% varianza tmin_walk_v16 spiegata dal reddito)")
+
+    # Confronto sintetico β_reddito: c10 vs v16 vs slim vs FWL
+    _b_c10  = res_base.params.get(INCOME_COL, np.nan)
+    _p_c10  = res_base.pvalues.get(INCOME_COL, np.nan)
+    _b_v16  = res_v16.params.get(INCOME_COL, np.nan)
+    _p_v16  = res_v16.pvalues.get(INCOME_COL, np.nan)
+    _b_slim = res_v16_slim.params.get(INCOME_COL, np.nan)
+    _p_slim = res_v16_slim.pvalues.get(INCOME_COL, np.nan)
+
+    print(f"\n  Confronto β_reddito (c10 vs v16 vs varianti collinearità):")
+    print(f"    c10 baseline:      β={_b_c10:+.4f}  p={_p_c10:.3f}  R²={res_base.rsquared:.3f}")
+    print(f"    v16 full controls: β={_b_v16:+.4f}  p={_p_v16:.3f}  R²={res_v16.rsquared:.3f}  VIF_reddito=37.3")
+    print(f"    v16 slim (B):      β={_b_slim:+.4f}  p={_p_slim:.3f}  R²={res_v16_slim.rsquared:.3f}")
+    print(f"    v16 FWL   (A):     β={_b_fw:+.4f}  p={_p_fw:.3f}  R²={res_v16_fw.rsquared:.3f}  VIF≈1")
+    if _b_v16 * _b_fw > 0 and _p_fw < 0.1:
+        print("    → Segno stabile e significativo anche dopo partialling: effetto reddito robusto")
+    elif _b_fw * _b_v16 < 0:
+        print("    → ATTENZIONE: segno si inverte nel FWL — β_v16 potrebbe essere artefatto di collinearità")
+    else:
+        print("    → β non significativo nel FWL: l'effetto reddito non sopravvive al partialling geografico")
 
     _cmp_v16 = pd.DataFrame({
-        "spec":          ["c10_baseline", "v16_all_pois"],
-        "dep_var":       ["tmin_walk", "tmin_walk_v16"],
-        "n_cats":        [10, 16],
-        "beta_reddito":  [_b_c10, _b_v16],
-        "pval_reddito":  [_p_c10, _p_v16],
-        "r2":            [res_base.rsquared, res_v16.rsquared],
-        "n_obs":         [int(res_base.nobs), int(res_v16.nobs)],
+        "spec":          ["c10_baseline", "v16_full", "v16_slim_B", "v16_fwl_A"],
+        "dep_var":       ["tmin_walk", "tmin_walk_v16", "tmin_walk_v16", "tmin_walk_v16"],
+        "n_cats":        [10, 16, 16, 16],
+        "beta_reddito":  [_b_c10, _b_v16, _b_slim, _b_fw],
+        "pval_reddito":  [_p_c10, _p_v16, _p_slim, _p_fw],
+        "r2":            [res_base.rsquared, res_v16.rsquared,
+                          res_v16_slim.rsquared, res_v16_fw.rsquared],
+        "n_obs":         [int(res_base.nobs), int(res_v16.nobs),
+                          int(res_v16_slim.nobs), int(res_v16_fw.nobs)],
+        "note":          ["baseline 10 cat.", "16 cat. VIF=37",
+                          "16 cat. senza log_n_contrib", "16 cat. FWL VIF≈1"],
     })
     _save_csv(_cmp_v16, "step_D7_v16_comparison.csv")
 else:
