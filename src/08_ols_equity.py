@@ -56,7 +56,9 @@ import pandas as pd
 import geopandas as gpd
 import statsmodels.formula.api as smf
 import statsmodels.api as sm
+from statsmodels.stats.outliers_influence import variance_inflation_factor
 from scipy import stats
+import patsy
 
 warnings.filterwarnings("ignore")
 
@@ -940,6 +942,25 @@ if HAS_V16:
     _print_model("D7 WLS — tmin_walk_v16 (16 cat.)", res_v16,
                  [INCOME_COL, "dist_center_km", "log_n_contribuenti",
                   "colli_dummy", "Intercept"])
+
+    # ── VIF sulla design matrix di D7 ────────────────────────────────────────
+    _vif_formula = (
+        "reddito_mediano_k + dist_center_km "
+        "+ C(omi_zone_type, Treatment('Semicentrale')) "
+        "+ log_n_contribuenti + colli_dummy"
+    )
+    _, _X_vif = patsy.dmatrices("tmin_walk_v16 ~ " + _vif_formula,
+                                 data=df_v16, return_type="dataframe")
+    _X_vif = _X_vif.drop(columns="Intercept", errors="ignore")
+    _vif_vals = [variance_inflation_factor(_X_vif.values, i)
+                 for i in range(_X_vif.shape[1])]
+    _vif_df = pd.DataFrame({"variable": _X_vif.columns, "VIF": _vif_vals}).round(2)
+    print("\n  VIF (design matrix D7):")
+    for _, _row in _vif_df.iterrows():
+        _flag = " ← HIGH (multicollinearity)" if _row["VIF"] > 10 \
+                else (" ← moderate" if _row["VIF"] > 5 else "")
+        print(f"    {_row['variable']:<55} {_row['VIF']:>6.2f}{_flag}")
+    _save_csv(_vif_df, "step_D7_vif.csv")
 
     # Confronto sintetico β_reddito: c10 vs v16
     _b_c10 = res_base.params.get(INCOME_COL, np.nan)
