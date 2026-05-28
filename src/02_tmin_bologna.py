@@ -75,7 +75,7 @@ import requests
 import h3
 
 from config_bologna import H3_RES, RUN_TAG, OUT_DIR, out
-from taxonomy_bologna import TARGET_ESSENTIAL_10
+from taxonomy_bologna import TARGET_ESSENTIAL_10, TARGET_ALL_16
 
 warnings.filterwarnings("ignore")
 
@@ -90,6 +90,7 @@ CATEGORY_SETS = {
                           "Parks & green"],
     "private_transport": ["Groceries", "Daily services", "Sport & fitness",
                           "Dining", "Culture", "Transport"],
+    "all_v16":           TARGET_ALL_16,   # sensitivity: tutte 16 cat. v1
 }
 
 # Shortcode per nome file

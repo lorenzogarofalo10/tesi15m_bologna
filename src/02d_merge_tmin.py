@@ -153,6 +153,29 @@ def main():
         df[["tmin_transit", "score15_transit"]] = np.nan
         df["c15_transit"] = False
 
+    # ── 4b) tmin_walk all_v16 (sensitivity: 16 categorie v1) ─────────────────────
+    path_v16 = _p(run_tag, "walk", "all_v16")
+    sub_v16 = _load_if_exists(path_v16, required=False)
+    if sub_v16 is not None:
+        sub_v16["h3"] = sub_v16["h3"].astype(str)
+        sub_v16 = sub_v16.rename(columns={
+            "tmin":    "tmin_walk_v16",
+            "score15": "score16_walk",    # score15 calcolato su 16 cat = score16
+            "c15":     "c16_walk",
+        })[["h3", "tmin_walk_v16", "score16_walk", "c16_walk"]]
+        df = df.merge(sub_v16, on="h3", how="left")
+        n_c16 = df["c16_walk"].sum()
+        pct_c16 = df["c16_walk"].mean() * 100
+        print(f"  → tmin_walk_v16:  mediana={df['tmin_walk_v16'].median():.1f} min")
+        print(f"  → score16_walk:   mediana={df['score16_walk'].median():.1f}/16")
+        print(f"  → c16_walk:       {n_c16} hex ({pct_c16:.1f}%)")
+    else:
+        df["tmin_walk_v16"] = np.nan
+        df["score16_walk"]  = np.nan
+        df["c16_walk"]      = False
+        print("  [skip] tmin_walk_v16 non trovato — esegui:")
+        print("         python src/02_tmin_bologna.py --mode foot-walking --target all_v16")
+
     # ── 5) kdist legacy (robustezza appendice) ────────────────────────────────
     kdist_path = _kdist_path(run_tag)
     sub = _load_if_exists(kdist_path, required=False)
@@ -214,8 +237,8 @@ def main():
     print(f"{'─'*62}\n")
 
     # ── Tabella 15MC share ────────────────────────────────────────────────────
-    print("  Share celle nella 15-minute city (c15 = True):")
-    for mode_col in ["c15_walk", "c15_bike", "c15_transit"]:
+    print("  Share celle nella 15-minute city (c15/c16 = True):")
+    for mode_col in ["c15_walk", "c16_walk", "c15_bike", "c15_transit"]:
         if mode_col in df.columns and df[mode_col].any():
             pct = df[mode_col].mean() * 100
             print(f"    {mode_col:<20} {pct:.1f}%")

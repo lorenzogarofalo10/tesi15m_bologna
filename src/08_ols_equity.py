@@ -177,6 +177,10 @@ df_tmin = pd.read_parquet(p_tmin)
 tmin_keep = ["h3", "tmin_walk", "score15_walk", "c15_walk"]
 if "popolazione" in df_tmin.columns:
     tmin_keep.append("popolazione")
+# v16 sensitivity (opzionale — presenti se 02_tmin_bologna.py --target all_v16 è stato eseguito)
+for _v16_col in ["tmin_walk_v16", "score16_walk", "c16_walk"]:
+    if _v16_col in df_tmin.columns:
+        tmin_keep.append(_v16_col)
 # kdist_maxdist_km già presente in df_asc — non aggiungere a tmin_keep per evitare colonne duplicate _x/_y dopo merge
 df_tmin = df_tmin[tmin_keep]
 
@@ -196,6 +200,14 @@ if HAS_POP:
 else:
     print("NOTA: colonna 'popolazione' non disponibile — OLS non pesata per popolazione.")
     print("      Esegui: python src/02e_popolazione_h3.py && python src/02d_merge_tmin.py")
+
+# Flag sensitivity v16 (Step D7/D8)
+HAS_V16    = "tmin_walk_v16" in df.columns and df["tmin_walk_v16"].notna().sum() > 50
+HAS_SCORE16 = "score16_walk"  in df.columns and df["score16_walk"].notna().sum()  > 50
+print(f"  tmin_walk_v16  disponibile: {HAS_V16}"
+      + (" ← sensitivity 16 cat." if HAS_V16 else
+         " — esegui: python src/02_tmin_bologna.py --target all_v16 && python src/02d_merge_tmin.py"))
+print(f"  score16_walk   disponibile: {HAS_SCORE16}")
 
 # ── Variabili derivate ───────────────────────────────────────────────────────
 df["log_tmin_walk"]           = np.log1p(df["tmin_walk"])
@@ -311,7 +323,8 @@ _sep("STEP B — OLS baseline")
 base_vars = [DEP_VAR, "log_tmin_walk", "log_kdist", INCOME_COL, "dist_center_km",
              "omi_zone_type", "log_n_contribuenti", "colli_dummy"]
 pop_var = ["popolazione"] if HAS_POP else []
-df_base = df[base_vars + pop_var + ["h3", "asc_name", "reddito_medio_k",
+v16_vars = [c for c in ["tmin_walk_v16", "score16_walk", "c16_walk"] if c in df.columns]
+df_base = df[base_vars + pop_var + v16_vars + ["h3", "asc_name", "reddito_medio_k",
              "reddito_mediano_2023", "qk_r1km", "idise_2021",
              "reddito_mediano_q5", "kdist_maxdist_km"]].dropna(
     subset=[INCOME_COL, "log_n_contribuenti"]
@@ -904,6 +917,117 @@ if "kdist_maxdist_km" in df_base.columns and df_base["kdist_maxdist_km"].notna()
 else:
     print(f"  SKIP — kdist_maxdist_km non disponibile nel panel tmin.")
     print(f"  Eseguire: python src/02_kdist_bologna.py → python src/02d_merge_tmin.py")
+
+# ── D7. Sensitivity: tmin_walk_v16 (Option A — 16 categorie v1) ──────────────
+_sep("D7 — SENSITIVITY: tmin_walk_v16 (16 cat. v1 supply)")
+
+if HAS_V16:
+    df_v16 = df_base.dropna(subset=["tmin_walk_v16"]).copy()
+    for _c in df_v16.select_dtypes(include="string").columns:
+        df_v16[_c] = df_v16[_c].astype(object)
+    _w_v16 = df_v16["popolazione"].clip(lower=1) if HAS_POP else None
+
+    FORMULA_V16 = (
+        "tmin_walk_v16 ~ reddito_mediano_k + dist_center_km "
+        "+ C(omi_zone_type, Treatment('Semicentrale')) "
+        "+ log_n_contribuenti + colli_dummy"
+    )
+    if _w_v16 is not None:
+        res_v16 = smf.wls(FORMULA_V16, data=df_v16, weights=_w_v16).fit(cov_type="HC3")
+    else:
+        res_v16 = smf.ols(FORMULA_V16, data=df_v16).fit(cov_type="HC3")
+
+    _print_model("D7 WLS — tmin_walk_v16 (16 cat.)", res_v16,
+                 [INCOME_COL, "dist_center_km", "log_n_contribuenti",
+                  "colli_dummy", "Intercept"])
+
+    # Confronto sintetico β_reddito: c10 vs v16
+    _b_c10 = res_base.params.get(INCOME_COL, np.nan)
+    _p_c10 = res_base.pvalues.get(INCOME_COL, np.nan)
+    _b_v16 = res_v16.params.get(INCOME_COL, np.nan)
+    _p_v16 = res_v16.pvalues.get(INCOME_COL, np.nan)
+    print(f"\n  Confronto β_reddito (c10 vs v16):")
+    print(f"    c10 (10 cat.): β={_b_c10:+.4f}  p={_p_c10:.3f}  R²={res_base.rsquared:.3f}")
+    print(f"    v16 (16 cat.): β={_b_v16:+.4f}  p={_p_v16:.3f}  R²={res_v16.rsquared:.3f}")
+    if abs(_b_v16 - _b_c10) < 0.05 * abs(_b_c10 + 1e-9):
+        print("    → β stabile: il risultato non dipende dal numero di categorie")
+    else:
+        print(f"    → β cambia del {(_b_v16/_b_c10 - 1)*100:+.1f}% con 16 categorie")
+
+    _cmp_v16 = pd.DataFrame({
+        "spec":          ["c10_baseline", "v16_all_pois"],
+        "dep_var":       ["tmin_walk", "tmin_walk_v16"],
+        "n_cats":        [10, 16],
+        "beta_reddito":  [_b_c10, _b_v16],
+        "pval_reddito":  [_p_c10, _p_v16],
+        "r2":            [res_base.rsquared, res_v16.rsquared],
+        "n_obs":         [int(res_base.nobs), int(res_v16.nobs)],
+    })
+    _save_csv(_cmp_v16, "step_D7_v16_comparison.csv")
+else:
+    print("  [skip] tmin_walk_v16 non disponibile. Esegui:")
+    print("    python src/02_tmin_bologna.py --mode foot-walking --target all_v16")
+    print("    python src/02d_merge_tmin.py")
+
+# ── D8. Sensitivity: score16_walk come dep var (Option C) ────────────────────
+_sep("D8 — SENSITIVITY: score16_walk come dep var (count 0–16)")
+
+if HAS_SCORE16:
+    df_s16 = df_base.dropna(subset=["score16_walk"]).copy()
+    for _c in df_s16.select_dtypes(include="string").columns:
+        df_s16[_c] = df_s16[_c].astype(object)
+    _w_s16 = df_s16["popolazione"].clip(lower=1) if HAS_POP else None
+
+    FORMULA_S16 = (
+        "score16_walk ~ reddito_mediano_k + dist_center_km "
+        "+ C(omi_zone_type, Treatment('Semicentrale')) "
+        "+ log_n_contribuenti + colli_dummy"
+    )
+    if _w_s16 is not None:
+        res_s16 = smf.wls(FORMULA_S16, data=df_s16, weights=_w_s16).fit(cov_type="HC3")
+    else:
+        res_s16 = smf.ols(FORMULA_S16, data=df_s16).fit(cov_type="HC3")
+
+    _print_model("D8 WLS — score16_walk (n. categorie ≤15 min)", res_s16,
+                 [INCOME_COL, "dist_center_km", "log_n_contribuenti",
+                  "colli_dummy", "Intercept"])
+
+    # Drop Colli
+    df_s16_nc = df_s16[df_s16["colli_dummy"] == 0].copy()
+    _w_s16_nc = df_s16_nc["popolazione"].clip(lower=1) if HAS_POP else None
+    if _w_s16_nc is not None:
+        res_s16_nc = smf.wls(FORMULA_S16, data=df_s16_nc,
+                              weights=_w_s16_nc).fit(cov_type="HC3")
+    else:
+        res_s16_nc = smf.ols(FORMULA_S16, data=df_s16_nc).fit(cov_type="HC3")
+    _print_model("D8b WLS — score16_walk (drop Colli)", res_s16_nc,
+                 [INCOME_COL, "dist_center_km", "log_n_contribuenti", "Intercept"])
+
+    # Statistiche descrittive score16
+    _s16_mean   = df_s16["score16_walk"].mean()
+    _s16_median = df_s16["score16_walk"].median()
+    _pct_full   = (df_s16["score16_walk"] >= 16).mean() * 100
+    _pct_lt10   = (df_s16["score16_walk"] < 10).mean() * 100
+    print(f"\n  score16_walk — distribuzione su campione completo:")
+    print(f"    media:           {_s16_mean:.1f} / 16")
+    print(f"    mediana:         {_s16_median:.1f} / 16")
+    print(f"    ≥ 16 cat (c16):  {_pct_full:.1f}% delle celle")
+    print(f"    < 10 cat:        {_pct_lt10:.1f}% delle celle")
+
+    _res_s16_df = pd.DataFrame({
+        "spec":          ["score16_full", "score16_drop_colli"],
+        "beta_reddito":  [res_s16.params.get(INCOME_COL, np.nan),
+                          res_s16_nc.params.get(INCOME_COL, np.nan)],
+        "pval_reddito":  [res_s16.pvalues.get(INCOME_COL, np.nan),
+                          res_s16_nc.pvalues.get(INCOME_COL, np.nan)],
+        "r2":            [res_s16.rsquared, res_s16_nc.rsquared],
+        "n_obs":         [int(res_s16.nobs), int(res_s16_nc.nobs)],
+    })
+    _save_csv(_res_s16_df, "step_D8_score16.csv")
+else:
+    print("  [skip] score16_walk non disponibile.")
+    print("    Esegui: python src/02_tmin_bologna.py --mode foot-walking --target all_v16")
+    print("           python src/02d_merge_tmin.py")
 
 _save_csv(pd.DataFrame(rob_rows), "step_D_robustness.csv")
 
