@@ -241,6 +241,39 @@ controllo restano tre città — inferenza qualitativa, non asintotica;
 possibile confondente: qualunque shock post-2021 specifico delle città
 grandi/trattate e correlato all'accessibilità.
 
+## Batteria anti-p-hacking (script 46, luglio 2026) — CORREZIONE IMPORTANTE
+
+Placebo test (tagli finti al 2013 e 2017.5 sul solo campione pre-2021) +
+event study (gap del gradiente trattata-vs-Modena elezione per elezione,
+base POL2008). `step_PLACEBO.csv`, `step_EVENTSTUDY.csv`,
+`fig_eventstudy_threecity.png`.
+
+**Bologna PASSA il placebo**: tagli finti n.s. (rango p=.14/.16, z
+p=.31/.27; minuti marginale p=.04/.06), event study piatto 2008-2018
+(gap 0.2→1.0, tutti n.s.), poi 2019 +2.8 (p=.08), 2022 +4.2 (p=.01),
+2024 +6.0 (p=.001). Break nella finestra 2019-2022, coerente con
+l'adozione 2021 (con l'onestà che il primo movimento è al 2019, quando il
+dibattito su prossimità/mobilità bolognese era già acceso ma la 15MC non
+formalizzata).
+
+**Milano NON passa il placebo**: tagli finti significativi (rango p=.0001
+al 2013, p=.0003 al 2017.5); event study in crescita CONTINUA dal 2013
+(+1.3, p=.048) e già a +6.1 nel 2019 — PRIMA dell'adozione di Sala.
+Il "salto post-2021" milanese dello script 45 cattura un decennio di
+divergenza graduale (riallineamento centro-periferia delle metropoli,
+era Sala-vs-Salvini), non un break di policy.
+
+**Reinterpretazione onesta del disegno**: Milano va declassata da
+"conferma della salience" a caso di riallineamento metropolitano di lungo
+periodo; il test chiave resta Bologna vs Modena, che sopravvive alla
+batteria. Ne discende che il confondente "shock delle grandi città" è
+reale (Milano lo incarna) e serve **Torino** come controllo grande:
+se Torino (metropoli, agenda 15MC debole) mostra la stessa deriva
+graduale di Milano, il break bolognese 2019-22 resta l'unico legato alla
+policy. aperTO ha 237 dataset (europee 1999-2024, regionali 2000-2024,
+per sezione, CSV/XLS) ma l'API CKAN risponde 403 a curl: servono header
+browser o download via pagina.
+
 ## Prossimi passi operativi
 
 1. Scaricare l'intera serie milanese voti-di-lista (10 europee + politiche +
