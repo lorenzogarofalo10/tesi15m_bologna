@@ -1,0 +1,32 @@
+ors:
+  endpoints:
+    matrix:
+      enabled: true
+      maximum_routes: 200000
+      maximum_search_radius: 10000
+      maximum_visited_nodes: 5000000
+
+  engine:
+    source_file: /home/ors/files/milano.osm.pbf
+    graphs_root_path: /home/ors/graphs
+    elevation:
+      provider: multi
+      cache_clear: false
+
+    profile_default:
+      maximum_visited_nodes: 5000000
+
+    profiles:
+      walking:
+        profile: foot-walking
+        enabled: true
+        maximum_visited_nodes: 5000000
+
+      cycling:
+        profile: cycling-regular
+        enabled: false
+        elevation: true
+        maximum_visited_nodes: 5000000
+        encoder_options:
+          turn_costs: true
+          consider_elevation: true

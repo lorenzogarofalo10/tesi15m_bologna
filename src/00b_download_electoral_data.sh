@@ -122,6 +122,14 @@ ds1193_elezioni-regionali-2018--liste-provinciali-voti-di-lista-pe milano_reg201
 ds2207_elezioni-regionali-2023-liste-circoscrizionali-voti-lista milano_reg2023_liste.csv
 ds2741-elezioni-europee-2024-abbinamenti-dei-civici-alle-sezioni-elettorali milano_civici_sezioni_2024.csv
 EOF
+  # geocoded civic numbers (ds634) -> data_raw/milano/civici_coordinate.csv
+  if [ ! -f "$ROOT/data_raw/milano/civici_coordinate.csv" ]; then
+    url=$(curl -sL "https://dati.comune.milano.it/api/3/action/package_show?id=ds634-numeri-civici-coordinate" \
+      | python3 -c "import json,sys
+for r in json.load(sys.stdin)['result']['resources']:
+    if r['format']=='CSV': print(r['url']); break")
+    dl "$url" "$ROOT/data_raw/milano/civici_coordinate.csv"
+  fi
 }
 
 # ── Modena (GeoServer WFS; NB: the "europee 2014" layer duplicates 2009) ────

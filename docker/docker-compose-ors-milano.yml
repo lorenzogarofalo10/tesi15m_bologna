@@ -1,0 +1,22 @@
+version: "2.4"
+# OpenRouteService — controllo Modena (solo foot-walking, porta 8081)
+services:
+  ors-milano:
+    image: openrouteservice/openrouteservice:v8.1.0
+    container_name: ors-milano
+    restart: unless-stopped
+    ports:
+      - "8082:8082"
+    volumes:
+      - ./ors-milano/graphs:/home/ors/graphs
+      - ./ors-docker/files:/home/ors/files
+      - ./ors-milano/config/ors-config.yml:/home/ors/config/ors-config.yml
+      - ./ors-milano/logs:/home/ors/logs
+    environment:
+      - JAVA_OPTS=-Xms512m -Xmx2g -XX:+UseG1GC
+      - BUILD_GRAPHS=true
+      - ORS_CONFIG_LOCATION=/home/ors/config/ors-config.yml
+      - ors.endpoints.matrix.maximum_visited_nodes=5000000
+      - ors.endpoints.matrix.maximum_routes=200000
+      - ors.endpoints.matrix.maximum_search_radius=10000
+    mem_limit: 3g

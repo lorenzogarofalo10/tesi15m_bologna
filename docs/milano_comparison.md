@@ -203,6 +203,44 @@ Il finding affluenza (rango, baseline) NON sopravvive alla simmetrizzazione
 → da trattare come suggestivo, non headline. Destra larga: nulla ovunque
 (conferma ricomposizione interna alla destra, non crescita).
 
+## Milano come secondo trattato — ESEGUITO (script 42-45, luglio 2026)
+
+- Panel 23 elezioni 1999-2024 × ~1.250 sezioni (`42_milano_panel.py`),
+  classificazione per famiglia con audit stampato; PD non identificabile a
+  REG2000 (lista unica "Centro Sinistra" → NaN); 2004-06 lignaggio PD =
+  liste Ulivo (più largo del DS-only bolognese, flag).
+- Accessibilità (`43_milano_tmin_h3.py`): civici georeferenziati UFFICIALI
+  (ds634, 65k civici WGS84) → join esatto su CODICE_VIA+numero col
+  crosswalk civici→sezione (35k matched, 69%, 1.225 sezioni) → 1.330 celle
+  H3 → ORS Milano (:8082, pbf nord-ovest ritagliato). Mediana 7.3 min,
+  93% sezioni ≤15' (la città più accessibile delle tre). Lezione ORS: su
+  grafi densi le destinazioni del matrix vanno selezionate PER CHUNK di
+  origini (solo vicine), altrimenti si supera maximum_visited_nodes.
+- Reddito: MEF F205, 38 CAP (range 20.6k-94.7k€), match 98.7%.
+- **Gradiente Milano** (`44`): pre-2021 ≈ 0 (−0.026, n.s.); post-2021
+  Δ=+0.244 pp/min (p<10⁻⁴) su radicale E +0.214 su destra larga —
+  a Milano si inclina tutta la destra, a Bologna solo la radicale.
+
+### Test a tre città (`45_threecity_test.py`, step_THREECITY.csv)
+
+7 elezioni nazionali same-day (POL 08/13/18/22, EU 09/19/24), tutte le
+città a misura H3, β = tmin×post×trattata vs Modena:
+
+| contrasto | rango pct | z | minuti |
+|---|---|---|---|
+| BO vs MO | +4.25, p=.0008 | +1.01, p=.008 | +0.210, p<.0001 |
+| MI vs MO | +4.93, p<.0001 | +0.99, p=.007 | +0.266, p<.0001 |
+| BO+MI vs MO | +4.76, p<.0001 | +1.00, p=.005 | +0.248, p<.0001 |
+
+**Il pattern predetto dall'ipotesi salience si realizza esattamente:
+entrambe le città trattate mostrano l'irripidimento post-2021 del
+gradiente destra radicale su TUTTE le scale; il controllo resta piatto
+(Δpost_MO ≈ 0 ovunque).** Destra larga: significativa solo per Milano
+(lì si sposta tutta la destra); PD: nulla. Caveat: due trattate e un
+controllo restano tre città — inferenza qualitativa, non asintotica;
+possibile confondente: qualunque shock post-2021 specifico delle città
+grandi/trattate e correlato all'accessibilità.
+
 ## Prossimi passi operativi
 
 1. Scaricare l'intera serie milanese voti-di-lista (10 europee + politiche +
