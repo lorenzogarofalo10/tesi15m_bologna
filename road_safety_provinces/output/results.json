@@ -1,0 +1,786 @@
+{
+ "nat": {
+  "incidents_pc": {
+   "mean": 2.7114560572992685,
+   "median": 2.4741116143578283,
+   "sd": 0.9229397237189311,
+   "p90": 3.9616839026970156
+  },
+  "incidents_per_car": {
+   "mean": 4.110326777178437,
+   "median": 3.653264894073348,
+   "sd": 1.7584099701205764,
+   "p90": 6.220261084697417
+  },
+  "deaths_pc": {
+   "mean": 5.544905026568473,
+   "median": 5.323231023790407,
+   "sd": 1.9066100648684878,
+   "p90": 7.889971720259491
+  },
+  "injured_pc": {
+   "mean": 370.0982541900056,
+   "median": 356.50810793807244,
+   "sd": 106.46003356702789,
+   "p90": 514.4093976588347
+  },
+  "fatality_rate": {
+   "mean": 22.909793386708767,
+   "median": 20.479000347101703,
+   "sd": 11.218103103880757,
+   "p90": 38.49517901867402
+  },
+  "deaths_pc_tri": {
+   "mean": 5.5816626913862155,
+   "median": 5.518545607896627,
+   "sd": 1.6113090500609781,
+   "p90": 7.939148156387186
+  },
+  "fatality_rate_tri": {
+   "mean": 23.5573705213451,
+   "median": 21.8921032056294,
+   "sd": 9.88798318279272,
+   "p90": 38.5335441001213
+  }
+ },
+ "latina": {
+  "incidents_pc": {
+   "rank": 34,
+   "value": 2.95760239859081
+  },
+  "incidents_per_car": {
+   "rank": 43,
+   "value": 4.107781109153903
+  },
+  "deaths_pc": {
+   "rank": 4,
+   "value": 9.89401041344596
+  },
+  "injured_pc": {
+   "rank": 28,
+   "value": 430.38945298489926
+  },
+  "fatality_rate": {
+   "rank": 17,
+   "value": 33.452807646356035
+  },
+  "deaths_pc_tri": {
+   "rank": 1,
+   "value": 9.717331656062996
+  },
+  "fatality_rate_tri": {
+   "rank": 19,
+   "value": 33.46177245994727
+  },
+  "incidents_pc_tri": {
+   "rank": 33,
+   "value": 2.904009842184645
+  },
+  "raw": {
+   "incidenti": 1674.0,
+   "morti": 56.0,
+   "feriti": 2436.0,
+   "popolazione": 565999.0,
+   "auto_per_100ab_2023": 72.0,
+   "autovetture": 407519.28
+  }
+ },
+ "rank_shift_examples": [
+  {
+   "provincia": "Venezia",
+   "rank_pc": 40.0,
+   "rank_car": 10.0,
+   "rank_shift": 30.0,
+   "auto_per_100ab_2023": 44.0
+  },
+  {
+   "provincia": "Reggio nell'Emilia",
+   "rank_pc": 23.0,
+   "rank_car": 51.0,
+   "rank_shift": -28.0,
+   "auto_per_100ab_2023": 88.0
+  },
+  {
+   "provincia": "Viterbo",
+   "rank_pc": 46.0,
+   "rank_car": 68.0,
+   "rank_shift": -22.0,
+   "auto_per_100ab_2023": 78.0
+  },
+  {
+   "provincia": "Perugia",
+   "rank_pc": 48.0,
+   "rank_car": 70.0,
+   "rank_shift": -22.0,
+   "auto_per_100ab_2023": 78.0
+  },
+  {
+   "provincia": "Teramo",
+   "rank_pc": 51.0,
+   "rank_car": 71.0,
+   "rank_shift": -20.0,
+   "auto_per_100ab_2023": 76.0
+  },
+  {
+   "provincia": "Catania",
+   "rank_pc": 38.0,
+   "rank_car": 58.0,
+   "rank_shift": -20.0,
+   "auto_per_100ab_2023": 80.0
+  }
+ ],
+ "lazio_table": [
+  {
+   "provincia": "Latina",
+   "incidenti": 1674.0,
+   "morti": 56.0,
+   "feriti": 2436.0,
+   "incidents_pc": 2.96,
+   "incidents_per_car": 4.11,
+   "deaths_pc_tri": 9.72,
+   "fatality_rate_tri": 33.46,
+   "auto_per_100ab_2023": 72.0,
+   "presenze_turistiche_pc_2023": 3.24
+  },
+  {
+   "provincia": "Roma",
+   "incidenti": 16059.0,
+   "morti": 223.0,
+   "feriti": 20444.0,
+   "incidents_pc": 3.81,
+   "incidents_per_car": 5.6,
+   "deaths_pc_tri": 4.99,
+   "fatality_rate_tri": 13.58,
+   "auto_per_100ab_2023": 68.0,
+   "presenze_turistiche_pc_2023": 9.76
+  },
+  {
+   "provincia": "Frosinone",
+   "incidenti": 1022.0,
+   "morti": 32.0,
+   "feriti": 1678.0,
+   "incidents_pc": 2.19,
+   "incidents_per_car": 2.64,
+   "deaths_pc_tri": 6.28,
+   "fatality_rate_tri": 30.02,
+   "auto_per_100ab_2023": 83.0,
+   "presenze_turistiche_pc_2023": 2.48
+  },
+  {
+   "provincia": "Rieti",
+   "incidenti": 372.0,
+   "morti": 17.0,
+   "feriti": 557.0,
+   "incidents_pc": 2.47,
+   "incidents_per_car": 3.26,
+   "deaths_pc_tri": 9.53,
+   "fatality_rate_tri": 40.3,
+   "auto_per_100ab_2023": 76.0,
+   "presenze_turistiche_pc_2023": 0.97
+  },
+  {
+   "provincia": "Viterbo",
+   "incidenti": 802.0,
+   "morti": 18.0,
+   "feriti": 1143.0,
+   "incidents_pc": 2.61,
+   "incidents_per_car": 3.34,
+   "deaths_pc_tri": 4.99,
+   "fatality_rate_tri": 19.98,
+   "auto_per_100ab_2023": 78.0,
+   "presenze_turistiche_pc_2023": 4.73
+  },
+  {
+   "provincia": "Livorno",
+   "incidenti": 1632.0,
+   "morti": 20.0,
+   "feriti": 2084.0,
+   "incidents_pc": 5.02,
+   "incidents_per_car": 8.5,
+   "deaths_pc_tri": 5.33,
+   "fatality_rate_tri": 10.82,
+   "auto_per_100ab_2023": 59.0,
+   "presenze_turistiche_pc_2023": 28.59
+  },
+  {
+   "provincia": "Ravenna",
+   "incidenti": 1637.0,
+   "morti": 28.0,
+   "feriti": 2137.0,
+   "incidents_pc": 4.24,
+   "incidents_per_car": 5.74,
+   "deaths_pc_tri": 8.73,
+   "fatality_rate_tri": 21.09,
+   "auto_per_100ab_2023": 74.0,
+   "presenze_turistiche_pc_2023": 16.53
+  },
+  {
+   "provincia": "Foggia",
+   "incidenti": 1215.0,
+   "morti": 50.0,
+   "feriti": 2032.0,
+   "incidents_pc": 2.05,
+   "incidents_per_car": 3.2,
+   "deaths_pc_tri": 8.87,
+   "fatality_rate_tri": 44.71,
+   "auto_per_100ab_2023": 64.0,
+   "presenze_turistiche_pc_2023": 7.28
+  },
+  {
+   "provincia": "Media Italia",
+   "incidenti": 1556.31,
+   "morti": 28.4,
+   "feriti": 2099.38,
+   "incidents_pc": 2.71,
+   "incidents_per_car": 4.11,
+   "deaths_pc_tri": 5.58,
+   "fatality_rate_tri": 23.56,
+   "auto_per_100ab_2023": 68.03,
+   "presenze_turistiche_pc_2023": 8.67
+  },
+  {
+   "provincia": "Mediana Italia",
+   "incidenti": 967.0,
+   "morti": 20.0,
+   "feriti": 1348.0,
+   "incidents_pc": 2.47,
+   "incidents_per_car": 3.65,
+   "deaths_pc_tri": 5.52,
+   "fatality_rate_tri": 21.89,
+   "auto_per_100ab_2023": 68.0,
+   "presenze_turistiche_pc_2023": 4.81
+  }
+ ],
+ "gruppi": [
+  {
+   "gruppo": "Alta intensita' turistica",
+   "incidents_pc": 3.05,
+   "incidents_per_car": 4.61,
+   "deaths_pc_tri": 6.08,
+   "fatality_rate_tri": 23.66
+  },
+  {
+   "gruppo": "Altre province",
+   "incidents_pc": 2.66,
+   "incidents_per_car": 3.95,
+   "deaths_pc_tri": 5.38,
+   "fatality_rate_tri": 22.14
+  },
+  {
+   "gruppo": "Bassa densita'/rurali",
+   "incidents_pc": 1.98,
+   "incidents_per_car": 2.68,
+   "deaths_pc_tri": 6.42,
+   "fatality_rate_tri": 34.65
+  },
+  {
+   "gruppo": "Citta' metropolitane",
+   "incidents_pc": 3.12,
+   "incidents_per_car": 5.38,
+   "deaths_pc_tri": 4.62,
+   "fatality_rate_tri": 16.99
+  }
+ ],
+ "cs_models": {
+  "OLS log incidenti": {
+   "l_pop": [
+    1.6033306212061094,
+    0.3017705996394238,
+    1.0778909363076986e-07
+   ],
+   "l_auto": [
+    -0.6606823246728941,
+    0.29780411860914685,
+    0.02651987052013648
+   ],
+   "l_tur": [
+    0.06283523330251324,
+    0.026938638954535313,
+    0.019672729501293434
+   ],
+   "l_dens": [
+    0.0881679541902989,
+    0.0363430452058594,
+    0.015266586821786951
+   ],
+   "l_redd": [
+    0.7548191934444951,
+    0.16744070169787212,
+    6.544800337070904e-06
+   ]
+  },
+  "PPML incidenti": {
+   "l_pop": [
+    1.6095643169166138,
+    0.3198347264338864,
+    4.8415575741723e-07
+   ],
+   "l_auto": [
+    -0.675783718839338,
+    0.3109288307705198,
+    0.02974756505687138
+   ],
+   "l_tur": [
+    0.038310652153509546,
+    0.028218754204042983,
+    0.17458083872586927
+   ],
+   "l_dens": [
+    0.027513392088291587,
+    0.035895061519869986,
+    0.443381711329518
+   ],
+   "l_redd": [
+    0.9077683449579548,
+    0.1820335748762882,
+    6.138177285052403e-07
+   ]
+  },
+  "PPML morti (media 21-23)": {
+   "l_pop": [
+    1.3918331683858025,
+    0.20905599542633355,
+    2.781361145367685e-11
+   ],
+   "l_auto": [
+    -0.3259749032023904,
+    0.2021164306486769,
+    0.10678632761018692
+   ],
+   "l_tur": [
+    0.008378320639922839,
+    0.0225332034467727,
+    0.7100260478153755
+   ],
+   "l_dens": [
+    -0.22887333144853536,
+    0.036884601399295384,
+    5.465561911152507e-10
+   ],
+   "l_redd": [
+    -0.49856627760974814,
+    0.21909637423657094,
+    0.0228725403094122
+   ]
+  },
+  "PPML feriti": {
+   "l_pop": [
+    1.602038537870163,
+    0.26908649814209,
+    2.622766913876516e-09
+   ],
+   "l_auto": [
+    -0.6430910953647192,
+    0.2605638488232584,
+    0.013584189218209001
+   ],
+   "l_tur": [
+    0.02612831591424425,
+    0.026969164800333102,
+    0.33263408687699814
+   ],
+   "l_dens": [
+    -0.007559779198886521,
+    0.037566752726424034,
+    0.8405141234865624
+   ],
+   "l_redd": [
+    0.7540367404571056,
+    0.17190895068816928,
+    1.1531816253976211e-05
+   ]
+  },
+  "PPML letalita' (morti | offset incidenti)": {
+   "l_pop": [
+    -0.1377614561709987,
+    0.36683434842115437,
+    0.707257920826805
+   ],
+   "l_auto": [
+    0.2873248445307698,
+    0.3628767646120666,
+    0.4284788735857743
+   ],
+   "l_tur": [
+    -0.027082097536602477,
+    0.030577545126059275,
+    0.3757868619525314
+   ],
+   "l_dens": [
+    -0.28962064570506724,
+    0.04614866413202488,
+    3.4779944691087524e-10
+   ],
+   "l_redd": [
+    -1.4519855678651872,
+    0.3149007845781998,
+    4.008709474646741e-06
+   ]
+  }
+ },
+ "cs_models_fit": {
+  "OLS log incidenti": {
+   "n": 107,
+   "fit": 0.9473538954315138
+  },
+  "PPML incidenti": {
+   "n": 107,
+   "fit": 0.9667037705499655
+  },
+  "PPML morti (media 21-23)": {
+   "n": 107,
+   "fit": 0.9388317582221628
+  },
+  "PPML feriti": {
+   "n": 107,
+   "fit": 0.9666371735715833
+  },
+  "PPML letalita' (morti | offset incidenti)": {
+   "n": 107,
+   "fit": 0.7158945347293209
+  }
+ },
+ "corr_lpop_lauto": 0.9878586143963627,
+ "panel": {
+  "anni": "2020-2024",
+  "beta_lpop_inc": [
+   0.3879092496560492,
+   0.9341443177399544,
+   0.6779543378738276
+  ],
+  "beta_lpop_fer": [
+   0.12565067488072046,
+   0.9833737552719432
+  ],
+  "beta_lpop_mor": [
+   -1.9234910046065083,
+   2.4413846644290627
+  ],
+  "r2_full": 0.9964867802523852,
+  "r2_no_fe": 0.8408644308154261,
+  "n": 535,
+  "year_effects": {
+   "2021": 0.23306964047544054,
+   "2022": 0.3099165650171652,
+   "2023": 0.32030022979522316,
+   "2024": 0.3645073003613059
+  }
+ },
+ "fe_letalita_latina": 0.80244775863691,
+ "fe_letalita_rank": 23,
+ "trend": {
+  "inc_2001": 263100,
+  "inc_2024": 173364,
+  "mor_2001": 7096,
+  "mor_2024": 3030
+ },
+ "resid_latina": {
+  "ratio_inc": 1.0785495150733038,
+  "z_inc": 3.094576271469964,
+  "ratio_mor": 1.571323983449517,
+  "z_mor": 3.380110753260419,
+  "pred_inc": 1552.0845140672343,
+  "pred_mor": 35.00232961458328,
+  "rank_ratio_inc": 28,
+  "rank_ratio_mor": 1
+ },
+ "resid_top_inc": [
+  {
+   "provincia": "Imperia",
+   "ratio_inc": 1.743,
+   "z_inc": 17.67
+  },
+  {
+   "provincia": "Genova",
+   "ratio_inc": 1.505,
+   "z_inc": 27.925
+  },
+  {
+   "provincia": "Catania",
+   "ratio_inc": 1.472,
+   "z_inc": 21.599
+  },
+  {
+   "provincia": "Ravenna",
+   "ratio_inc": 1.468,
+   "z_inc": 15.64
+  },
+  {
+   "provincia": "Rimini",
+   "ratio_inc": 1.464,
+   "z_inc": 15.425
+  },
+  {
+   "provincia": "Savona",
+   "ratio_inc": 1.41,
+   "z_inc": 12.251
+  },
+  {
+   "provincia": "Reggio nell'Emilia",
+   "ratio_inc": 1.339,
+   "z_inc": 12.241
+  },
+  {
+   "provincia": "Piacenza",
+   "ratio_inc": 1.314,
+   "z_inc": 8.998
+  },
+  {
+   "provincia": "Taranto",
+   "ratio_inc": 1.289,
+   "z_inc": 9.652
+  },
+  {
+   "provincia": "Modena",
+   "ratio_inc": 1.281,
+   "z_inc": 12.72
+  }
+ ],
+ "resid_bot_inc": [
+  {
+   "provincia": "Sud Sardegna",
+   "ratio_inc": 0.59,
+   "z_inc": -11.401
+  },
+  {
+   "provincia": "Enna",
+   "ratio_inc": 0.624,
+   "z_inc": -6.481
+  },
+  {
+   "provincia": "Benevento",
+   "ratio_inc": 0.658,
+   "z_inc": -7.217
+  },
+  {
+   "provincia": "Venezia",
+   "ratio_inc": 0.702,
+   "z_inc": -17.239
+  },
+  {
+   "provincia": "Vibo Valentia",
+   "ratio_inc": 0.707,
+   "z_inc": -4.961
+  },
+  {
+   "provincia": "Avellino",
+   "ratio_inc": 0.714,
+   "z_inc": -7.75
+  },
+  {
+   "provincia": "Oristano",
+   "ratio_inc": 0.714,
+   "z_inc": -5.309
+  },
+  {
+   "provincia": "Belluno",
+   "ratio_inc": 0.717,
+   "z_inc": -6.917
+  },
+  {
+   "provincia": "Cagliari",
+   "ratio_inc": 0.728,
+   "z_inc": -9.534
+  },
+  {
+   "provincia": "Agrigento",
+   "ratio_inc": 0.732,
+   "z_inc": -7.339
+  }
+ ],
+ "resid_top_mor": [
+  {
+   "provincia": "Latina",
+   "ratio_mor": 1.571,
+   "z_mor": 3.38
+  },
+  {
+   "provincia": "Vercelli",
+   "ratio_mor": 1.561,
+   "z_mor": 1.681
+  },
+  {
+   "provincia": "Cagliari",
+   "ratio_mor": 1.487,
+   "z_mor": 1.914
+  },
+  {
+   "provincia": "Ravenna",
+   "ratio_mor": 1.454,
+   "z_mor": 2.186
+  },
+  {
+   "provincia": "Matera",
+   "ratio_mor": 1.387,
+   "z_mor": 1.327
+  },
+  {
+   "provincia": "Ragusa",
+   "ratio_mor": 1.355,
+   "z_mor": 1.365
+  },
+  {
+   "provincia": "Isernia",
+   "ratio_mor": 1.34,
+   "z_mor": 0.7
+  },
+  {
+   "provincia": "Cuneo",
+   "ratio_mor": 1.338,
+   "z_mor": 1.872
+  },
+  {
+   "provincia": "Teramo",
+   "ratio_mor": 1.336,
+   "z_mor": 1.246
+  },
+  {
+   "provincia": "Trapani",
+   "ratio_mor": 1.335,
+   "z_mor": 1.526
+  }
+ ],
+ "latina_quadrante": "alta freq / alta gravita'",
+ "mediane_quadranti": {
+  "incidents_pc": 2.4741116143578283,
+  "fatality_rate_tri": 21.8921032056294
+ },
+ "robustness": {
+  "base PPML": {
+   "l_pop": [
+    1.61,
+    0.32
+   ],
+   "l_auto": [
+    -0.676,
+    0.311
+   ],
+   "l_tur": [
+    0.038,
+    0.028
+   ],
+   "l_dens": [
+    0.028,
+    0.036
+   ],
+   "l_redd": [
+    0.908,
+    0.182
+   ]
+  },
+  "senza province autonome/VdA": {
+   "l_pop": [
+    1.549,
+    0.322
+   ],
+   "l_auto": [
+    -0.613,
+    0.314
+   ],
+   "l_tur": [
+    0.054,
+    0.029
+   ],
+   "l_dens": [
+    0.017,
+    0.033
+   ],
+   "l_redd": [
+    0.976,
+    0.183
+   ]
+  },
+  "senza Roma, Milano, turismo estremo": {
+   "l_pop": [
+    1.928,
+    0.29
+   ],
+   "l_auto": [
+    -0.99,
+    0.293
+   ],
+   "l_tur": [
+    0.059,
+    0.028
+   ],
+   "l_dens": [
+    0.009,
+    0.03
+   ],
+   "l_redd": [
+    1.023,
+    0.191
+   ]
+  },
+  "OLS log pesato per popolazione": {
+   "l_pop": [
+    1.589,
+    0.292
+   ],
+   "l_auto": [
+    -0.644,
+    0.285
+   ],
+   "l_tur": [
+    0.035,
+    0.029
+   ],
+   "l_dens": [
+    0.026,
+    0.037
+   ],
+   "l_redd": [
+    0.942,
+    0.175
+   ]
+  },
+  "PPML media triennale 2021-23": {
+   "l_pop": [
+    1.653,
+    0.334
+   ],
+   "l_auto": [
+    -0.72,
+    0.324
+   ],
+   "l_tur": [
+    0.038,
+    0.028
+   ],
+   "l_dens": [
+    0.024,
+    0.038
+   ],
+   "l_redd": [
+    0.864,
+    0.187
+   ]
+  },
+  "PPML morti media triennale": {
+   "l_pop": [
+    1.392,
+    0.209
+   ],
+   "l_auto": [
+    -0.326,
+    0.202
+   ],
+   "l_tur": [
+    0.008,
+    0.023
+   ],
+   "l_dens": [
+    -0.229,
+    0.037
+   ],
+   "l_redd": [
+    -0.499,
+    0.219
+   ]
+  }
+ },
+ "auto_only_elasticity": [
+  0.840345888776858,
+  0.040000165509552245
+ ]
+}

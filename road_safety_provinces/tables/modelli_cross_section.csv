@@ -1,0 +1,31 @@
+modello,variabile,coef,se,p
+OLS log incidenti,l_pop,1.603,0.302,0.0
+OLS log incidenti,l_auto,-0.661,0.298,0.0265
+OLS log incidenti,l_tur,0.063,0.027,0.0197
+OLS log incidenti,l_dens,0.088,0.036,0.0153
+OLS log incidenti,l_redd,0.755,0.167,0.0
+OLS log incidenti,N/pseudoR2,107.0,0.947,
+PPML incidenti,l_pop,1.61,0.32,0.0
+PPML incidenti,l_auto,-0.676,0.311,0.0297
+PPML incidenti,l_tur,0.038,0.028,0.1746
+PPML incidenti,l_dens,0.028,0.036,0.4434
+PPML incidenti,l_redd,0.908,0.182,0.0
+PPML incidenti,N/pseudoR2,107.0,0.967,
+PPML morti (media 21-23),l_pop,1.392,0.209,0.0
+PPML morti (media 21-23),l_auto,-0.326,0.202,0.1068
+PPML morti (media 21-23),l_tur,0.008,0.023,0.71
+PPML morti (media 21-23),l_dens,-0.229,0.037,0.0
+PPML morti (media 21-23),l_redd,-0.499,0.219,0.0229
+PPML morti (media 21-23),N/pseudoR2,107.0,0.939,
+PPML feriti,l_pop,1.602,0.269,0.0
+PPML feriti,l_auto,-0.643,0.261,0.0136
+PPML feriti,l_tur,0.026,0.027,0.3326
+PPML feriti,l_dens,-0.008,0.038,0.8405
+PPML feriti,l_redd,0.754,0.172,0.0
+PPML feriti,N/pseudoR2,107.0,0.967,
+PPML letalita' (morti | offset incidenti),l_pop,-0.138,0.367,0.7073
+PPML letalita' (morti | offset incidenti),l_auto,0.287,0.363,0.4285
+PPML letalita' (morti | offset incidenti),l_tur,-0.027,0.031,0.3758
+PPML letalita' (morti | offset incidenti),l_dens,-0.29,0.046,0.0
+PPML letalita' (morti | offset incidenti),l_redd,-1.452,0.315,0.0
+PPML letalita' (morti | offset incidenti),N/pseudoR2,107.0,0.716,

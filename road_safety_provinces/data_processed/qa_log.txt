@@ -1,0 +1,29 @@
+[OK ] anagrafica province: 107 (atteso 107)
+[OK ] codici comune non mappati a una provincia corrente: 0
+[OK ] totali nazionali preservati dall'aggregazione comune->provincia
+[OK ] totale nazionale 2019: incidenti 172183==172183, morti 3173==3173, feriti 241384==241384
+[OK ] totale nazionale 2020: incidenti 118298==118298, morti 2395==2395, feriti 159248==159248
+[OK ] totale nazionale 2021: incidenti 151875==151875, morti 2875==2875, feriti 204728==204728
+[OK ] totale nazionale 2022: incidenti 165889==165889, morti 3159==3159, feriti 223475==223475
+[OK ] totale nazionale 2023: incidenti 166525==166525, morti 3039==3039, feriti 224634==224634
+[OK ] totale nazionale 2024: incidenti 173364==173364, morti 3030==3030, feriti 233853==233853
+[OK ] panel bilanciato: 2568 righe (atteso 2568)
+[OK ] nessun duplicato provincia-anno
+[OK ] coerenza: feriti >= 0, incidenti>0 dove morti+feriti>0
+[OK ] popolazione: 107 province in tutti gli anni 2020-2023
+[OK ] pop nazionale 2020: 59.236 mln in [59.0, 60.0]
+[OK ] pop nazionale 2021: 59.266 mln in [58.9, 59.4]
+[OK ] pop nazionale 2022: 59.019 mln in [58.8, 59.2]
+[OK ] pop nazionale 2023: 58.840 mln in [58.8, 59.1]
+[OK ] QDV mot23: 107 province
+[OK ] QDV mot22: 107 province
+[OK ] QDV tur23: 107 province
+[OK ] QDV red23: 107 province
+[OK ] QDV va23: 107 province
+[OK ] QDV occ24: 107 province
+[OK ] QDV dip23: 107 province
+[OK ] QDV qdv_inc_rate23: 107 province
+[OK ] QDV mort_extra: 107 province
+[OK ] IRPEF: reddito medio calcolato per 107 province
+[OK ] cross-check QDV/Istat morti+feriti per 1000 ab 2023: corr=0.9997, median abs diff=0.017
+[OK ] salvato panel: 2568 righe x 35 colonne
