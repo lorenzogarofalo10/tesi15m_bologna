@@ -250,22 +250,28 @@ tutta la letteratura su backlash geografico (Rodríguez-Pose, Colantone-Stanig
 sul voto per area). Non dico "chi vive lontano dai servizi vota FdI", dico
 "le sezioni meno accessibili spostano il voto verso FdI".
 
-**Q: «Bologna ha 445 sezioni ma le sue regressioni girano su 302. Dove sono
-finite le altre 143? Se il campione è selezionato, il risultato non vale.»**
-⚠️ *Domanda quasi certa: avere questi numeri pronti.*
-R: La perdita è **meccanica, non selettiva**. Il join accessibilità→sezione
-usa i centroidi delle celle H3 (≈150 m) dentro i poligoni di sezione: le
-sezioni **centrali sono poligoni piccoli** e spesso non contengono alcun
-centroide, mentre quelle periferiche, più grandi, ne contengono sempre.
-Infatti la copertura è **più alta in periferia** (Borgo Panigale-Reno 87%,
-Navile 79%) e più bassa nel centro denso (Porto-Saragozza 56%, Santo Stefano
-62%). Soprattutto: le sezioni escluse sono **statisticamente identiche sugli
-outcome** — quota destra radicale 0,228 vs 0,239, quota PD 0,410 vs 0,413,
-dimensione media 361 vs 393 voti. Non è selezione sul voto.
-**Onestà**: il fix corretto sarebbe un overlay pesato per area (o per civici,
-come ho già fatto a Modena e Milano) invece del centroide-nel-poligono; è nella
-lista delle cose da sistemare prima del manoscritto, e mi aspetto che
-*aumenti* il campione e la precisione, non che cambi il segno.
+**Q: «Bologna ha 445 sezioni. Come le ha assegnate alla griglia di
+accessibilità, e può fidarsi del join?»**
+R: **Risolto prima dell'incontro** (era ancora aperto quando ho iniziato a
+prepararmi). Il join originale usava i **centroidi** delle celle H3 (≈150 m)
+dentro i poligoni di sezione: un assegnamento binario, punto-in-poligono.
+Con sezioni di dimensione molto diseguale questo escludeva sistematicamente
+le sezioni piccole — **solo 302/437 (69%)** entravano nelle regressioni, con
+copertura dal 56% nel centro denso (Porto-Saragozza) all'87% in periferia
+(Borgo Panigale-Reno). Ho verificato che la perdita non fosse selettiva sul
+voto (le sezioni escluse avevano quota destra radicale 0,228 vs 0,239 nel
+resto — praticamente identiche), ma restava rumore evitabile.
+**Fix**: overlay geometrico pesato per area — ogni esagono viene intersecato
+con i poligoni di sezione, e se un esagono è a cavallo di due sezioni la sua
+popolazione/accessibilità viene ripartita in proporzione alla frazione di
+area (interpolazione areale standard, la stessa logica del dasymetric
+mapping). Risultato: copertura **437/437 (100%)**, universo completo.
+Ho ripropagato il fix a valle su tutta la catena (panel storico, test
+pre/post, triple-diff, test a tre città, placebo/event study) e **tutti i
+risultati chiave reggono** — anzi il test principale si rafforza
+leggermente (dettagli sotto). Lo presento così: ho trovato un problema
+facendomi la domanda che lei mi avrebbe fatto, l'ho corretto, e il risultato
+non dipendeva da quell'errore.
 
 ---
 
@@ -298,12 +304,13 @@ simmetrizzazione delle misure: infatti l'ho declassato per iscritto.
 coefficiente non cattura un cambiamento nella relazione dei controlli), SE
 clusterizzate per sezione.
 
-**Risultato (destra radicale).** β pre = 0,078 pp/min (se 0,023);
-**Δ post = +0,101 (se 0,036), p = 0,005** → il gradiente raddoppia.
-- Destra **larga**: Δ = +0,007, p = 0,88 → **nessun cambiamento**.
-- PD: Δ = +0,069, p = 0,086 (attenuazione marginale).
-- Affluenza: n.s.
-- Contrasto same-type più pulito, europee 2019 vs 2024: Δ = +0,166, p=0,0002.
+**Risultato (destra radicale, con il join area-weighted corretto).**
+β pre = 0,060 pp/min (se 0,026); **Δ post = +0,111 (se 0,038), p = 0,004**
+→ il gradiente quasi raddoppia (N=8.303 su 437 sezioni × 19 elezioni).
+- Destra **larga**: Δ = +0,066, p = 0,12 → debole/nullo.
+- PD: Δ = +0,053, p = 0,29 (n.s.).
+- Affluenza: n.s. tranne referendum 2025 (−0,225 pp/min, p=0,038).
+- Contrasto same-type più pulito, europee 2019 vs 2024: Δ = +0,136, p=0,004.
 
 **Interpretazione**: non è che le zone poco accessibili diventino più di
 destra in blocco; **dentro la destra il voto si radicalizza** dove si
@@ -397,9 +404,9 @@ del tmin (minuti grezzi, rango percentile within-city, z within-city).
 
 | variante misura | minuti | rango pct | z |
 |---|---|---|---|
-| baseline (BO fine, MO grezza) | +0,106 (p=,011) | +4,06 (p=,003) | n.s. |
-| entrambe grezze (punto-seggio) | n.s. | n.s. | n.s. |
-| **entrambe fini (H3)** | **+0,146 (p=,0002)** | **+3,30 (p=,001)** | **+0,67 (p=,025)** |
+| baseline (BO fine, MO grezza) | +0,119 (p=,006) | +3,84 (p=,003) | n.s. |
+| entrambe grezze (punto-seggio) | n.s. | n.s. | −0,69 (p=,08, segno opposto) |
+| **entrambe fini (H3)** | **+0,159 (p=,0001)** | **+3,08 (p=,001)** | +0,55 (p=,051, marginale) |
 
 ### Domande da referee
 
@@ -448,11 +455,11 @@ BO e MI entrambe significative contro Modena su tutte le scale.
 2. **Event study**: gap del gradiente trattata-vs-Modena **elezione per
    elezione** (base 2008), senza imporre alcun taglio.
 
-**Risultato — Bologna PASSA:**
-- Placebo n.s. (rango p=0,14 e 0,16; z p=0,31 e 0,27; solo i minuti grezzi
-  marginali, p=0,04 e 0,06).
-- Event study: 2009 +0,18 (n.s.) · 2013 +0,38 (n.s.) · 2018 +1,02 (n.s.) ·
-  **2019 +2,81 (p=0,084) · 2022 +4,21 (p=0,010) · 2024 +6,05 (p=0,001)**.
+**Risultato — Bologna PASSA (numeri col join corretto):**
+- Placebo n.s. (rango p=0,18 e 0,16; z p=0,52 e 0,32; solo i minuti grezzi
+  marginali, p=0,08 e 0,06).
+- Event study: 2009 +0,02 (n.s.) · 2013 +0,08 (n.s.) · 2018 +0,60 (n.s.) ·
+  **2019 +2,71 (p=0,079) · 2022 +4,27 (p=0,005) · 2024 +5,22 (p=0,001)**.
 
 **Risultato — Milano NON passa:**
 - Placebo **significativi** (rango p=0,0001 al 2013; p=0,0003 al 2017,5).
@@ -625,16 +632,16 @@ aggiungere città?
 | Basket esteso senza Entertainment | β 0,73 → 0,016 (p=0,97) |
 | Elezioni nel panel Bologna | 21 (1994–2024), usabili dal 1999 |
 | Rinumerazione sezioni BO | 1996→99, 693→452, corr 0,12 vs 0,93–0,97 |
-| Gradiente destra radicale BO pre-2021 | +0,078 pp/min |
-| Δ post-2021 (BO) | **+0,101 · p=0,005** (raddoppio) |
-| Δ post-2021 destra larga (BO) | +0,007 · p=0,88 (nessuno) |
-| Δ post-2021 Modena (misura H3) | −0,008 · p=0,68 (piatto) |
-| Triple-diff BO vs MO (misure simmetriche fini) | +0,146/min · p=0,0002 |
-| Event study BO | 2009/2013/2018 n.s. → 2019 +2,8 → 2022 +4,2 → 2024 +6,0 |
-| Placebo BO (2013 / 2017,5) | n.s. (p=0,14 / 0,16) |
+| Gradiente destra radicale BO pre-2021 | +0,060 pp/min |
+| Δ post-2021 (BO) | **+0,111 · p=0,004** (quasi raddoppio) |
+| Δ post-2021 destra larga (BO) | +0,066 · p=0,12 (debole/nullo) |
+| Δ post-2021 Modena (misura H3) | +0,029 · p=0,21 (piatto) |
+| Triple-diff BO vs MO (misure simmetriche fini) | +0,159/min · p=0,0001 |
+| Event study BO | 2009/2013/2018 n.s. → 2019 +2,7 → 2022 +4,3 → 2024 +5,2 |
+| Placebo BO (2013 / 2017,5) | n.s. (p=0,18 / 0,16) |
 | Placebo MI (2013 / 2017,5) | **significativi** (p=0,0001 / 0,0003) |
-| Sezioni: totali → usate nelle regressioni | BO 445 → **302** (join centroidi) · MO 190 → 186 · MI ~1.250 → 1.209 |
-| Sezioni BO escluse: differenza sugli outcome | radicale 0,228 vs 0,239 · PD 0,410 vs 0,413 (non selettiva) |
+| Sezioni: totali → usate nelle regressioni | BO 445 → **437** (dopo fix join area-weighted) · MO 190 → 186 · MI ~1.250 → 1.209 |
+| Join originale (centroide-in-poligono) | copriva solo 302/437 (69%), non selettivo sul voto ma corretto prima dell'incontro |
 
 # Appendice B — Mappa degli script (se chiede «dov'è il codice?»)
 
@@ -652,6 +659,7 @@ aggiungere città?
 | `41` | Figura BO vs MO |
 | `42`–`45` | Milano: panel, tmin, gradiente, test tre città |
 | `46` | **Placebo + event study (la batteria anti-p-hacking)** |
+| `47` | **Fix del join cella→sezione (area-weighted, sistemato pre-incontro)** |
 | `00b` | Downloader idempotente di tutti i dati elettorali |
 
 Figure pronte da mostrare: `fig_eventstudy_threecity.png` (la più

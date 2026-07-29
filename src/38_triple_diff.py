@@ -66,9 +66,13 @@ bo2 = bo.merge(bo_sym[["sezione", "tmin_walk_seggio"]], on="sezione")
 bo2["tmin_walk"] = bo2["tmin_walk_seggio"]
 
 # symmetric-high: Modena upgraded to H3 address-weighted average (script 40)
-mo_h3 = pd.read_csv(os.path.join(ROOT, "data_raw", "emilia", "modena",
-                                 "modena_sezioni_tmin_h3.csv"))
-mo2 = mo.merge(mo_h3[["sezione", "tmin_walk_h3"]], on="sezione")
+# (modena_panel_tmin.csv already carries tmin_walk_h3 as of script 36; only
+# merge it in if it isn't there, to avoid a _x/_y collision on rerun)
+mo2 = mo.copy()
+if "tmin_walk_h3" not in mo2.columns:
+    mo_h3 = pd.read_csv(os.path.join(ROOT, "data_raw", "emilia", "modena",
+                                     "modena_sezioni_tmin_h3.csv"))
+    mo2 = mo2.merge(mo_h3[["sezione", "tmin_walk_h3"]], on="sezione")
 mo2["tmin_walk"] = mo2["tmin_walk_h3"]
 
 rows = []
