@@ -194,87 +194,144 @@ function title(slide, txt, opts = {}) {
 }
 
 // ═══════════════════════════════════════════════════════════════════════
-// S5 — ACT I: RESULT (10 vs 16), light academic layout
+// S5 — ACT I: TWO DIFFERENT GEOGRAPHIES (map)
+// ═══════════════════════════════════════════════════════════════════════
+{
+  const s = pres.addSlide();
+  s.background = { color: WHITE };
+  actBadge(s, 0.6, 0.45, "I", RED);
+  kicker(s, "Act I — The visual evidence", RED, 1.35);
+  title(s, "Two different geographies", { y: 1.15 });
+  s.addText("Walking time to the ten essential categories (left) does not trace the income map (right).", {
+    x: 0.6, y: 1.85, w: 12.1, h: 0.4, fontFace: BODY_FONT, fontSize: 13,
+    italic: true, color: MUTED, isTextBox: true, margin: 0 });
+
+  s.addImage({ path: path.join(FIG, "fig_income_access_map.png"),
+    x: 1.665, y: 2.35, w: 10.0, h: 4.59 });
+  footer(s, 5);
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// S6 — ACT I: RESULT (headline stat, simplified)
 // ═══════════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
   s.background = { color: WHITE };
   actBadge(s, 0.6, 0.45, "I", RED);
   kicker(s, "Act I — Result", RED, 1.35);
-  title(s, "There is variation — but it is not uniform", { y: 1.15, size: 26 });
+  title(s, "91.5% of the city is within reach", { y: 1.15, size: 28 });
 
-  s.addShape("roundRect", { x: 0.6, y: 2.15, w: 5.5, h: 4.5, rectRadius: 0.1,
+  s.addShape("roundRect", { x: 0.6, y: 2.3, w: 12.1, h: 3.9, rectRadius: 0.1,
     fill: { color: CARD }, line: { type: "none" } });
-  s.addText("91.5%", { x: 0.95, y: 2.55, w: 4.8, h: 1.25, fontFace: TITLE_FONT,
-    fontSize: 58, bold: true, color: NAVY, isTextBox: true, margin: 0 });
+  s.addText("91.5%", { x: 1.1, y: 2.85, w: 6.5, h: 1.5, fontFace: TITLE_FONT,
+    fontSize: 68, bold: true, color: NAVY, isTextBox: true, margin: 0 });
   s.addText("of residents live within a 15-minute walk of all ten essential services", {
-    x: 0.95, y: 3.85, w: 4.8, h: 0.85, fontFace: BODY_FONT, fontSize: 14,
+    x: 1.15, y: 4.35, w: 6.0, h: 0.9, fontFace: BODY_FONT, fontSize: 16,
     color: MUTED, isTextBox: true, margin: 0, valign: "top" });
+  s.addShape("line", { x: 8.05, y: 2.65, w: 0, h: 3.2,
+    line: { color: "D7DCE5", width: 1 } });
   s.addText("The remaining 8.5% is not spread evenly across the city — Act III returns to exactly where they live.", {
-    x: 0.95, y: 5.5, w: 4.8, h: 0.9, fontFace: BODY_FONT, fontSize: 12.5,
+    x: 8.45, y: 2.85, w: 3.9, h: 2.6, fontFace: BODY_FONT, fontSize: 14,
     italic: true, color: SLATE, isTextBox: true, margin: 0, valign: "top" });
-
-  s.addText("EXTENDING THE BASKET TO 16 CATEGORIES", { x: 6.4, y: 2.2, w: 6.3,
-    h: 0.35, fontFace: BODY_FONT, fontSize: 12, bold: true, color: SLATE,
-    charSpacing: 1.5, isTextBox: true, margin: 0 });
-  s.addText([
-    { text: "An income gradient appears — ", options: { color: NAVY, fontSize: 15 } },
-    { text: "but it is carried by a single category: Entertainment (17 venues across the whole city).", options: { color: RED, fontSize: 15, bold: true } },
-  ], { x: 6.4, y: 2.6, w: 6.3, h: 1.0, fontFace: BODY_FONT, isTextBox: true,
-    margin: 0, valign: "top" });
-  s.addText("Apply any minimum-POI rule ex ante (≥25 / 50 / 100 / 200 venues per category), and the gradient disappears under both the max and the count operator — all p > 0.4.", {
-    x: 6.4, y: 3.75, w: 6.3, h: 1.05, fontFace: BODY_FONT, fontSize: 13,
-    color: MUTED, isTextBox: true, margin: 0, valign: "top" });
-  s.addShape("roundRect", { x: 6.4, y: 5.0, w: 6.3, h: 1.35, rectRadius: 0.1,
-    fill: { color: NAVY }, line: { type: "none" } });
-  s.addText("Methodological takeaway: max-based accessibility indices, standard in this literature, manufacture spurious inequality whenever a single category is thin.", {
-    x: 6.65, y: 5.16, w: 5.8, h: 1.05, fontFace: BODY_FONT, fontSize: 12.5,
-    italic: true, color: "CADCFC", isTextBox: true, margin: 0, valign: "middle" });
-  footer(s, 5);
+  footer(s, 6);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
-// S6 — ACT II: INCOME + PRICES
+// S7 — ACT I: EXTENDING TO 16 CATEGORIES (category chart)
+// ═══════════════════════════════════════════════════════════════════════
+{
+  const s = pres.addSlide();
+  s.background = { color: WHITE };
+  actBadge(s, 0.6, 0.45, "I", RED);
+  kicker(s, "Act I — Why the extended basket misleads", RED, 1.35);
+  title(s, "Only Entertainment moves", { y: 1.15, size: 27 });
+
+  s.addImage({ path: path.join(FIG, "fig_category_income_gradient.png"),
+    x: 0.6, y: 2.05, w: 6.55, h: 4.8 });
+
+  s.addText([
+    { text: "An income gradient appears — ", options: { color: NAVY, fontSize: 15 } },
+    { text: "but it is carried by a single category: Entertainment (17 venues across the whole city).", options: { color: RED, fontSize: 15, bold: true } },
+  ], { x: 7.45, y: 2.15, w: 5.3, h: 1.15, fontFace: BODY_FONT, isTextBox: true,
+    margin: 0, valign: "top" });
+  s.addText("Apply any minimum-POI rule ex ante (≥25 / 50 / 100 / 200 venues per category), and the gradient disappears under both the max and the count operator — all p > 0.4.", {
+    x: 7.45, y: 3.4, w: 5.3, h: 1.35, fontFace: BODY_FONT, fontSize: 13,
+    color: MUTED, isTextBox: true, margin: 0, valign: "top" });
+  s.addShape("roundRect", { x: 7.45, y: 5.0, w: 5.3, h: 1.85, rectRadius: 0.1,
+    fill: { color: NAVY }, line: { type: "none" } });
+  s.addText("Methodological takeaway: max-based accessibility indices, standard in this literature, manufacture spurious inequality whenever a single category is thin.", {
+    x: 7.7, y: 5.16, w: 4.8, h: 1.55, fontFace: BODY_FONT, fontSize: 12.5,
+    italic: true, color: "CADCFC", isTextBox: true, margin: 0, valign: "middle" });
+  footer(s, 7);
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// S8 — ACT II: INCOME ACROSS SPECIFICATIONS (spec chart)
 // ═══════════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
   s.background = { color: WHITE };
   actBadge(s, 0.6, 0.45, "II", SLATE);
-  kicker(s, "Act II — What explains the variation", SLATE, 1.35);
-  title(s, "Two tests, two null results", { y: 1.15 });
+  kicker(s, "Act II — Testing income, five ways", SLATE, 1.35);
+  title(s, "A null result across every specification", { y: 1.15, size: 26 });
 
-  const cy = 2.15, ch = 3.15, cw = 5.55;
-  [["INCOME", "β = 0.102", "p = 0.46 (clustered by statistical area)", "partial R² = 0.002", 0.6],
-   ["HOUSING PRICES (real OMI data)", "β = €0.0068", "per m² per minute  ·  p = 0.47  ·  N = 29 zones", "no detectable capitalization", 7.15],
-  ].forEach(([label, stat, sub, sub2, x]) => {
-    s.addShape("roundRect", { x, y: cy, w: cw, h: ch, rectRadius: 0.1,
-      fill: { color: CARD }, line: { type: "none" } });
-    s.addText(label, { x: x + 0.35, y: cy + 0.3, w: cw - 0.7, h: 0.5,
-      fontFace: BODY_FONT, fontSize: 13, bold: true, color: SLATE,
-      charSpacing: 1, isTextBox: true, margin: 0 });
-    s.addText(stat, { x: x + 0.35, y: cy + 0.85, w: cw - 0.7, h: 0.85,
-      fontFace: TITLE_FONT, fontSize: 32, bold: true, color: NAVY,
-      isTextBox: true, margin: 0 });
-    s.addText(sub, { x: x + 0.35, y: cy + 1.75, w: cw - 0.7, h: 0.4,
-      fontFace: BODY_FONT, fontSize: 13, color: MUTED, isTextBox: true, margin: 0 });
-    s.addText(sub2, { x: x + 0.35, y: cy + 2.2, w: cw - 0.7, h: 0.6,
-      fontFace: BODY_FONT, fontSize: 14, bold: true, color: TEAL,
-      isTextBox: true, margin: 0 });
-  });
-
-  s.addText([
-    { text: "A reassuring reading: ", options: { bold: true, color: NAVY } },
-    { text: "this does not look like the kind of variation where a higher income buys better access to services — not directly, through income, and not indirectly, through prices capitalizing on accessibility.", options: { color: MUTED } },
-  ], { x: 0.6, y: 5.55, w: 12.1, h: 0.6, fontFace: BODY_FONT, fontSize: 13,
-    isTextBox: true, margin: 0, valign: "top" });
-  s.addText("Suggested by Colantone: also test demographic composition and the foreign-resident share as general predictors — so far this is only done in the Act III zoom-in.", {
-    x: 0.6, y: 6.15, w: 12.1, h: 0.5, fontFace: BODY_FONT, fontSize: 12,
-    italic: true, color: RED, isTextBox: true, margin: 0 });
-  footer(s, 6);
+  s.addImage({ path: path.join(FIG, "fig_specification_chart.png"),
+    x: 2.445, y: 2.1, w: 8.44, h: 4.75 });
+  footer(s, 8);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
-// S7 — ACT III: THE DEPRIVED TAIL (map)
+// S9 — ACT II: HOUSING PRICES
+// ═══════════════════════════════════════════════════════════════════════
+{
+  const s = pres.addSlide();
+  s.background = { color: WHITE };
+  actBadge(s, 0.6, 0.45, "II", SLATE);
+  kicker(s, "Act II — And what about prices?", SLATE, 1.35);
+  title(s, "Housing prices don't capitalize on accessibility either", { y: 1.15, size: 24 });
+
+  s.addShape("roundRect", { x: 3.17, y: 2.2, w: 7.0, h: 2.5, rectRadius: 0.1,
+    fill: { color: CARD }, line: { type: "none" } });
+  s.addText("HOUSING PRICES (real OMI data)", { x: 3.6, y: 2.45, w: 6.15, h: 0.4,
+    fontFace: BODY_FONT, fontSize: 13, bold: true, color: SLATE,
+    charSpacing: 1, isTextBox: true, margin: 0 });
+  s.addText("β = €0.0068", { x: 3.6, y: 2.9, w: 6.15, h: 0.85, fontFace: TITLE_FONT,
+    fontSize: 34, bold: true, color: NAVY, isTextBox: true, margin: 0 });
+  s.addText("per m² per minute  ·  p = 0.47  ·  N = 29 zones", { x: 3.6, y: 3.8,
+    w: 6.15, h: 0.4, fontFace: BODY_FONT, fontSize: 13, color: MUTED,
+    isTextBox: true, margin: 0 });
+  s.addText("no detectable capitalization", { x: 3.6, y: 4.25, w: 6.15, h: 0.4,
+    fontFace: BODY_FONT, fontSize: 15, bold: true, color: TEAL,
+    isTextBox: true, margin: 0 });
+
+  s.addText([
+    { text: "A reassuring reading: ", options: { bold: true, color: NAVY } },
+    { text: "neither income nor prices behave like the kind of variation where money buys better access to services — not directly, and not through prices capitalizing on accessibility.", options: { color: MUTED } },
+  ], { x: 0.6, y: 5.1, w: 12.1, h: 0.7, fontFace: BODY_FONT, fontSize: 13,
+    isTextBox: true, margin: 0, valign: "top" });
+  s.addText("Suggested by Colantone: also test demographic composition and the foreign-resident share as general predictors — so far this is only done in the Act III zoom-in.", {
+    x: 0.6, y: 5.85, w: 12.1, h: 0.5, fontFace: BODY_FONT, fontSize: 12,
+    italic: true, color: RED, isTextBox: true, margin: 0 });
+  footer(s, 9);
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// S10 — ACT III: THE PROOF (CDF chart)
+// ═══════════════════════════════════════════════════════════════════════
+{
+  const s = pres.addSlide();
+  s.background = { color: WHITE };
+  actBadge(s, 0.6, 0.45, "III", TEAL);
+  kicker(s, "Act III — The proof, not just the label", TEAL, 1.35);
+  title(s, "Quintiles 2–5 overlap. The poorest doesn't.", { y: 1.15, size: 26 });
+
+  s.addImage({ path: path.join(FIG, "fig_cdf_income_quintile.png"),
+    x: 3.1, y: 2.1, w: 7.125, h: 4.75 });
+  footer(s, 10);
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// S11 — ACT III: THE DEPRIVED TAIL (map)
 // ═══════════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -303,11 +360,11 @@ function title(slide, txt, opts = {}) {
   s.addText("Villaggio della Barca · Rigosa · Ospedale Bellaria · Mulino del Gomito · Savena Abbandonato · Roveri", {
     x: 0.6, y: 6.35, w: 6.3, h: 0.5, fontFace: BODY_FONT, fontSize: 12,
     italic: true, color: TEAL, bold: true, isTextBox: true, margin: 0 });
-  footer(s, 7);
+  footer(s, 11);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
-// S8 — ACT III: MULTIDIMENSIONAL PROFILE (new analysis)
+// S12 — ACT III: MULTIDIMENSIONAL PROFILE (new analysis)
 // ═══════════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -363,7 +420,7 @@ function title(slide, txt, opts = {}) {
     { text: "show the sharpest jump (+7pp) — but with a real confound: 54% of residents there are over 65, against a 25% city average. This could be age, not deprivation.", options: { color: MUTED } },
   ], { x: 6.9, y: 5.88, w: 5.55, h: 0.9, fontFace: BODY_FONT, fontSize: 12,
     isTextBox: true, margin: 0, valign: "top" });
-  footer(s, 8);
+  footer(s, 12);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -401,7 +458,7 @@ function title(slide, txt, opts = {}) {
   s.addText("Explicit, election-by-election mappings — not keyword matching. Checked individually across all 21 Bologna elections in the panel.", {
     x: 0.6, y: 6.62, w: 12.1, h: 0.3, fontFace: BODY_FONT, fontSize: 11,
     italic: true, color: MUTED, isTextBox: true, margin: 0 });
-  footer(s, 9);
+  footer(s, 13);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -416,7 +473,7 @@ function title(slide, txt, opts = {}) {
 
   s.addImage({ path: path.join(FIG_EN, "fig_gradient_1994_2024_en.png"), x: 0.6,
     y: 2.0, w: 12.1, h: 4.84 });
-  footer(s, 10);
+  footer(s, 14);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -454,7 +511,7 @@ function title(slide, txt, opts = {}) {
     { text: "every specification controls for distance from the centre, population density, slope, and income — the gradient is not center-periphery in disguise.", options: { color: MUTED } },
   ], { x: 0.9, y: 6.05, w: 11.8, h: 0.4, fontFace: BODY_FONT, fontSize: 12,
     isTextBox: true, margin: 0, valign: "top" });
-  footer(s, 11);
+  footer(s, 15);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -498,7 +555,7 @@ function title(slide, txt, opts = {}) {
   s.addText("If exposure can be mapped street by street, this test is feasible within Bologna alone — no control city needed.", {
     x: 0.6, y: 6.68, w: 12.1, h: 0.3, fontFace: BODY_FONT, fontSize: 11.5,
     italic: true, color: TEAL, isTextBox: true, margin: 0 });
-  footer(s, 12);
+  footer(s, 16);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -547,7 +604,7 @@ function title(slide, txt, opts = {}) {
     { text: "September 2026, once Colantone is back from leave.", options: { color: "CADCFC" } },
   ], { x: 0.9, y: 5.9, w: 11.5, h: 1.0, fontFace: BODY_FONT, fontSize: 14,
     isTextBox: true, margin: 0, valign: "middle" });
-  footer(s, 13);
+  footer(s, 17);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
