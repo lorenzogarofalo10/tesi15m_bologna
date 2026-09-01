@@ -142,7 +142,7 @@ function title(slide, txt, opts = {}) {
 
   const acts = [
     ["I", RED, "Is there variation in accessibility?", "A stylized fact: 10 essential categories, then 16"],
-    ["II", SLATE, "What explains it?", "Income and housing prices as candidate predictors"],
+    ["II", SLATE, "What explains it?", "Income, prices, age, and immigrant composition — four candidate predictors"],
     ["III", TEAL, "Who is left out?", "Zooming in on the deprived tail: six areas, profiled and mapped to votes"],
     ["IV", NAVY, "Has it become political?", "The electoral extension: 21 elections, one formal test"],
     ["V", OCHRE, "A sharper test", "Proposal: looking for a measurable, dated shock"],
@@ -307,16 +307,54 @@ function title(slide, txt, opts = {}) {
   s.addText([
     { text: "A reassuring reading: ", options: { bold: true, color: NAVY } },
     { text: "neither income nor prices behave like the kind of variation where money buys better access to services — not directly, and not through prices capitalizing on accessibility.", options: { color: MUTED } },
-  ], { x: 0.6, y: 5.1, w: 12.1, h: 0.7, fontFace: BODY_FONT, fontSize: 13,
+  ], { x: 0.6, y: 5.35, w: 12.1, h: 0.7, fontFace: BODY_FONT, fontSize: 13,
     isTextBox: true, margin: 0, valign: "top" });
-  s.addText("Suggested by Colantone: also test demographic composition and the foreign-resident share as general predictors — so far this is only done in the Act III zoom-in.", {
-    x: 0.6, y: 5.85, w: 12.1, h: 0.5, fontFace: BODY_FONT, fontSize: 12,
-    italic: true, color: RED, isTextBox: true, margin: 0 });
   footer(s, 9);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
-// S10 — ACT III: THE PROOF (CDF chart)
+// S10 — ACT II: DEMOGRAPHIC COMPOSITION (age + foreign-resident share)
+// ═══════════════════════════════════════════════════════════════════════
+{
+  const s = pres.addSlide();
+  s.background = { color: WHITE };
+  actBadge(s, 0.6, 0.45, "II", SLATE);
+  kicker(s, "Act II — Colantone's suggestion, tested", SLATE, 1.35);
+  title(s, "Two more nulls: age and foreign-resident share", { y: 1.15, size: 24 });
+
+  const cy = 2.15, ch = 3.15, cw = 5.55;
+  [["AGE STRUCTURE", "p = 0.59 – 0.93", "share over-65 and under-15, all specifications (HC3)", "no signal, either direction", 0.6],
+   ["FOREIGN-RESIDENT SHARE", "β = −8.25", "p = 0.0095 (HC3)  →  p = 0.16 once clustered by area", "same pattern as income: vanishes under the correct SEs", 7.15],
+  ].forEach(([label, stat, sub, sub2, x]) => {
+    s.addShape("roundRect", { x, y: cy, w: cw, h: ch, rectRadius: 0.1,
+      fill: { color: CARD }, line: { type: "none" } });
+    s.addText(label, { x: x + 0.35, y: cy + 0.3, w: cw - 0.7, h: 0.5,
+      fontFace: BODY_FONT, fontSize: 13, bold: true, color: SLATE,
+      charSpacing: 1, isTextBox: true, margin: 0 });
+    s.addText(stat, { x: x + 0.35, y: cy + 0.85, w: cw - 0.7, h: 0.85,
+      fontFace: TITLE_FONT, fontSize: 30, bold: true, color: NAVY,
+      isTextBox: true, margin: 0 });
+    s.addText(sub, { x: x + 0.35, y: cy + 1.75, w: cw - 0.7, h: 0.55,
+      fontFace: BODY_FONT, fontSize: 13, color: MUTED, isTextBox: true,
+      margin: 0, valign: "top" });
+    s.addText(sub2, { x: x + 0.35, y: cy + 2.35, w: cw - 0.7, h: 0.6,
+      fontFace: BODY_FONT, fontSize: 13, bold: true, color: TEAL,
+      isTextBox: true, margin: 0, valign: "top" });
+  });
+
+  s.addText([
+    { text: "Four different lenses — income, prices, age structure, immigrant composition — ", options: { bold: true, color: NAVY } },
+    { text: "and none of them tracks who is well served and who isn't. That is the actual stylized fact Act II establishes.", options: { color: MUTED } },
+  ], { x: 0.6, y: 5.55, w: 12.1, h: 0.7, fontFace: BODY_FONT, fontSize: 13,
+    isTextBox: true, margin: 0, valign: "top" });
+  s.addText("Foreign-resident share: MEF-quality data at the same 89-area resolution as income (Comune di Bologna, 2024) — not the coarser 18-zone series flagged at the last meeting.", {
+    x: 0.6, y: 6.25, w: 12.1, h: 0.4, fontFace: BODY_FONT, fontSize: 11.5,
+    italic: true, color: SLATE, isTextBox: true, margin: 0 });
+  footer(s, 10);
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// S11 — ACT III: THE PROOF (CDF chart)
 // ═══════════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -327,7 +365,7 @@ function title(slide, txt, opts = {}) {
 
   s.addImage({ path: path.join(FIG, "fig_cdf_income_quintile.png"),
     x: 3.1, y: 2.1, w: 7.125, h: 4.75 });
-  footer(s, 10);
+  footer(s, 11);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -360,7 +398,7 @@ function title(slide, txt, opts = {}) {
   s.addText("Villaggio della Barca · Rigosa · Ospedale Bellaria · Mulino del Gomito · Savena Abbandonato · Roveri", {
     x: 0.6, y: 6.35, w: 6.3, h: 0.5, fontFace: BODY_FONT, fontSize: 12,
     italic: true, color: TEAL, bold: true, isTextBox: true, margin: 0 });
-  footer(s, 11);
+  footer(s, 12);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -420,7 +458,7 @@ function title(slide, txt, opts = {}) {
     { text: "show the sharpest jump (+7pp) — but with a real confound: 54% of residents there are over 65, against a 25% city average. This could be age, not deprivation.", options: { color: MUTED } },
   ], { x: 6.9, y: 5.88, w: 5.55, h: 0.9, fontFace: BODY_FONT, fontSize: 12,
     isTextBox: true, margin: 0, valign: "top" });
-  footer(s, 12);
+  footer(s, 13);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -458,7 +496,7 @@ function title(slide, txt, opts = {}) {
   s.addText("Explicit, election-by-election mappings — not keyword matching. Checked individually across all 21 Bologna elections in the panel.", {
     x: 0.6, y: 6.62, w: 12.1, h: 0.3, fontFace: BODY_FONT, fontSize: 11,
     italic: true, color: MUTED, isTextBox: true, margin: 0 });
-  footer(s, 13);
+  footer(s, 14);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -473,7 +511,7 @@ function title(slide, txt, opts = {}) {
 
   s.addImage({ path: path.join(FIG_EN, "fig_gradient_1994_2024_en.png"), x: 0.6,
     y: 2.0, w: 12.1, h: 4.84 });
-  footer(s, 14);
+  footer(s, 15);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -511,7 +549,7 @@ function title(slide, txt, opts = {}) {
     { text: "every specification controls for distance from the centre, population density, slope, and income — the gradient is not center-periphery in disguise.", options: { color: MUTED } },
   ], { x: 0.9, y: 6.05, w: 11.8, h: 0.4, fontFace: BODY_FONT, fontSize: 12,
     isTextBox: true, margin: 0, valign: "top" });
-  footer(s, 15);
+  footer(s, 16);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -555,7 +593,7 @@ function title(slide, txt, opts = {}) {
   s.addText("If exposure can be mapped street by street, this test is feasible within Bologna alone — no control city needed.", {
     x: 0.6, y: 6.68, w: 12.1, h: 0.3, fontFace: BODY_FONT, fontSize: 11.5,
     italic: true, color: TEAL, isTextBox: true, margin: 0 });
-  footer(s, 16);
+  footer(s, 17);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -569,13 +607,13 @@ function title(slide, txt, opts = {}) {
 
   const todos = [
     ["Done this round", TEAL, [
+      "Age structure and foreign-resident share tested as general predictors — both null",
       "IDISE, age, and vote profile of the six deprived areas",
       "Fixed the cell-to-section join (area-weighted, 302 → 437 sections)",
       "Bologna's own historical panel and pre/post-2021 test re-verified",
     ]],
     ["Proposed, to discuss", OCHRE, [
       "A sharper, mappable shock (30 km/h limit, tram, pedestrianizations)",
-      "Demographic composition / foreign-resident share as a general predictor",
       "Comparison cities (Modena, Milan) as a later robustness layer, once this narrative is agreed",
     ]],
   ];
@@ -604,7 +642,7 @@ function title(slide, txt, opts = {}) {
     { text: "September 2026, once Colantone is back from leave.", options: { color: "CADCFC" } },
   ], { x: 0.9, y: 5.9, w: 11.5, h: 1.0, fontFace: BODY_FONT, fontSize: 14,
     isTextBox: true, margin: 0, valign: "middle" });
-  footer(s, 17);
+  footer(s, 18);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
