@@ -445,8 +445,15 @@ function title(slide, txt, opts = {}) {
     x += 4.15;
   });
   s.addText("Interpretation: low-accessibility areas are not swinging right as a block — within the right, the vote radicalizes selectively where walking is hardest.", {
-    x: 0.6, y: 5.35, w: 12.1, h: 0.7, fontFace: BODY_FONT, fontSize: 13,
+    x: 0.6, y: 5.35, w: 12.1, h: 0.55, fontFace: BODY_FONT, fontSize: 13,
     italic: true, color: MUTED, isTextBox: true, margin: 0, valign: "top" });
+
+  smallDot(s, 0.6, 6.14, TEAL);
+  s.addText([
+    { text: "Robustness: ", options: { bold: true, color: TEAL } },
+    { text: "every specification controls for distance from the centre, population density, slope, and income — the gradient is not center-periphery in disguise.", options: { color: MUTED } },
+  ], { x: 0.9, y: 6.05, w: 11.8, h: 0.4, fontFace: BODY_FONT, fontSize: 12,
+    isTextBox: true, margin: 0, valign: "top" });
   footer(s, 11);
 }
 
