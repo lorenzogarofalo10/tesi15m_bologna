@@ -144,7 +144,7 @@ function title(slide, txt, opts = {}) {
     ["I", RED, "Is there variation in accessibility?", "A stylized fact: 10 essential categories, then 16"],
     ["II", SLATE, "What explains it?", "Income and housing prices as candidate predictors"],
     ["III", TEAL, "Who is left out?", "Zooming in on the deprived tail: six areas, profiled and mapped to votes"],
-    ["IV", NAVY, "Has it become political?", "The electoral extension: historical panel, Modena, Milan"],
+    ["IV", NAVY, "Has it become political?", "The electoral extension: 21 elections, one formal test"],
     ["V", OCHRE, "A sharper test", "Proposal: looking for a measurable, dated shock"],
   ];
   let y = 2.05;
@@ -398,7 +398,7 @@ function title(slide, txt, opts = {}) {
       fontSize: 11, italic: true, color: SLATE, isTextBox: true, margin: 0 });
     y += 1.5;
   });
-  s.addText("Explicit, election-by-election mappings — not keyword matching. Checked individually across 21 Bologna elections, 15 in Modena, 23 in Milan.", {
+  s.addText("Explicit, election-by-election mappings — not keyword matching. Checked individually across all 21 Bologna elections in the panel.", {
     x: 0.6, y: 6.62, w: 12.1, h: 0.3, fontFace: BODY_FONT, fontSize: 11,
     italic: true, color: MUTED, isTextBox: true, margin: 0 });
   footer(s, 9);
@@ -451,98 +451,7 @@ function title(slide, txt, opts = {}) {
 }
 
 // ═══════════════════════════════════════════════════════════════════════
-// S12 — ACT IV: MODENA
-// ═══════════════════════════════════════════════════════════════════════
-{
-  const s = pres.addSlide();
-  s.background = { color: WHITE };
-  actBadge(s, 0.6, 0.45, "IV", NAVY);
-  kicker(s, "Act IV — The control city", NAVY, 1.35);
-  title(s, "Modena: same red Emilia, no 15-minute-city agenda", { y: 1.15, size: 24 });
-
-  s.addImage({ path: path.join(FIG_EN, "fig_bo_vs_mo_gradient_en.png"), x: 0.6,
-    y: 2.0, w: 7.7, h: 4.34 });
-
-  const box = [["Δ post, Modena", "+0.029 (p = 0.21)", "flat"],
-               ["Triple-diff, Bologna vs Modena", "+0.159/min (p = 0.0001)", "robust"]];
-  let y = 2.3;
-  box.forEach(([l, n, tag]) => {
-    s.addShape("roundRect", { x: 8.65, y, w: 4.05, h: 1.5, rectRadius: 0.1,
-      fill: { color: CARD }, line: { type: "none" } });
-    s.addText(l.toUpperCase(), { x: 8.9, y: y + 0.18, w: 3.6, h: 0.35,
-      fontFace: BODY_FONT, fontSize: 11, bold: true, color: SLATE,
-      charSpacing: 1, isTextBox: true, margin: 0 });
-    s.addText(n, { x: 8.9, y: y + 0.5, w: 3.6, h: 0.55, fontFace: TITLE_FONT,
-      fontSize: 21, bold: true, color: NAVY, isTextBox: true, margin: 0 });
-    s.addText(tag, { x: 8.9, y: y + 1.05, w: 3.6, h: 0.35, fontFace: BODY_FONT,
-      fontSize: 12, italic: true, color: TEAL, isTextBox: true, margin: 0 });
-    y += 1.75;
-  });
-  s.addText("Symmetric method: accessibility recomputed for Modena at the same H3 standard used for Bologna (dedicated routing engine, official address registry).", {
-    x: 8.65, y: 5.9, w: 4.05, h: 1.0, fontFace: BODY_FONT, fontSize: 11.5,
-    italic: true, color: MUTED, isTextBox: true, margin: 0, valign: "top" });
-  footer(s, 12);
-}
-
-// ═══════════════════════════════════════════════════════════════════════
-// S13 — ACT IV: MILAN (honest falsification)
-// ═══════════════════════════════════════════════════════════════════════
-{
-  const s = pres.addSlide();
-  s.background = { color: WHITE };
-  actBadge(s, 0.6, 0.45, "IV", NAVY);
-  kicker(s, "Act IV — A second treated city", RED, 1.35);
-  title(s, "Milan: the confirmation that doesn't hold up", { y: 1.15, size: 25 });
-
-  s.addText("Milan adopted its own “città a 15 minuti” (Mayor Sala, 2020-21). In the three-city test it looked like it confirmed Bologna's story — the placebo battery says otherwise.", {
-    x: 0.6, y: 1.95, w: 12.1, h: 0.55, fontFace: BODY_FONT, fontSize: 13.5,
-    color: MUTED, isTextBox: true, margin: 0 });
-
-  const items = [
-    ["Placebo cutoffs (2013 / 2017.5)", "SIGNIFICANT", "p = 0.0001 / 0.0003 — a genuine break should not survive a fake cutoff"],
-    ["Event study", "ALREADY AT +6.1 IN 2019", "before Sala's adoption — a decade-long trend, not a jump"],
-  ];
-  let y = 2.75;
-  items.forEach(([l, n, sub]) => {
-    s.addShape("roundRect", { x: 0.6, y, w: 12.1, h: 1.15, rectRadius: 0.1,
-      fill: { color: RED_TINT }, line: { type: "none" } });
-    s.addText(l, { x: 0.9, y: y + 0.15, w: 4.4, h: 0.85, fontFace: BODY_FONT,
-      fontSize: 13, bold: true, color: NAVY, isTextBox: true, margin: 0,
-      valign: "middle" });
-    s.addText(n, { x: 5.5, y: y + 0.15, w: 3.2, h: 0.5, fontFace: TITLE_FONT,
-      fontSize: 15, bold: true, color: RED, isTextBox: true, margin: 0 });
-    s.addText(sub, { x: 5.5, y: y + 0.55, w: 6.9, h: 0.5, fontFace: BODY_FONT,
-      fontSize: 11.5, color: MUTED, isTextBox: true, margin: 0 });
-    y += 1.35;
-  });
-
-  s.addShape("roundRect", { x: 0.6, y: 5.55, w: 12.1, h: 1.35, rectRadius: 0.1,
-    fill: { color: NAVY }, line: { type: "none" } });
-  s.addText([
-    { text: "Honest reinterpretation: ", options: { bold: true, color: WHITE } },
-    { text: "Milan's apparent “post-2021 jump” is a decade of core-periphery metropolitan realignment — the Sala-vs-Salvini era — not a policy break. It moves from confirmation to metropolitan confound. The load-bearing test remains Bologna vs Modena.", options: { color: "CADCFC" } },
-  ], { x: 0.9, y: 5.72, w: 11.5, h: 1.05, fontFace: BODY_FONT, fontSize: 13,
-    isTextBox: true, margin: 0, valign: "top" });
-  footer(s, 13);
-}
-
-// ═══════════════════════════════════════════════════════════════════════
-// S14 — ACT IV: EVENT STUDY BOLOGNA (image)
-// ═══════════════════════════════════════════════════════════════════════
-{
-  const s = pres.addSlide();
-  s.background = { color: WHITE };
-  actBadge(s, 0.6, 0.45, "IV", NAVY);
-  kicker(s, "Act IV — The anti-p-hacking battery", NAVY, 1.35);
-  title(s, "Bologna holds: flat through 2018, a break in 2019-2022", { y: 1.15, size: 23 });
-
-  s.addImage({ path: path.join(FIG_EN, "fig_eventstudy_threecity_en.png"),
-    x: 2.52, y: 2.05, w: 8.3, h: 4.77 });
-  footer(s, 14);
-}
-
-// ═══════════════════════════════════════════════════════════════════════
-// S15 — ACT V: PROPOSAL FOR A SHARPER SHOCK
+// S12 — ACT V: PROPOSAL FOR A SHARPER SHOCK
 // ═══════════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -582,11 +491,11 @@ function title(slide, txt, opts = {}) {
   s.addText("If exposure can be mapped street by street, this test is feasible within Bologna alone — no control city needed.", {
     x: 0.6, y: 6.68, w: 12.1, h: 0.3, fontFace: BODY_FONT, fontSize: 11.5,
     italic: true, color: TEAL, isTextBox: true, margin: 0 });
-  footer(s, 15);
+  footer(s, 12);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
-// S16 — NEXT STEPS & TIMELINE
+// S13 — NEXT STEPS & TIMELINE
 // ═══════════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
@@ -598,12 +507,12 @@ function title(slide, txt, opts = {}) {
     ["Done this round", TEAL, [
       "IDISE, age, and vote profile of the six deprived areas",
       "Fixed the cell-to-section join (area-weighted, 302 → 437 sections)",
-      "Placebo and event-study battery across three cities",
+      "Bologna's own historical panel and pre/post-2021 test re-verified",
     ]],
     ["Proposed, to discuss", OCHRE, [
       "A sharper, mappable shock (30 km/h limit, tram, pedestrianizations)",
       "Demographic composition / foreign-resident share as a general predictor",
-      "Wild cluster bootstrap for the three-city inference (few treatment clusters)",
+      "Comparison cities (Modena, Milan) as a later robustness layer, once this narrative is agreed",
     ]],
   ];
   let x = 0.6;
@@ -631,11 +540,11 @@ function title(slide, txt, opts = {}) {
     { text: "September 2026, once Colantone is back from leave.", options: { color: "CADCFC" } },
   ], { x: 0.9, y: 5.9, w: 11.5, h: 1.0, fontFace: BODY_FONT, fontSize: 14,
     isTextBox: true, margin: 0, valign: "middle" });
-  footer(s, 16);
+  footer(s, 13);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
-// S17 — CLOSING
+// S14 — CLOSING
 // ═══════════════════════════════════════════════════════════════════════
 {
   const s = pres.addSlide();
