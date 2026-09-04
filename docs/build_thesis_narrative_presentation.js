@@ -82,14 +82,15 @@ function caption(slide, txt, y) {
 // stack "coef" over "(se)" the way a printed regression table does.
 function regTable(slide, opts) {
   const { x = MX, y, w = CW, colW, headers, sections, fontSize = 11.5,
-    labelAlign = "left" } = opts;
+    labelAlign = "left", preferredCol = null } = opts;
   const topB = [{ pt: 1.25, color: RULE_DARK }, { pt: 0 }, { pt: 0.75, color: RULE_DARK }, { pt: 0 }];
   const midB = [{ pt: 0 }, { pt: 0 }, { pt: 0 }, { pt: 0 }];
   const sectB = [{ pt: 0.75, color: RULE_DARK }, { pt: 0 }, { pt: 0 }, { pt: 0 }];
   const botB = [{ pt: 0 }, { pt: 0 }, { pt: 1.25, color: RULE_DARK }, { pt: 0 }];
 
   const rows = [headers.map((h, j) => ({ text: h, options: {
-    bold: true, italic: true, color: HEAD, fontSize, border: topB,
+    bold: true, italic: true, color: j === preferredCol ? ACCENT : HEAD,
+    fontSize, border: topB,
     align: j === 0 ? labelAlign : "center", valign: "middle" } }))];
 
   sections.forEach((section, si) => {
@@ -100,8 +101,10 @@ function regTable(slide, opts) {
       if (isFirstOfSection) border = sectB;
       if (isLastOfAll) border = isFirstOfSection ? botB.map((b, k) => k === 0 ? { pt: 0.75, color: RULE_DARK } : b) : botB;
       const cells = [r.label, ...r.cells];
+      const inPreferredCol = (j) => j === preferredCol || (r.accent && j > 0);
       rows.push(cells.map((c, j) => ({ text: c, options: {
-        fontSize, color: j === 0 ? HEAD : INK, bold: j === 0 || !!r.bold,
+        fontSize, color: j === 0 ? (r.accent ? ACCENT : HEAD) : (inPreferredCol(j) ? ACCENT : INK),
+        bold: j === 0 || inPreferredCol(j) || !!r.bold,
         border, align: j === 0 ? labelAlign : "center", valign: "middle" } })));
     });
   });
@@ -321,15 +324,15 @@ function regTable(slide, opts) {
   title(s, "Dep. var.: tmin_walk (minutes)", { size: 23 });
 
   regTable(s, {
-    y: 1.85, fontSize: 10.5,
+    y: 1.85, fontSize: 10.5, preferredCol: 2,
     colW: [3.6, 2.08, 2.08, 2.08, 2.08],
-    headers: ["", "(1) WLS, HC3", "(2) WLS, cluster", "(3) SEM", "(4) SLM"],
+    headers: ["", "(1) WLS, HC3", "(2) WLS, cluster\n(preferred)", "(3) SEM", "(4) SLM"],
     sections: [
       [
         { label: "Median income (€1,000)", cells: ["0.102\n(0.100)", "0.102\n(0.139)", "0.059\n(0.085)", "0.167**\n(0.074)"] },
         { label: "Distance to centre (km)", cells: ["1.331***\n(0.165)", "1.331***\n(0.288)", "5.853***\n(0.504)", "0.726***\n(0.158)"] },
-        { label: "log(taxpayers)", cells: ["−1.151***\n(0.256)", "−1.151***\n(0.308)", "−0.311*\n(0.177)", "−0.693***\n(0.166)"] },
-        { label: "Colli dummy", cells: ["1.552\n(2.145)", "1.552\n(1.693)", "−1.630\n(1.767)", "−2.036\n(1.285)"] },
+        { label: "log(taxpayers)", cells: ["-1.151***\n(0.256)", "-1.151***\n(0.308)", "-0.311*\n(0.177)", "-0.693***\n(0.166)"] },
+        { label: "Colli dummy", cells: ["1.552\n(2.145)", "1.552\n(1.693)", "-1.630\n(1.767)", "-2.036\n(1.285)"] },
       ],
       [
         { label: "λ / ρ (spatial)", cells: ["—", "—", "0.886", "0.734"] },
@@ -340,12 +343,17 @@ function regTable(slide, opts) {
     ],
   });
 
-  s.addText("WLS with population weights. Column (2): SEs clustered by statistical area (88 clusters). Columns (3)–(4): SEM/SLM, maximum likelihood, queen contiguity spatial weights matrix. Significance: *** p<0.01, ** p<0.05, * p<0.10.", {
-    x: MX, y: 5.15, w: CW, h: 0.65, fontFace: SERIF, fontSize: 11,
-    italic: true, color: MUTED, isTextBox: true, margin: 0, valign: "top",
+  s.addText([
+    { text: "Preferred specification: column (2).  ", options: { bold: true, color: ACCENT } },
+    { text: "WLS with population weights, SEs clustered by statistical area (88 clusters) — the correct inference given the panel's spatial structure. Columns (1) HC3 and (3)–(4) SEM/SLM are robustness checks, not headline results.", options: { color: MUTED } },
+  ], { x: MX, y: 5.15, w: CW, h: 0.55, fontFace: SERIF, fontSize: 11,
+    italic: true, isTextBox: true, margin: 0, valign: "top",
     lineSpacingMultiple: 1.15 });
-  s.addText("Income stays statistically indistinguishable from zero under every specification but the spatial-lag model — where it is dominated by the spatial autoregressive term.", {
-    x: MX, y: 6.0, w: CW, h: 0.5, fontFace: SERIF, fontSize: 12.5,
+  s.addText("Significance: *** p<0.01, ** p<0.05, * p<0.10.  Caution: SEM/SLM pseudo-R² is not comparable to OLS R² — it mechanically absorbs spatial autocorrelation in tmin_walk itself, not genuine explanatory power.", {
+    x: MX, y: 5.75, w: CW, h: 0.4, fontFace: SERIF, fontSize: 11,
+    italic: true, color: MUTED, isTextBox: true, margin: 0, valign: "top" });
+  s.addText("Income stays statistically indistinguishable from zero in the preferred specification and under HC3 — only the spatial-lag model shows significance, where it is dominated by the spatial autoregressive term.", {
+    x: MX, y: 6.3, w: CW, h: 0.5, fontFace: SERIF, fontSize: 12.5,
     color: INK, isTextBox: true, margin: 0, valign: "top" });
   footer(s, 9);
 }
@@ -435,7 +443,7 @@ function regTable(slide, opts) {
     y: 2.3, colW: [4.2, 2.5, 2.5, 2.73],
     headers: ["Variable", "β", "SE (HC3)", "p"],
     sections: [[
-      { label: "Residents over 65", cells: ["−0.839", "6.021", "0.889"] },
+      { label: "Residents over 65", cells: ["-0.839", "6.021", "0.889"] },
       { label: "Residents under 15", cells: ["6.005", "16.449", "0.715"] },
     ]],
   });
@@ -450,17 +458,18 @@ function regTable(slide, opts) {
     y: 4.2, colW: [4.2, 2.5, 2.5, 2.73],
     headers: ["Spec.", "β", "SE", "p"],
     sections: [[
-      { label: "No income control — HC3", cells: ["−8.254", "3.184", "0.010"] },
-      { label: "No income control — cluster (89 ASC)", cells: ["−8.254", "5.887", "0.161"] },
-      { label: "With income control — cluster", cells: ["−11.534", "8.005", "0.150"] },
-      { label: "( income itself, same spec )", cells: ["−0.118", "0.171", "0.492"] },
+      { label: "No income control — HC3", cells: ["-8.254", "3.184", "0.010"] },
+      { label: "No income control — cluster (89 ASC)", cells: ["-8.254", "5.887", "0.161"] },
+      { label: "With income control — cluster (preferred)", cells: ["-11.534", "8.005", "0.150"], accent: true },
+      { label: "( income itself, same spec )", cells: ["-0.118", "0.171", "0.492"] },
     ]],
   });
-  s.addText("No-income spec: N = 821. With-income spec: N = 809. Both WLS, population-weighted, controlling for distance to centre.", {
-    x: MX, y: 5.95, w: CW, h: 0.3, fontFace: SERIF, fontSize: 11,
-    italic: true, color: MUTED, isTextBox: true, margin: 0 });
-  s.addText("The foreign-share coefficient survives HC3 (p = 0.01) but not clustering by statistical area (p = 0.16) — the same fragility pattern seen throughout Act II.", {
-    x: MX, y: 6.3, w: CW, h: 0.4, fontFace: SERIF, fontSize: 12,
+  s.addText("No-income spec: N = 821. With-income spec: N = 809. Both WLS, population-weighted, controlling for distance to centre. Preferred: clustered SEs, with income as a control — coefficient rises to -11.5 (from -8.25) and its SE widens accordingly, consistent with mild collinearity between income and foreign-resident share.", {
+    x: MX, y: 5.95, w: CW, h: 0.55, fontFace: SERIF, fontSize: 10.5,
+    italic: true, color: MUTED, isTextBox: true, margin: 0, valign: "top",
+    lineSpacingMultiple: 1.1 });
+  s.addText("The foreign-share coefficient survives HC3 (p = 0.01) but not clustering by statistical area (p = 0.15–0.16) in any spec — the same fragility pattern seen throughout Act II.", {
+    x: MX, y: 6.55, w: CW, h: 0.4, fontFace: SERIF, fontSize: 12,
     color: INK, isTextBox: true, margin: 0, valign: "top" });
   footer(s, 12);
 }
@@ -628,7 +637,10 @@ function regTable(slide, opts) {
   const s = pres.addSlide();
   s.background = { color: WHITE };
   header(s, "IV", "A formal test");
-  title(s, "The radical-right gradient nearly doubles after 2021", { size: 22 });
+  title(s, "The radical-right gradient nearly triples after 2021", { size: 22 });
+  s.addText("0.060 → 0.171 pp/min  (pre-2021 gradient → total post-2021 gradient, i.e. pre + Δ)", {
+    x: MX, y: 1.95, w: CW, h: 0.3, fontFace: SERIF, fontSize: 12,
+    italic: true, color: MUTED, isTextBox: true, margin: 0 });
 
   const stats2 = [["0.060", "pp/min", "gradient before 2021", HEAD, MUTED],
                   ["0.111", "pp/min  (p = 0.004)", "change after 2021 — radical right", ACCENT, ACCENT],
@@ -639,25 +651,25 @@ function regTable(slide, opts) {
     s.addText([
       { text: "+", options: { bold: false } },
       { text: n, options: { bold: true } },
-    ], { x, y: 2.1, w: colW - 0.3, h: 0.8, fontFace: SERIF,
+    ], { x, y: 2.4, w: colW - 0.3, h: 0.8, fontFace: SERIF,
       fontSize: 32, color: numColor, isTextBox: true, margin: 0 });
-    s.addText(u, { x, y: 2.85, w: colW - 0.3, h: 0.35, fontFace: SERIF,
+    s.addText(u, { x, y: 3.15, w: colW - 0.3, h: 0.35, fontFace: SERIF,
       fontSize: 12, color: MUTED, isTextBox: true, margin: 0 });
-    s.addText(l, { x, y: 3.25, w: colW - 0.4, h: 0.85, fontFace: SERIF,
+    s.addText(l, { x, y: 3.55, w: colW - 0.4, h: 0.85, fontFace: SERIF,
       fontSize: 12.5, color: lColor, isTextBox: true, margin: 0,
       valign: "top", lineSpacingMultiple: 1.15 });
-    if (i < 2) vrule(s, x + colW - 0.15, 2.15, 3.95);
+    if (i < 2) vrule(s, x + colW - 0.15, 2.45, 4.25);
     x += colW;
   });
 
-  hrule(s, 4.45);
+  hrule(s, 4.75);
   s.addText("Interpretation.  Low-accessibility areas are not swinging right as a block — within the right, the vote radicalizes selectively where walking is hardest.", {
-    x: MX, y: 4.62, w: CW, h: 0.55, fontFace: SERIF, fontSize: 13,
+    x: MX, y: 4.92, w: CW, h: 0.55, fontFace: SERIF, fontSize: 13,
     italic: true, color: INK, isTextBox: true, margin: 0, valign: "top" });
   s.addText([
     { text: "Robustness.  ", options: { bold: true, color: OK } },
     { text: "Every specification controls for distance from the centre, population density, slope, and income — the gradient is not center-periphery in disguise.", options: { color: INK } },
-  ], { x: MX, y: 5.3, w: CW, h: 0.5, fontFace: SERIF, fontSize: 13,
+  ], { x: MX, y: 5.6, w: CW, h: 0.5, fontFace: SERIF, fontSize: 13,
     isTextBox: true, margin: 0, valign: "top", lineSpacingMultiple: 1.15 });
   footer(s, 18);
 }
@@ -678,8 +690,8 @@ function regTable(slide, opts) {
     sections: [[
       { label: "Radical right", cells: ["0.060\n(0.026)", "0.111***\n(0.038)", "0.004", "8,303"] },
       { label: "Broad right", cells: ["0.149\n(0.062)", "0.066\n(0.042)", "0.119", "8,303"] },
-      { label: "Left / PD", cells: ["−0.159\n(0.072)", "0.053\n(0.050)", "0.291", "8,303"] },
-      { label: "Turnout", cells: ["0.039\n(0.061)", "−0.050\n(0.038)", "0.193", "5,674"] },
+      { label: "Left / PD", cells: ["-0.159\n(0.072)", "0.053\n(0.050)", "0.291", "8,303"] },
+      { label: "Turnout", cells: ["0.039\n(0.061)", "-0.050\n(0.038)", "0.193", "5,674"] },
     ]],
   });
 
