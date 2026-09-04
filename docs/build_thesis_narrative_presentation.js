@@ -13,8 +13,8 @@ const RULE = "C7C7C7";     // thin hairlines
 const RULE_DARK = "8A8A8A";// table top/bottom rules
 const OK = "3B6E55";       // muted green, "null confirmed" markers only
 const WHITE = "FFFFFF";
-const SERIF = "Times New Roman"; // stand-in for LaTeX's Latin Modern Roman
-const SANS = "Arial";            // stand-in for LaTeX's Latin Modern Sans
+const SERIF = "CMU Serif";       // actual Computer Modern (LaTeX/Overleaf default)
+const SANS = "CMU Sans Serif";   // actual Computer Modern Sans
 
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5 in
@@ -74,6 +74,39 @@ function caption(slide, txt, y) {
     { text: txt, options: { italic: true } },
   ], { x: MX, y, w: CW, h: 0.35, fontFace: SERIF, fontSize: 11.5,
     color: MUTED, isTextBox: true, margin: 0, align: "center" });
+}
+
+// booktabs-style regression table: headers + one or more "sections" of rows
+// (a section break draws a mid-rule; the final row always gets a bottom rule).
+// Each row: { label, cells: [string,...] } — a cell may contain "\n" to
+// stack "coef" over "(se)" the way a printed regression table does.
+function regTable(slide, opts) {
+  const { x = MX, y, w = CW, colW, headers, sections, fontSize = 11.5,
+    labelAlign = "left" } = opts;
+  const topB = [{ pt: 1.25, color: RULE_DARK }, { pt: 0 }, { pt: 0.75, color: RULE_DARK }, { pt: 0 }];
+  const midB = [{ pt: 0 }, { pt: 0 }, { pt: 0 }, { pt: 0 }];
+  const sectB = [{ pt: 0.75, color: RULE_DARK }, { pt: 0 }, { pt: 0 }, { pt: 0 }];
+  const botB = [{ pt: 0 }, { pt: 0 }, { pt: 1.25, color: RULE_DARK }, { pt: 0 }];
+
+  const rows = [headers.map((h, j) => ({ text: h, options: {
+    bold: true, italic: true, color: HEAD, fontSize, border: topB,
+    align: j === 0 ? labelAlign : "center", valign: "middle" } }))];
+
+  sections.forEach((section, si) => {
+    section.forEach((r, ri) => {
+      const isFirstOfSection = ri === 0 && si > 0;
+      const isLastOfAll = si === sections.length - 1 && ri === section.length - 1;
+      let border = midB;
+      if (isFirstOfSection) border = sectB;
+      if (isLastOfAll) border = isFirstOfSection ? botB.map((b, k) => k === 0 ? { pt: 0.75, color: RULE_DARK } : b) : botB;
+      const cells = [r.label, ...r.cells];
+      rows.push(cells.map((c, j) => ({ text: c, options: {
+        fontSize, color: j === 0 ? HEAD : INK, bold: j === 0 || !!r.bold,
+        border, align: j === 0 ? labelAlign : "center", valign: "middle" } })));
+    });
+  });
+
+  slide.addTable(rows, { x, y, w, fontFace: SERIF, colW, autoPage: false });
 }
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -279,6 +312,45 @@ function caption(slide, txt, y) {
 }
 
 // ═══════════════════════════════════════════════════════════════════════
+// S8b — ACT II: FULL REGRESSION TABLE (main result)
+// ═══════════════════════════════════════════════════════════════════════
+{
+  const s = pres.addSlide();
+  s.background = { color: WHITE };
+  header(s, "II", "The full regression table");
+  title(s, "Dep. var.: tmin_walk (minutes)", { size: 23 });
+
+  regTable(s, {
+    y: 1.85, fontSize: 10.5,
+    colW: [3.6, 2.08, 2.08, 2.08, 2.08],
+    headers: ["", "(1) WLS, HC3", "(2) WLS, cluster", "(3) SEM", "(4) SLM"],
+    sections: [
+      [
+        { label: "Median income (€1,000)", cells: ["0.102\n(0.100)", "0.102\n(0.139)", "0.059\n(0.085)", "0.167**\n(0.074)"] },
+        { label: "Distance to centre (km)", cells: ["1.331***\n(0.165)", "1.331***\n(0.288)", "5.853***\n(0.504)", "0.726***\n(0.158)"] },
+        { label: "log(taxpayers)", cells: ["−1.151***\n(0.256)", "−1.151***\n(0.308)", "−0.311*\n(0.177)", "−0.693***\n(0.166)"] },
+        { label: "Colli dummy", cells: ["1.552\n(2.145)", "1.552\n(1.693)", "−1.630\n(1.767)", "−2.036\n(1.285)"] },
+      ],
+      [
+        { label: "λ / ρ (spatial)", cells: ["—", "—", "0.886", "0.734"] },
+        { label: "OMI zone FE", cells: ["Yes", "Yes", "Yes", "Yes"] },
+        { label: "N", cells: ["809", "809", "809", "809"] },
+        { label: "R² / pseudo-R²", cells: ["0.347", "0.347", "0.410", "0.833"] },
+      ],
+    ],
+  });
+
+  s.addText("WLS with population weights. Column (2): SEs clustered by statistical area (88 clusters). Columns (3)–(4): SEM/SLM, maximum likelihood, queen contiguity spatial weights matrix. Significance: *** p<0.01, ** p<0.05, * p<0.10.", {
+    x: MX, y: 5.15, w: CW, h: 0.65, fontFace: SERIF, fontSize: 11,
+    italic: true, color: MUTED, isTextBox: true, margin: 0, valign: "top",
+    lineSpacingMultiple: 1.15 });
+  s.addText("Income stays statistically indistinguishable from zero under every specification but the spatial-lag model — where it is dominated by the spatial autoregressive term.", {
+    x: MX, y: 6.0, w: CW, h: 0.5, fontFace: SERIF, fontSize: 12.5,
+    color: INK, isTextBox: true, margin: 0, valign: "top" });
+  footer(s, 9);
+}
+
+// ═══════════════════════════════════════════════════════════════════════
 // S9 — ACT II: HOUSING PRICES
 // ═══════════════════════════════════════════════════════════════════════
 {
@@ -305,7 +377,7 @@ function caption(slide, txt, y) {
     { text: "Neither income nor prices behave like the kind of variation where money buys better access to services — not directly, and not through prices capitalizing on accessibility.", options: { color: INK } },
   ], { x: MX, y: 4.6, w: CW, h: 0.8, fontFace: SERIF, fontSize: 14,
     isTextBox: true, margin: 0, valign: "top", lineSpacingMultiple: 1.2 });
-  footer(s, 9);
+  footer(s, 10);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -319,7 +391,7 @@ function caption(slide, txt, y) {
 
   const blocks = [
     ["AGE STRUCTURE", "p = 0.59 – 0.93", "share over-65 and under-15, all specifications (HC3)", "no signal, either direction", MX],
-    ["FOREIGN-RESIDENT SHARE", "β = −8.25", "p = 0.0095 (HC3)  →  p = 0.16 once clustered by area", "same pattern as income: vanishes under the correct SEs", 7.0],
+    ["FOREIGN-RESIDENT SHARE", "β = -8.25", "p = 0.0095 (HC3)  →  p = 0.16 once clustered by area", "same pattern as income: vanishes under the correct SEs", 7.0],
   ];
   blocks.forEach(([label, stat, sub, sub2, x]) => {
     s.addText(label, { x, y: 2.25, w: 5.6, h: 0.3, fontFace: SANS,
@@ -344,7 +416,53 @@ function caption(slide, txt, y) {
   s.addText("Foreign-resident share: data at the same 89-area resolution as income (Comune di Bologna, 2024) — not the coarser 18-zone series flagged at the last meeting.", {
     x: MX, y: 5.85, w: CW, h: 0.4, fontFace: SERIF, fontSize: 12,
     italic: true, color: MUTED, isTextBox: true, margin: 0 });
-  footer(s, 10);
+  footer(s, 11);
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// S10b — ACT II: FULL REGRESSION TABLES (age, foreign-resident share)
+// ═══════════════════════════════════════════════════════════════════════
+{
+  const s = pres.addSlide();
+  s.background = { color: WHITE };
+  header(s, "II", "The full regression tables");
+  title(s, "Dep. var.: tmin_walk (minutes)", { size: 23 });
+
+  s.addText("Panel A — age structure", { x: MX, y: 1.95, w: CW, h: 0.3,
+    fontFace: SANS, fontSize: 11.5, bold: true, color: MUTED,
+    charSpacing: 1, isTextBox: true, margin: 0 });
+  regTable(s, {
+    y: 2.3, colW: [4.2, 2.5, 2.5, 2.73],
+    headers: ["Variable", "β", "SE (HC3)", "p"],
+    sections: [[
+      { label: "Residents over 65", cells: ["−0.839", "6.021", "0.889"] },
+      { label: "Residents under 15", cells: ["6.005", "16.449", "0.715"] },
+    ]],
+  });
+  s.addText("Controls: income, distance to centre, log(taxpayers), Colli dummy, OMI zone-type FE.  N = 809, R² = 0.354.", {
+    x: MX, y: 3.25, w: CW, h: 0.3, fontFace: SERIF, fontSize: 11,
+    italic: true, color: MUTED, isTextBox: true, margin: 0 });
+
+  s.addText("Panel B — foreign-resident share", { x: MX, y: 3.85, w: CW, h: 0.3,
+    fontFace: SANS, fontSize: 11.5, bold: true, color: MUTED,
+    charSpacing: 1, isTextBox: true, margin: 0 });
+  regTable(s, {
+    y: 4.2, colW: [4.2, 2.5, 2.5, 2.73],
+    headers: ["Spec.", "β", "SE", "p"],
+    sections: [[
+      { label: "No income control — HC3", cells: ["−8.254", "3.184", "0.010"] },
+      { label: "No income control — cluster (89 ASC)", cells: ["−8.254", "5.887", "0.161"] },
+      { label: "With income control — cluster", cells: ["−11.534", "8.005", "0.150"] },
+      { label: "( income itself, same spec )", cells: ["−0.118", "0.171", "0.492"] },
+    ]],
+  });
+  s.addText("No-income spec: N = 821. With-income spec: N = 809. Both WLS, population-weighted, controlling for distance to centre.", {
+    x: MX, y: 5.95, w: CW, h: 0.3, fontFace: SERIF, fontSize: 11,
+    italic: true, color: MUTED, isTextBox: true, margin: 0 });
+  s.addText("The foreign-share coefficient survives HC3 (p = 0.01) but not clustering by statistical area (p = 0.16) — the same fragility pattern seen throughout Act II.", {
+    x: MX, y: 6.3, w: CW, h: 0.4, fontFace: SERIF, fontSize: 12,
+    color: INK, isTextBox: true, margin: 0, valign: "top" });
+  footer(s, 12);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -359,7 +477,7 @@ function caption(slide, txt, y) {
   s.addImage({ path: path.join(FIG, "fig_cdf_income_quintile.png"),
     x: 3.35, y: 1.95, w: 6.63, h: 4.42 });
   caption(s, "Population-weighted CDF of tmin_walk by income quintile of the statistical area.", 6.5);
-  footer(s, 11);
+  footer(s, 13);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -392,7 +510,7 @@ function caption(slide, txt, y) {
   s.addText("Villaggio della Barca · Rigosa · Ospedale Bellaria · Mulino del Gomito · Savena Abbandonato · Roveri", {
     x: MX, y: 6.15, w: 6.0, h: 0.5, fontFace: SERIF, fontSize: 12,
     italic: true, color: ACCENT, isTextBox: true, margin: 0 });
-  footer(s, 12);
+  footer(s, 14);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -404,7 +522,7 @@ function caption(slide, txt, y) {
   header(s, "III", "New analysis, requested at the meeting");
   title(s, "The six areas are not alike", { size: 25 });
 
-  const head = ["Area", "Pop.", "Income €t", "65+", "IDISE", "Radical right", "PD"];
+  const head = ["Area", "Pop.", "Income €t", "Over 65", "IDISE", "Radical right", "PD"];
   const rows = [
     ["Villaggio della Barca", "6,355", "20.1", "24.5%", "102", "23.3%", "42.1%"],
     ["Rigosa", "1,365", "19.7", "25.4%", "102", "24.6%", "39.2%"],
@@ -453,7 +571,7 @@ function caption(slide, txt, y) {
     { text: "show the sharpest jump (+7pp) — but with a real confound: 54% of residents there are over 65, against a 25% city average. This could be age, not deprivation.", options: { color: INK } },
   ], { x: 7.15, y: 5.65, w: 5.5, h: 1.1, fontFace: SERIF, fontSize: 12.5,
     isTextBox: true, margin: 0, valign: "top", lineSpacingMultiple: 1.2 });
-  footer(s, 13);
+  footer(s, 15);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -486,7 +604,7 @@ function caption(slide, txt, y) {
   s.addText("Explicit, election-by-election mappings — not keyword matching. Checked individually across all 21 Bologna elections in the panel.", {
     x: MX, y: y + 0.2, w: CW, h: 0.35, fontFace: SERIF, fontSize: 12,
     italic: true, color: MUTED, isTextBox: true, margin: 0 });
-  footer(s, 14);
+  footer(s, 16);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -500,7 +618,7 @@ function caption(slide, txt, y) {
 
   s.addImage({ path: path.join(FIG_EN, "fig_gradient_1994_2024_en.png"),
     x: 0.7, y: 1.9, w: 11.93, h: 4.77 });
-  footer(s, 15);
+  footer(s, 17);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -512,14 +630,17 @@ function caption(slide, txt, y) {
   header(s, "IV", "A formal test");
   title(s, "The radical-right gradient nearly doubles after 2021", { size: 22 });
 
-  const stats2 = [["+0.060", "pp/min", "gradient before 2021", HEAD, MUTED],
-                  ["+0.111", "pp/min  (p = 0.004)", "change after 2021 — radical right", ACCENT, ACCENT],
-                  ["+0.066", "pp/min  (p = 0.12)", "change after 2021 — broad right: weak / null", HEAD, MUTED]];
+  const stats2 = [["0.060", "pp/min", "gradient before 2021", HEAD, MUTED],
+                  ["0.111", "pp/min  (p = 0.004)", "change after 2021 — radical right", ACCENT, ACCENT],
+                  ["0.066", "pp/min  (p = 0.12)", "change after 2021 — broad right: weak / null", HEAD, MUTED]];
   const colW = 3.95;
   let x = MX;
   stats2.forEach(([n, u, l, numColor, lColor], i) => {
-    s.addText(n, { x, y: 2.1, w: colW - 0.3, h: 0.8, fontFace: SERIF,
-      fontSize: 32, bold: true, color: numColor, isTextBox: true, margin: 0 });
+    s.addText([
+      { text: "+", options: { bold: false } },
+      { text: n, options: { bold: true } },
+    ], { x, y: 2.1, w: colW - 0.3, h: 0.8, fontFace: SERIF,
+      fontSize: 32, color: numColor, isTextBox: true, margin: 0 });
     s.addText(u, { x, y: 2.85, w: colW - 0.3, h: 0.35, fontFace: SERIF,
       fontSize: 12, color: MUTED, isTextBox: true, margin: 0 });
     s.addText(l, { x, y: 3.25, w: colW - 0.4, h: 0.85, fontFace: SERIF,
@@ -538,7 +659,42 @@ function caption(slide, txt, y) {
     { text: "Every specification controls for distance from the centre, population density, slope, and income — the gradient is not center-periphery in disguise.", options: { color: INK } },
   ], { x: MX, y: 5.3, w: CW, h: 0.5, fontFace: SERIF, fontSize: 13,
     isTextBox: true, margin: 0, valign: "top", lineSpacingMultiple: 1.15 });
-  footer(s, 16);
+  footer(s, 18);
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// S16b — ACT IV: FULL REGRESSION TABLE (pre/post 2021)
+// ═══════════════════════════════════════════════════════════════════════
+{
+  const s = pres.addSlide();
+  s.background = { color: WHITE };
+  header(s, "IV", "The full regression table");
+  title(s, "The pre/post-2021 test, all four outcomes", { size: 23 });
+
+  regTable(s, {
+    y: 2.15,
+    colW: [3.3, 2.66, 2.66, 1.5, 1.81],
+    headers: ["Outcome", "β pre-2021", "Δ post-2021", "p(Δ)", "N"],
+    sections: [[
+      { label: "Radical right", cells: ["0.060\n(0.026)", "0.111***\n(0.038)", "0.004", "8,303"] },
+      { label: "Broad right", cells: ["0.149\n(0.062)", "0.066\n(0.042)", "0.119", "8,303"] },
+      { label: "Left / PD", cells: ["−0.159\n(0.072)", "0.053\n(0.050)", "0.291", "8,303"] },
+      { label: "Turnout", cells: ["0.039\n(0.061)", "−0.050\n(0.038)", "0.193", "5,674"] },
+    ]],
+  });
+
+  s.addText("Pooled section-level panel, 1999–2024 (turnout: 2008–2025, 13 elections; the others: 19). β pre-2021 and Δ post-2021 are in percentage points of vote share per minute of tmin_walk (pp/min). SEs in parentheses. Significance: *** p<0.01.", {
+    x: MX, y: 4.35, w: CW, h: 0.75, fontFace: SERIF, fontSize: 11.5,
+    italic: true, color: MUTED, isTextBox: true, margin: 0, valign: "top",
+    lineSpacingMultiple: 1.15 });
+
+  hrule(s, 5.35);
+  s.addText([
+    { text: "Only the radical-right gradient moves significantly after 2021.  ", options: { bold: true, color: HEAD } },
+    { text: "Broad right, left/PD, and turnout all show a change indistinguishable from zero — the shift is specific to the radical-right vote, not a generic post-2021 trend.", options: { color: INK } },
+  ], { x: MX, y: 5.55, w: CW, h: 0.8, fontFace: SERIF, fontSize: 13,
+    isTextBox: true, margin: 0, valign: "top", lineSpacingMultiple: 1.2 });
+  footer(s, 19);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -581,7 +737,7 @@ function caption(slide, txt, y) {
   s.addText("If exposure can be mapped street by street, this test is feasible within Bologna alone — no control city needed.", {
     x: MX, y: 6.5, w: CW, h: 0.35, fontFace: SERIF, fontSize: 12.5,
     italic: true, color: OK, isTextBox: true, margin: 0 });
-  footer(s, 17);
+  footer(s, 20);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
@@ -626,7 +782,7 @@ function caption(slide, txt, y) {
     { text: "September 2026, once Colantone is back from leave.", options: { color: INK } },
   ], { x: MX, y: 6.3, w: CW, h: 0.5, fontFace: SERIF, fontSize: 14,
     isTextBox: true, margin: 0, valign: "top" });
-  footer(s, 18);
+  footer(s, 21);
 }
 
 // ═══════════════════════════════════════════════════════════════════════
