@@ -13,8 +13,8 @@ const RULE = "C7C7C7";     // thin hairlines
 const RULE_DARK = "8A8A8A";// table top/bottom rules
 const OK = "3B6E55";       // muted green, "null confirmed" markers only
 const WHITE = "FFFFFF";
-const SERIF = "Cambria";
-const SANS = "Calibri";
+const SERIF = "Times New Roman"; // stand-in for LaTeX's Latin Modern Roman
+const SANS = "Arial";            // stand-in for LaTeX's Latin Modern Sans
 
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5 in
